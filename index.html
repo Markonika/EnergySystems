@@ -34,10 +34,28 @@ main{max-width:960px;margin:0 auto;padding:44px 20px 60px}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,50,92,.16)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--pale);border-bottom:1px solid var(--line)}
 .card .body{padding:18px 20px 22px}
-.card .flag{font-size:30px;line-height:1}
+.card .flag{font-size:20px;line-height:1}
 .card .name{font-size:22px;font-weight:750;margin:8px 0 2px}
 .card .sub{font-size:14px;color:#5a6577;margin:0 0 10px}
 .card .go{color:var(--accent);font-weight:700;font-size:14px}
+.plants{margin-top:48px}
+.plants h2{font-size:clamp(22px,3.5vw,28px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+.plant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.plant{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff;transition:transform .15s,box-shadow .15s,border-color .15s}
+.plant:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,50,92,.12);border-color:var(--accent)}
+.plant .code{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.plant p{margin:0;font-size:14px;color:#3c4656}
+.plant .go{display:block;margin-top:9px;color:var(--accent);font-weight:700;font-size:13px}
+.plants .note{margin:34px 0 12px;color:#5a6577;font-size:15px;max-width:760px}
+#costs-title{margin-top:44px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--pale);color:var(--navy);font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.code{font-weight:700;color:var(--navy)}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip{margin:18px 0 0;font-size:13px;color:#6b7280}
 footer{text-align:center;padding:26px 20px 40px;color:#6b7280;font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--navy)}
 </style>
@@ -65,6 +83,67 @@ footer a{color:var(--navy)}
       <div class="body"><div class="flag">🇬🇧</div><div class="name">English</div><p class="sub">English version</p><span class="go">Read the study →</span></div>
     </a>
   </div>
+
+  <section class="plants" aria-labelledby="plants-title">
+    <h2 id="plants-title">Σύντομη περιγραφή των συστημάτων</h2>
+    <div class="plant-grid">
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant1_3d.html">
+        <span class="code">P1</span>
+        <p>Αντλίες θερμότητας αέρα-νερού R290 στην ταράτσα, 4 μονάδες που καλύπτουν όλο το φορτίο. Ο υπάρχων λέβητας μένει εφεδρικός. Μονάδα R744 (CO₂) με δύο δεξαμενές 2000 L για ζεστό νερό χρήσης.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant2_3d.html">
+        <span class="code">P2</span>
+        <p>Όπως το P1, αλλά στο 80 % του μεγέθους (3 μονάδες). Έχει επίσης ζεστό νερό από R744.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant3_3d.html">
+        <span class="code">P3</span>
+        <p>4 μονάδες R290 αέρα-νερού μόνο για θέρμανση, χωρίς ζεστό νερό.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant4_3d.html">
+        <span class="code">P4</span>
+        <p>3 μονάδες R290 (80 %) μόνο για θέρμανση. Ο υπάρχων λέβητας καλύπτει τις αιχμές και το ζεστό νερό μένει όπως είναι.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant5_3d.html">
+        <span class="code">P5</span>
+        <p>Γεωθερμική αντλία θερμότητας: 3 μονάδες άλμης των 30 kW και 12 γεωτρήσεις των 100 m νότια του κτιρίου.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant6_3d.html">
+        <span class="code">P6</span>
+        <p>Λέβητας πετρελαίου 116 kW με καυστήρα και υπόγεια δεξαμενή 10 m³. Η τιμή είναι η αξία αντικατάστασης ενός υπάρχοντος συστήματος.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant12_3d.html">
+        <span class="code">P12</span>
+        <p>Υβριδικό: 3 μονάδες R290 (80 %) και νέος λέβητας αερίου συμπύκνωσης 116 kW. Ο λέβητας παίρνει τις ώρες που το αέριο βγαίνει φθηνότερο από την αντλία και τις αιχμές.</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+    </div>
+
+    <h2 id="costs-title">Τα χαμηλά κόστη</h2>
+    <p class="note">Το σενάριο low (χαμηλότερη τιμή). Το κόστος είναι net, χωρίς ΦΠΑ, για την Κέρκυρα.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Σύστημα</th><th>Low</th><th>Base</th><th>High</th><th>Γιατί είναι εκεί</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="code">P6</td><td class="num">26.520 €</td><td class="num">52.326 €</td><td class="num">101.990 €</td><td>Το χαμηλότερο απ' όλα, γιατί είναι η αξία αντικατάστασης ενός υπάρχοντος συστήματος. Έχει απλό εξοπλισμό (λέβητας, καυστήρας, δεξαμενή) και δεν έχει ούτε γεωτρήσεις ούτε μονάδες ταράτσας.</td></tr>
+          <tr><td class="code">P4</td><td class="num">66.787 €</td><td class="num">105.431 €</td><td class="num">175.419 €</td><td>Το χαμηλότερο στις αντλίες θερμότητας. Έχει 3 μονάδες αντί για 4, χωρίς ζεστό νερό, και κρατά τον παλιό λέβητα, οπότε δεν αγοράζεται δεύτερη πηγή.</td></tr>
+          <tr><td class="code">P12</td><td class="num">82.944 €</td><td class="num">129.599 €</td><td class="num">211.836 €</td><td>Όπως το P4, συν νέος λέβητας αερίου, καμινάδα, γραμμή αερίου, σύνδεση και διακόπτες εναλλαγής (περίπου 31 k€ στο base).</td></tr>
+          <tr><td class="code">P3</td><td class="num">83.830 €</td><td class="num">132.041 €</td><td class="num">214.525 €</td><td>4 μονάδες για το πλήρες φορτίο, χωρίς ζεστό νερό.</td></tr>
+          <tr><td class="code">P2</td><td class="num">130.265 €</td><td class="num">189.995 €</td><td class="num">324.132 €</td><td>Το P4 συν μονάδα R744 και δύο δεξαμενές ζεστού νερού.</td></tr>
+          <tr><td class="code">P5</td><td class="num">124.913 €</td><td class="num">204.748 €</td><td class="num">376.465 €</td><td>Οι γεωτρήσεις κοστίζουν μόνες τους 84.000 € στο base, μισό περίπου του συνόλου.</td></tr>
+          <tr><td class="code">P1</td><td class="num">147.309 €</td><td class="num">216.606 €</td><td class="num">363.238 €</td><td>Το ακριβότερο στο low. Έχει 4 μονάδες και ζεστό νερό από R744, επομένως τον περισσότερο εξοπλισμό.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tip">Πατήστε σε ένα σύστημα για να δείτε τη διάταξη και τα εξαρτήματά του στο 3D.</p>
+  </section>
 </main>
 <footer>By Nika Marko · <a href="https://github.com/Markonika/EnergySystems">Source on GitHub</a></footer>
 </body>
