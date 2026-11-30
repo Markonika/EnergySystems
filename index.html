@@ -62,12 +62,11 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .contact span{display:block;color:#5a6577;margin-bottom:6px}
 .contact a{display:block;color:var(--navy);text-decoration:none}
 .contact a:hover{text-decoration:underline}
-.docs{margin-top:42px}
-.docs h2{font-size:clamp(22px,3.5vw,28px);line-height:1.3;color:var(--navy);margin:0 0 16px}
-.docs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
-.docs-grid a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.docs-grid img{display:block;width:100%;height:auto;background:#fff}
-.docs .note{font-size:13px;color:#6b7280;margin:12px 0 0}
+.intro{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:18px;align-items:start}
+.certs{display:grid;gap:12px}
+.certs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.certs img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;background:#fff}
+@media(max-width:640px){.intro{grid-template-columns:1fr}.certs{grid-template-columns:repeat(2,1fr)}}
 footer{text-align:center;padding:26px 20px 40px;color:#6b7280;font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--navy)}
 </style>
@@ -81,7 +80,12 @@ footer a{color:var(--navy)}
   </div>
 </header>
 <main>
-  <div class="cards">
+  <div class="intro">
+    <div class="certs">
+      <a href="https://markonika.github.io/EnergySystems/masters-apostille-1.jpg" target="_blank" rel="noopener"><img src="https://markonika.github.io/EnergySystems/masters-apostille-1.jpg" alt="University of Manchester MSc certificate"></a>
+      <a href="https://markonika.github.io/EnergySystems/masters-apostille-2.jpg" target="_blank" rel="noopener"><img src="https://markonika.github.io/EnergySystems/masters-apostille-2.jpg" alt="Hague Apostille certificate"></a>
+    </div>
+    <div class="cards">
     <a class="card" href="https://markonika.github.io/EnergySystems/Kerkim_energjia_termike_SQ.html" lang="sq" hreflang="sq">
       <img src="https://markonika.github.io/EnergySystems/card-sq-house.jpg" alt="House heating and hot-water system diagram (Albanian)">
       <div class="body"><div class="flag">🇦🇱</div><div class="name">Shqip</div><p class="sub">Albanian version</p><span class="go">Read the study →</span></div>
@@ -94,6 +98,7 @@ footer a{color:var(--navy)}
       <img src="https://markonika.github.io/EnergySystems/og-en.jpg" alt="Diagram with English labels">
       <div class="body"><div class="flag">🇬🇧</div><div class="name">English</div><p class="sub">English version</p><span class="go">Read the study →</span></div>
     </a>
+    </div>
   </div>
 
   <section class="plants" aria-labelledby="plants-title">
@@ -176,15 +181,6 @@ footer a{color:var(--navy)}
       <a href="mailto:markos.nikas@outlook.com">markos.nikas@outlook.com</a>
       <a href="tel:+306999627463">+30 6999 627 463</a>
     </div>
-  </section>
-
-  <section class="docs" aria-labelledby="docs-title">
-    <h2 id="docs-title">MSc &amp; Hague Apostille</h2>
-    <div class="docs-grid">
-      <a href="https://markonika.github.io/EnergySystems/masters-apostille-1.jpg" target="_blank" rel="noopener"><img src="https://markonika.github.io/EnergySystems/masters-apostille-1.jpg" alt="Scanned certificate document, page 1"></a>
-      <a href="https://markonika.github.io/EnergySystems/masters-apostille-2.jpg" target="_blank" rel="noopener"><img src="https://markonika.github.io/EnergySystems/masters-apostille-2.jpg" alt="Scanned certificate document, page 2"></a>
-    </div>
-    <p class="note">Πατήστε σε μια εικόνα για να τη δείτε σε πλήρες μέγεθος / Click an image to view it full size.</p>
   </section>
 </main>
 <footer>By Nika Marko · <a href="https://github.com/Markonika/EnergySystems">Source on GitHub</a></footer>
