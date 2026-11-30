@@ -268,7 +268,7 @@ window.MathJax = {
     <li><a href="#ch3">3. Giving It Different Gears</a></li>
     <li><a href="#ch4">4. Does It Match Real Labs?</a></li>
     <li><a href="#ch5">5. High Pressure &amp; Friction</a></li>
-    <li><a href="#ch6">6. Where Else This Matters</a></li>
+      <li><a href="#ch6">6. Application Areas of the 1D Multiphase Code</a></li>
     <li><a href="#equations">The 10 Equations</a></li>
   </ul>
 </nav>
@@ -650,7 +650,7 @@ a_{\mathrm{diff}} = \nu_t\,\frac{\partial^2 (u_2 - u_1)}{\partial z^2},
 
   <div class="chapter" id="ch6">
     <div class="kicker">Chapter 6</div>
-    <h2>Where Else Could This Kind of Model Matter?</h2>
+    <h2>Application Areas of the 1D Multiphase Code</h2>
     <p>
       The specific simulation built here is deliberately narrow &mdash; it assumes a
       constant temperature, no boiling or condensing, and two fluids that stay
@@ -663,41 +663,110 @@ a_{\mathrm{diff}} = \nu_t\,\frac{\partial^2 (u_2 - u_1)}{\partial z^2},
       <figcaption>Poster 6 &mdash; a map of where this kind of model is already used, grouped by how directly this exact project's code would transfer.</figcaption>
     </figure>
 
+    <h3>Direct or near-direct transfer</h3>
     <div class="domain-grid">
       <div class="domain-card">
         <h4>Oil &amp; gas pipelines</h4>
-        <p>The original, still-primary use case &mdash; including the exact same approach used inside real commercial flow-assurance software.</p>
+        <p>The original, still-primary use case &mdash; including the same approach used inside real commercial flow-assurance software.</p>
       </div>
       <div class="domain-card">
-        <h4>Nuclear power plant safety</h4>
-        <p>The computer codes used to certify reactor safety share this project's own mathematical quirks &mdash; including the very instability this project spent a chapter diagnosing.</p>
+        <h4>Severe slugging in pipeline&ndash;riser systems</h4>
+        <p>Liquid accumulating at a low point and being expelled in large slugs is a transient instability of exactly these equations.</p>
       </div>
       <div class="domain-card">
-        <h4>Rockets &amp; spacecraft</h4>
-        <p>Loading super-cold liquid rocket fuel or liquid hydrogen into a warm pipe briefly creates the same kind of boiling, sloshing two-fluid flow.</p>
+        <h4>Managed-pressure drilling and gas kicks</h4>
+        <p>A gas influx in a drilling annulus creates the same transient two-phase mixture and needs fast 1D hydraulic prediction.</p>
       </div>
       <div class="domain-card">
-        <h4>Geothermal power wells</h4>
-        <p>Steam and hot water rising together up a geothermal well behave the same way &mdash; with extra complications from dissolved gas.</p>
+        <h4>Airlift pumps</h4>
+        <p>Moving liquid by injecting gas at the base of a vertical or inclined riser relies on the same buoyancy-driven momentum exchange.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Wavy stratified flow and slug initiation</h4>
+        <p>The Kelvin&ndash;Helmholtz interfacial instability and slug capturing are this model class's home ground.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Waterhammer with column separation</h4>
+        <p>A vapor cavity forming and collapsing in a liquid line is structurally the same 1D two-phase problem.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Slurry and liquid&ndash;solid pipelines</h4>
+        <p>The dispersed &ldquo;gas&rdquo; becomes solid particles; the two-layer bed-and-suspension model is the same 1D two-fluid structure.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Trickle-bed and packed-bed reactors</h4>
+        <p>Gas&ndash;liquid flow through fixed packing is modeled with 1D two-fluid momentum balances plus porous-media drag.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Volcanic conduit flow</h4>
+        <p>Ascending magma releasing dissolved gas is mathematically a cousin, though it needs compressible, phase-exchanging reformulation.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Rockets and spacecraft</h4>
+        <p>Loading super-cold liquid propellant or hydrogen into a warm pipe briefly creates the same boiling, sloshing two-fluid flow.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Pressure-relief and two-phase valve sizing</h4>
+        <p>Sizing relief for accidental two-phase releases remains an acknowledged open problem in chemical-plant safety engineering.</p>
+      </div>
+    </div>
+
+    <h3>Transferable with added physics</h3>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <h4>Nuclear power-plant safety</h4>
+        <p>Reactor safety codes share this modeling lineage, but need boiling, flashing, non-condensable gas, and heat transfer.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Geothermal wells</h4>
+        <p>Steam and hot water rising together behave similarly, with extra complications from dissolved non-condensable gas.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Cryogenic transfer lines</h4>
+        <p>Liquid hydrogen, oxygen, or methane chilldown needs boiling heat transfer and temperature-dependent properties.</p>
+      </div>
+      <div class="domain-card">
+        <h4>CO&lt;sub&gt;2&lt;/sub&gt; and CCS pipelines</h4>
+        <p>Dense-phase transport is often single-phase; depressurization and blowdown become two-phase flashing flow.</p>
       </div>
       <div class="domain-card">
         <h4>Solar power plants</h4>
-        <p>Some solar power plants boil water directly inside the sun-facing pipes themselves, producing the same wavy, stratified flow this project models.</p>
+        <p>Direct steam generation in sun-facing pipes produces the same wavy, stratified flow, plus non-uniform heat flux.</p>
       </div>
       <div class="domain-card">
-        <h4>Pressure-relief safety valves</h4>
-        <p>Sizing a safety valve for an accidental two-phase release is, remarkably, still an acknowledged open problem in chemical-plant safety engineering.</p>
+        <h4>HVAC and refrigeration</h4>
+        <p>Two-phase refrigerant flow in evaporators and condensers needs phase-change and wall heat-transfer closures.</p>
       </div>
       <div class="domain-card">
-        <h4>Volcanoes</h4>
-        <p>Magma rising through a volcanic conduit, releasing dissolved gas as pressure drops, is mathematically a cousin of this same model &mdash; though it needs real reformulation, not just a tweak.</p>
+        <h4>PEM electrolyzers</h4>
+        <p>Gas&ndash;liquid flow in electrolyzer channels needs electrochemical source terms and porous-media transport.</p>
       </div>
       <div class="domain-card">
-        <h4>Where it doesn't fit</h4>
-        <p>Desalination plants that flash seawater into steam in a wide pool, for example, share the physics but not the shape &mdash; this project says so plainly rather than overselling.</p>
+        <h4>Hydrogen pipelines</h4>
+        <p>Pure hydrogen is usually compressible single-phase gas; liquid hydrogen is a cryogenic two-phase case.</p>
       </div>
     </div>
-  </div>
+
+    <h3>Structural cousins and weaker fits</h3>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <h4>Bubble columns</h4>
+        <p>The same Euler&ndash;Euler equations apply, but 1D models cannot resolve the lateral plume structure that controls performance.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Liquid-metal MHD blankets</h4>
+        <p>The two-fluid structure is recognizable, but electromagnetic body forces make this a weak, mostly 3D fit.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Lab-on-chip and biomedical flows</h4>
+        <p>Capillary forces and moving contact lines dominate; only the conservation skeleton is shared.</p>
+      </div>
+      <div class="domain-card">
+        <h4>Where it does not fit</h4>
+        <p>Wide-pool flashing processes such as desalination share the physics but not the confined pipe geometry.</p>
+      </div>
+    </div>
+
 
   <div class="chapter" id="equations">
     <div class="kicker">Appendix</div>
