@@ -62,11 +62,12 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .contact span{display:block;color:#5a6577;margin-bottom:6px}
 .contact a{display:block;color:var(--navy);text-decoration:none}
 .contact a:hover{text-decoration:underline}
-.intro{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:18px;align-items:start}
-.certs{display:grid;gap:12px}
+.intro{display:block}
+.certs{position:absolute;top:8px;left:8px;width:clamp(80px,11vw,130px);display:grid;gap:6px;z-index:5}
 .certs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.certs img{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;background:#fff}
-@media(max-width:640px){.intro{grid-template-columns:1fr}.certs{grid-template-columns:repeat(2,1fr)}}
+.certs img{display:block;width:100%;height:auto;background:#fff}
+@media(max-width:900px){.certs{position:static;width:100%;max-width:260px;margin:0 auto 16px}}
+@media(max-width:640px){.certs{grid-template-columns:repeat(2,1fr)}}
 footer{text-align:center;padding:26px 20px 40px;color:#6b7280;font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--navy)}
 </style>
