@@ -1,0 +1,651 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1510" width="1800" height="1510" font-family="Helvetica, Arial, sans-serif">
+<rect width="1800" height="1510" fill="#ffffff"/>
+<text x="20" y="28" font-size="19" fill="#2c3e50" text-anchor="start" font-weight="bold">Plant 7 - natural-gas condensing boiler with radiators, 18-flat block (Corfu reference, design load 111.4 kW) - concept P&amp;ID rev. A</text>
+<text x="20" y="48" font-size="12" fill="#566573" text-anchor="start" font-weight="normal">Variant A (baseline): constant-flow primary loop decoupled by a low-loss header.  Variant B (second case): primary follows secondary.  Values are the report's design values; [ASM] = assumption, to be fixed per building.  Not for construction.</text>
+<rect x="20" y="70" width="830" height="1080" rx="8" fill="#fef9e7" stroke="#d4ac0d" stroke-dasharray="8 5"/>
+<text x="32" y="90" font-size="13" fill="#7d6608" text-anchor="start" font-weight="bold">BOILER ROOM - Variant A (baseline): decoupled primary loop</text>
+<rect x="880" y="70" width="900" height="830" rx="8" fill="#f8fbfd" stroke="#5499c7" stroke-dasharray="8 5"/>
+<text x="892" y="90" font-size="13" fill="#1a5276" text-anchor="start" font-weight="bold">BUILDING - pilotis + 6 floors, 18 flats (A, B, C on every floor), two risers R1 and R2 (layout file)</text>
+<rect x="880" y="910" width="900" height="240" rx="8" fill="#f4f6f6" stroke="#909497" stroke-dasharray="8 5"/>
+<text x="1050" y="930" font-size="13" fill="#424949" text-anchor="start" font-weight="bold">UNHEATED PILOTIS - trunk main</text>
+<rect x="60" y="108" width="200" height="62" rx="5" fill="#e8daef" stroke="#7d3c98" stroke-width="2"/>
+<text x="160.0" y="129.0" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">C1  boiler controller</text>
+<text x="160.0" y="145.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">weather-compensated heating curve</text>
+<text x="160.0" y="159.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">modulation, supply set-point</text>
+<circle cx="300" cy="139" r="13" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="300" y="143" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">To</text>
+<text x="318" y="143" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">outdoor air T</text>
+<text x="60" y="222" font-size="10" fill="#566573" text-anchor="start" font-weight="normal">heating curve: load-matching curve + 5 K shift [ASM]</text>
+<line x1="260" y1="139" x2="287" y2="139" stroke="#7d3c98" stroke-width="1.8" stroke-dasharray="4 3"/>
+<line x1="160" y1="170" x2="160" y2="200" stroke="#7d3c98" stroke-width="1.8" stroke-dasharray="4 3"/>
+<line x1="160" y1="200" x2="330" y2="200" stroke="#7d3c98" stroke-width="1.8" stroke-dasharray="4 3"/>
+<line x1="330" y1="200" x2="330" y2="250" stroke="#7d3c98" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="172" y="194" font-size="10" fill="#7d3c98" text-anchor="start" font-weight="normal">burner signal</text>
+<line x1="445" y1="232" x2="445" y2="112" stroke="#707b7c" stroke-width="6"/>
+<polygon points="436,112 454,112 445,100" fill="#fff" stroke="#707b7c" stroke-width="1.8"/>
+<text x="466" y="108" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">Flue DN80 PP, 6 m + 2 bends + terminal [ASM]</text>
+<text x="466" y="123" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">172 kg/h wet flue gas at 45 C, dew point 55.7 C</text>
+<text x="466" y="138" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">dp 160 Pa (DN100: 60 Pa); fan pressure = maker's value, not known</text>
+<rect x="320" y="232" width="240" height="178" rx="5" fill="#fdebd0" stroke="#2c3e50" stroke-width="2"/>
+<text x="440.0" y="304.0" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">B1  condensing gas boiler</text>
+<text x="440.0" y="320.0" font-size="10" fill="#34495e" text-anchor="middle" font-weight="normal">116.3 kW out / 119.9 kW in (GCV)</text>
+<text x="440.0" y="334.0" font-size="10" fill="#34495e" text-anchor="middle" font-weight="normal">rated eta 0.97 GCV, turndown 1:5 [ASM]</text>
+<text x="440.0" y="348.0" font-size="10" fill="#34495e" text-anchor="middle" font-weight="normal">casing loss 0.6 % at 60 C [ASM]</text>
+<circle cx="340" cy="252" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="340" y="256" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">TB</text>
+<text x="356" y="256" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">boiler T limiter / PSV on the boiler (maker)</text>
+<text x="40" y="262" font-size="11" fill="#9a7d0a" text-anchor="start" font-weight="bold">Natural gas to B1 (gas B: 90 % CH4 [ASM])</text>
+<text x="40" y="277" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">DN32, 12 m + 30 % fittings, 11.0 Nm3/h</text>
+<text x="40" y="291" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">dp 0.63 mbar against 1 mbar budget [ASM]</text>
+<polyline points="30,345 320,345" fill="none" stroke="#9a7d0a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="62,338 78,352 78,338 62,352" fill="#fff" stroke="#9a7d0a" stroke-width="1.8"/>
+<text x="70" y="372" font-size="9.5" fill="#2c3e50" text-anchor="middle" font-weight="normal">isolation</text>
+<rect x="105" y="327" width="64" height="36" rx="4" fill="#fff" stroke="#9a7d0a" stroke-width="2"/>
+<text x="137" y="350" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">GM</text>
+<text x="137" y="378" font-size="9.5" fill="#2c3e50" text-anchor="middle" font-weight="normal">gas meter</text>
+<polygon points="207,338 223,352 223,338 207,352" fill="#fff" stroke="#9a7d0a" stroke-width="1.8"/>
+<polygon points="242,338 258,352 258,338 242,352" fill="#fff" stroke="#9a7d0a" stroke-width="1.8"/>
+<text x="232" y="372" font-size="9.5" fill="#2c3e50" text-anchor="middle" font-weight="normal">2 x safety shut-off</text>
+<text x="40" y="396" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">gas train detail: maker's standard; not designed here</text>
+<line x1="380" y1="410" x2="380" y2="440" stroke="#17a589" stroke-width="3"/>
+<rect x="325" y="440" width="110" height="40" rx="5" fill="#d1f2eb" stroke="#17a589" stroke-width="2"/>
+<text x="380.0" y="457.0" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">N1</text>
+<text x="380.0" y="473.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">neutraliser</text>
+<polyline points="325,460 250,460" fill="none" stroke="#17a589" stroke-width="3" stroke-linejoin="round"/>
+<text x="246" y="464" font-size="10.5" fill="#17a589" text-anchor="end" font-weight="normal">to drain</text>
+<text x="440" y="497" font-size="10.5" fill="#117a65" text-anchor="end" font-weight="normal">condensate 8.5 kg/h at full load</text>
+<text x="440" y="511" font-size="9.5" fill="#566573" text-anchor="end" font-weight="normal">(model over-predicts the one test: 1042 vs 840 g/Nm3)</text>
+<line x1="520" y1="410" x2="520" y2="470" stroke="#d68910" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect x="450" y="470" width="200" height="78" rx="5" fill="#fdf2e3" stroke="#d68910" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="550.0" y="492.0" font-size="11.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">DHW cylinder + priority valve</text>
+<text x="550.0" y="508.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">model assumption, not designed</text>
+<text x="550.0" y="522.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">75 C flow, 50 C return, 0.7 x Qn [ASM]</text>
+<text x="550.0" y="536.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">counted in the seasonal efficiency only</text>
+<rect x="700" y="245" width="60" height="175" rx="16" fill="#fbeee6" stroke="#2c3e50" stroke-width="2"/>
+<text x="730" y="207" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">H1  low-loss header</text>
+<text x="730" y="221" font-size="10.5" fill="#34495e" text-anchor="middle" font-weight="normal">(hydraulic separator)</text>
+<circle cx="730" cy="236" r="6" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<text x="752" y="236" font-size="9.5" fill="#2c3e50" text-anchor="start" font-weight="normal">AV</text>
+<polyline points="560,285 700,285" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="700,380 560,380" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="650" cy="380" r="15" fill="#fff" stroke="#2c3e50" stroke-width="2"/><polygon points="642,371 661,380 642,389" fill="#2c3e50"/>
+<text x="650" y="411" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">P1</text>
+<circle cx="610" cy="267" r="12" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="610" y="271" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">Tfl</text>
+<circle cx="585" cy="362" r="12" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="585" y="366" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">Tbi</text>
+<text x="630" y="312" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="normal">primary loop</text>
+<text x="630" y="326" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="normal">constant flow</text>
+<text x="630" y="340" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="normal">1.33 kg/s</text>
+<text x="630" y="354" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="normal">4.92 m3/h</text>
+<polyline points="760,285 845,285 845,950 880,950" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="880,980 830,980 830,380 760,380" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="800" cy="285" r="15" fill="#fff" stroke="#2c3e50" stroke-width="2"/><polygon points="792,276 811,285 792,294" fill="#2c3e50"/>
+<text x="800" y="264" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">P2</text>
+<circle cx="773" cy="267" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="773" y="271" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">Ts</text>
+<circle cx="790" cy="362" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="790" y="366" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">Tr</text>
+<circle cx="830" cy="470" r="14" fill="#fff" stroke="#1e8449" stroke-width="1.8"/><text x="830" y="474" text-anchor="middle" font-size="9.5" fill="#1e8449" font-weight="bold">HM</text>
+<text x="810" y="466" font-size="9.5" fill="#1e8449" text-anchor="end" font-weight="normal">heat meter</text>
+<text x="810" y="479" font-size="9.5" fill="#1e8449" text-anchor="end" font-weight="normal">(measurement)</text>
+<circle cx="812" cy="335" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="812" y="339" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">dP</text>
+<line x1="823" y1="335" x2="845" y2="335" stroke="#7d3c98" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="730" y1="420" x2="730" y2="468" stroke="#2471a3" stroke-width="3"/>
+<rect x="705" y="468" width="50" height="56" rx="22" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+<text x="730" y="501" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">EV</text>
+<text x="730" y="540" font-size="10" fill="#566573" text-anchor="middle" font-weight="normal">expansion vessel</text>
+<text x="730" y="553" font-size="10" fill="#566573" text-anchor="middle" font-weight="normal">[ASM, not sized]</text>
+<text x="40" y="590" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Header mixing (A): Tbi = (ms Tr + (mp - ms) Ts) / mp, with mp = constant primary flow. As the secondary flow ms falls, Tbi rises towards Ts, so the boiler</text>
+<text x="40" y="605" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">condenses only while Tbi &lt; 50.7 C (dew point 55.7 C minus a 5 K approach [ASM]).  Corfu: mean Tbi 61.7 C, condensing share 17 %.</text>
+<text x="40" y="628" font-size="10" fill="#566573" text-anchor="start" font-weight="normal">Safety group, filling, drain and air vents are typical items [ASM], sized by the boiler maker. Secondary pump: constant speed or proportional pressure (dP sensor).</text>
+<rect x="40" y="655" width="790" height="270" rx="6" fill="#fffdf5" stroke="#b7950b" stroke-dasharray="5 4"/>
+<text x="52" y="676" font-size="12.5" fill="#7d6608" text-anchor="start" font-weight="bold">Variant B (second case): primary follows secondary - boiler loop connected directly to the heating circuit, no separator</text>
+<rect x="60" y="720" width="190" height="100" rx="5" fill="#fdebd0" stroke="#2c3e50" stroke-width="2"/>
+<text x="155.0" y="760.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">B1  same boiler</text>
+<text x="155.0" y="776.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">modulating, variable flow</text>
+<text x="155.0" y="790.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">(maker to confirm) [ASM]</text>
+<rect x="560" y="720" width="250" height="100" rx="5" fill="#eaf2f8" stroke="#5499c7" stroke-width="2"/>
+<text x="685.0" y="760.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">heating circuit (as variant A)</text>
+<text x="685.0" y="776.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">trunk, risers R1/R2, 18 flats</text>
+<text x="685.0" y="790.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">TRVs + radiators</text>
+<polyline points="250,750 560,750" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="560,790 250,790" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="340" cy="790" r="15" fill="#fff" stroke="#2c3e50" stroke-width="2"/><polygon points="332,781 351,790 332,799" fill="#2c3e50"/>
+<text x="340" y="821" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">P1  variable speed</text>
+<circle cx="290" cy="773" r="12" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="290" y="777" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">Tbi</text>
+<circle cx="500" cy="733" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="500" y="737" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">Ts</text>
+<line x1="445" y1="750" x2="445" y2="790" stroke="#2c3e50" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="438,762 452,778 438,778 452,762" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="458" y="774" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">MF</text>
+<text x="60" y="848" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Boiler flow mp = max(secondary flow ms, 25 % of design flow) [ASM]. MF = minimum-flow path (dp by-pass or equivalent), not designed.</text>
+<text x="60" y="863" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Mixing as in A, but mp follows ms, so Tbi stays near the building return (Corfu mean Tbi 42.3 C, condensing share 91 %).</text>
+<text x="60" y="878" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Requires a boiler and control that accept variable water flow and a minimum-flow arrangement: to be confirmed with the maker.</text>
+<text x="60" y="906" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">Pump energy per year (Corfu, report): primary pump 389 kWh in A against 9 kWh in B (see open point 2).</text>
+<line x1="886" y1="263" x2="1774" y2="263" stroke="#d5dbdb" stroke-width="1"/>
+<text x="892" y="170" font-size="14" fill="#2c3e50" text-anchor="start" font-weight="bold">F6</text>
+<text x="892" y="186" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">weight 1.25 [ASM]</text>
+<line x1="886" y1="386" x2="1774" y2="386" stroke="#d5dbdb" stroke-width="1"/>
+<text x="892" y="293" font-size="14" fill="#2c3e50" text-anchor="start" font-weight="bold">F5</text>
+<text x="892" y="309" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">weight 0.90 [ASM]</text>
+<line x1="886" y1="509" x2="1774" y2="509" stroke="#d5dbdb" stroke-width="1"/>
+<text x="892" y="416" font-size="14" fill="#2c3e50" text-anchor="start" font-weight="bold">F4</text>
+<text x="892" y="432" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">weight 0.90 [ASM]</text>
+<line x1="886" y1="632" x2="1774" y2="632" stroke="#d5dbdb" stroke-width="1"/>
+<text x="892" y="539" font-size="14" fill="#2c3e50" text-anchor="start" font-weight="bold">F3</text>
+<text x="892" y="555" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">weight 0.90 [ASM]</text>
+<line x1="886" y1="755" x2="1774" y2="755" stroke="#d5dbdb" stroke-width="1"/>
+<text x="892" y="662" font-size="14" fill="#2c3e50" text-anchor="start" font-weight="bold">F2</text>
+<text x="892" y="678" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">weight 0.90 [ASM]</text>
+<line x1="886" y1="878" x2="1774" y2="878" stroke="#d5dbdb" stroke-width="1"/>
+<text x="892" y="785" font-size="14" fill="#2c3e50" text-anchor="start" font-weight="bold">F1</text>
+<text x="892" y="801" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">weight 1.15 [ASM]</text>
+<line x1="1015" y1="148" x2="1015" y2="950" stroke="#c0392b" stroke-width="4"/>
+<line x1="985" y1="148" x2="985" y2="980" stroke="#2471a3" stroke-width="4"/>
+<text x="892" y="106" font-size="10.5" fill="#1a5276" text-anchor="start" font-weight="bold">R1  DN32, 19.4 m [ASM], 0.664 kg/s, 0.71 m/s (report: half the load)</text>
+<text x="892" y="120" font-size="10" fill="#566573" text-anchor="start" font-weight="normal">layout file: flat A on every floor (6 flats)</text>
+<line x1="1415" y1="148" x2="1415" y2="950" stroke="#c0392b" stroke-width="4"/>
+<line x1="1385" y1="148" x2="1385" y2="980" stroke="#2471a3" stroke-width="4"/>
+<text x="1292" y="106" font-size="10.5" fill="#1a5276" text-anchor="start" font-weight="bold">R2  DN32, 19.4 m [ASM], 0.664 kg/s, 0.71 m/s (report: half the load)</text>
+<text x="1292" y="120" font-size="10" fill="#566573" text-anchor="start" font-weight="normal">layout file: flats B and C on every floor (12 flats)</text>
+<line x1="1015" y1="178" x2="1065" y2="178" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="985" y1="236" x2="1065" y2="236" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1065" y="150" width="260" height="103" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1073" y="167" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Flat A6</text>
+<polygon points="1088,172 1102,184 1102,172 1088,184" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1095" y="198" font-size="9" fill="#2c3e50" text-anchor="middle" font-weight="normal">TRV</text>
+<rect x="1130" y="192" width="170" height="30" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1144.1666666666667" y1="196" x2="1144.1666666666667" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1158.3333333333333" y1="196" x2="1158.3333333333333" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1172.5" y1="196" x2="1172.5" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1186.6666666666667" y1="196" x2="1186.6666666666667" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1200.8333333333333" y1="196" x2="1200.8333333333333" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1215.0" y1="196" x2="1215.0" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1229.1666666666667" y1="196" x2="1229.1666666666667" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1243.3333333333333" y1="196" x2="1243.3333333333333" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1257.5" y1="196" x2="1257.5" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1271.6666666666667" y1="196" x2="1271.6666666666667" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1285.8333333333333" y1="196" x2="1285.8333333333333" y2="218" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1110,178 1130,178 1130,196" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1130,220 1130,236 1065,236" fill="none" stroke="#2471a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1415" y1="168" x2="1465" y2="168" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="192" x2="1465" y2="192" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="150" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="179" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">B6</text>
+<polygon points="1494,163 1506,173 1506,163 1494,173" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="162" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="166" x2="1545.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="166" x2="1560.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="166" x2="1575.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="166" x2="1590.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="166" x2="1605.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="166" x2="1620.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="166" x2="1635.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="166" x2="1650.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="166" x2="1665.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="166" x2="1680.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="166" x2="1695.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="166" x2="1710.0" y2="184" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,168 1530,168 1530,166" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,186 1530,192 1465,192" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1415" y1="222" x2="1465" y2="222" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="246" x2="1465" y2="246" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="207" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="236" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">C6</text>
+<polygon points="1494,217 1506,227 1506,217 1494,227" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="219" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="223" x2="1545.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="223" x2="1560.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="223" x2="1575.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="223" x2="1590.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="223" x2="1605.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="223" x2="1620.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="223" x2="1635.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="223" x2="1650.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="223" x2="1665.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="223" x2="1680.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="223" x2="1695.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="223" x2="1710.0" y2="241" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,222 1530,222 1530,223" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,243 1530,246 1465,246" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1015" y1="301" x2="1065" y2="301" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="985" y1="359" x2="1065" y2="359" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1065" y="273" width="260" height="103" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1073" y="290" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Flat A5</text>
+<polygon points="1088,295 1102,307 1102,295 1088,307" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1095" y="321" font-size="9" fill="#2c3e50" text-anchor="middle" font-weight="normal">TRV</text>
+<rect x="1130" y="315" width="170" height="30" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1144.1666666666667" y1="319" x2="1144.1666666666667" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1158.3333333333333" y1="319" x2="1158.3333333333333" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1172.5" y1="319" x2="1172.5" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1186.6666666666667" y1="319" x2="1186.6666666666667" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1200.8333333333333" y1="319" x2="1200.8333333333333" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1215.0" y1="319" x2="1215.0" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1229.1666666666667" y1="319" x2="1229.1666666666667" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1243.3333333333333" y1="319" x2="1243.3333333333333" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1257.5" y1="319" x2="1257.5" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1271.6666666666667" y1="319" x2="1271.6666666666667" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1285.8333333333333" y1="319" x2="1285.8333333333333" y2="341" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1110,301 1130,301 1130,319" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1130,343 1130,359 1065,359" fill="none" stroke="#2471a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1415" y1="291" x2="1465" y2="291" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="315" x2="1465" y2="315" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="273" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="302" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">B5</text>
+<polygon points="1494,286 1506,296 1506,286 1494,296" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="285" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="289" x2="1545.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="289" x2="1560.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="289" x2="1575.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="289" x2="1590.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="289" x2="1605.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="289" x2="1620.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="289" x2="1635.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="289" x2="1650.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="289" x2="1665.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="289" x2="1680.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="289" x2="1695.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="289" x2="1710.0" y2="307" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,291 1530,291 1530,289" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,309 1530,315 1465,315" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1415" y1="345" x2="1465" y2="345" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="369" x2="1465" y2="369" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="330" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="359" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">C5</text>
+<polygon points="1494,340 1506,350 1506,340 1494,350" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="342" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="346" x2="1545.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="346" x2="1560.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="346" x2="1575.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="346" x2="1590.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="346" x2="1605.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="346" x2="1620.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="346" x2="1635.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="346" x2="1650.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="346" x2="1665.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="346" x2="1680.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="346" x2="1695.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="346" x2="1710.0" y2="364" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,345 1530,345 1530,346" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,366 1530,369 1465,369" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1015" y1="424" x2="1065" y2="424" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="985" y1="482" x2="1065" y2="482" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1065" y="396" width="260" height="103" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1073" y="413" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Flat A4</text>
+<polygon points="1088,418 1102,430 1102,418 1088,430" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1095" y="444" font-size="9" fill="#2c3e50" text-anchor="middle" font-weight="normal">TRV</text>
+<rect x="1130" y="438" width="170" height="30" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1144.1666666666667" y1="442" x2="1144.1666666666667" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1158.3333333333333" y1="442" x2="1158.3333333333333" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1172.5" y1="442" x2="1172.5" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1186.6666666666667" y1="442" x2="1186.6666666666667" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1200.8333333333333" y1="442" x2="1200.8333333333333" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1215.0" y1="442" x2="1215.0" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1229.1666666666667" y1="442" x2="1229.1666666666667" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1243.3333333333333" y1="442" x2="1243.3333333333333" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1257.5" y1="442" x2="1257.5" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1271.6666666666667" y1="442" x2="1271.6666666666667" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1285.8333333333333" y1="442" x2="1285.8333333333333" y2="464" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1110,424 1130,424 1130,442" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1130,466 1130,482 1065,482" fill="none" stroke="#2471a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1415" y1="414" x2="1465" y2="414" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="438" x2="1465" y2="438" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="396" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="425" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">B4</text>
+<polygon points="1494,409 1506,419 1506,409 1494,419" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="408" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="412" x2="1545.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="412" x2="1560.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="412" x2="1575.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="412" x2="1590.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="412" x2="1605.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="412" x2="1620.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="412" x2="1635.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="412" x2="1650.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="412" x2="1665.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="412" x2="1680.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="412" x2="1695.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="412" x2="1710.0" y2="430" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,414 1530,414 1530,412" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,432 1530,438 1465,438" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1415" y1="468" x2="1465" y2="468" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="492" x2="1465" y2="492" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="453" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="482" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">C4</text>
+<polygon points="1494,463 1506,473 1506,463 1494,473" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="465" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="469" x2="1545.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="469" x2="1560.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="469" x2="1575.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="469" x2="1590.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="469" x2="1605.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="469" x2="1620.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="469" x2="1635.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="469" x2="1650.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="469" x2="1665.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="469" x2="1680.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="469" x2="1695.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="469" x2="1710.0" y2="487" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,468 1530,468 1530,469" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,489 1530,492 1465,492" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1015" y1="547" x2="1065" y2="547" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="985" y1="605" x2="1065" y2="605" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1065" y="519" width="260" height="103" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1073" y="536" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Flat A3</text>
+<polygon points="1088,541 1102,553 1102,541 1088,553" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1095" y="567" font-size="9" fill="#2c3e50" text-anchor="middle" font-weight="normal">TRV</text>
+<rect x="1130" y="561" width="170" height="30" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1144.1666666666667" y1="565" x2="1144.1666666666667" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1158.3333333333333" y1="565" x2="1158.3333333333333" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1172.5" y1="565" x2="1172.5" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1186.6666666666667" y1="565" x2="1186.6666666666667" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1200.8333333333333" y1="565" x2="1200.8333333333333" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1215.0" y1="565" x2="1215.0" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1229.1666666666667" y1="565" x2="1229.1666666666667" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1243.3333333333333" y1="565" x2="1243.3333333333333" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1257.5" y1="565" x2="1257.5" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1271.6666666666667" y1="565" x2="1271.6666666666667" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1285.8333333333333" y1="565" x2="1285.8333333333333" y2="587" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1110,547 1130,547 1130,565" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1130,589 1130,605 1065,605" fill="none" stroke="#2471a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1415" y1="537" x2="1465" y2="537" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="561" x2="1465" y2="561" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="519" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="548" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">B3</text>
+<polygon points="1494,532 1506,542 1506,532 1494,542" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="531" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="535" x2="1545.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="535" x2="1560.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="535" x2="1575.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="535" x2="1590.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="535" x2="1605.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="535" x2="1620.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="535" x2="1635.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="535" x2="1650.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="535" x2="1665.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="535" x2="1680.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="535" x2="1695.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="535" x2="1710.0" y2="553" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,537 1530,537 1530,535" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,555 1530,561 1465,561" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1415" y1="591" x2="1465" y2="591" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="615" x2="1465" y2="615" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="576" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="605" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">C3</text>
+<polygon points="1494,586 1506,596 1506,586 1494,596" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="588" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="592" x2="1545.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="592" x2="1560.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="592" x2="1575.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="592" x2="1590.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="592" x2="1605.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="592" x2="1620.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="592" x2="1635.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="592" x2="1650.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="592" x2="1665.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="592" x2="1680.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="592" x2="1695.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="592" x2="1710.0" y2="610" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,591 1530,591 1530,592" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,612 1530,615 1465,615" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1015" y1="670" x2="1065" y2="670" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="985" y1="728" x2="1065" y2="728" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1065" y="642" width="260" height="103" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1073" y="659" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Flat A2</text>
+<polygon points="1088,664 1102,676 1102,664 1088,676" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1095" y="690" font-size="9" fill="#2c3e50" text-anchor="middle" font-weight="normal">TRV</text>
+<rect x="1130" y="684" width="170" height="30" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1144.1666666666667" y1="688" x2="1144.1666666666667" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1158.3333333333333" y1="688" x2="1158.3333333333333" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1172.5" y1="688" x2="1172.5" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1186.6666666666667" y1="688" x2="1186.6666666666667" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1200.8333333333333" y1="688" x2="1200.8333333333333" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1215.0" y1="688" x2="1215.0" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1229.1666666666667" y1="688" x2="1229.1666666666667" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1243.3333333333333" y1="688" x2="1243.3333333333333" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1257.5" y1="688" x2="1257.5" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1271.6666666666667" y1="688" x2="1271.6666666666667" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1285.8333333333333" y1="688" x2="1285.8333333333333" y2="710" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1110,670 1130,670 1130,688" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1130,712 1130,728 1065,728" fill="none" stroke="#2471a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1415" y1="660" x2="1465" y2="660" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="684" x2="1465" y2="684" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="642" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="671" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">B2</text>
+<polygon points="1494,655 1506,665 1506,655 1494,665" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="654" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="658" x2="1545.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="658" x2="1560.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="658" x2="1575.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="658" x2="1590.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="658" x2="1605.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="658" x2="1620.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="658" x2="1635.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="658" x2="1650.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="658" x2="1665.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="658" x2="1680.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="658" x2="1695.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="658" x2="1710.0" y2="676" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,660 1530,660 1530,658" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,678 1530,684 1465,684" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1415" y1="714" x2="1465" y2="714" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="738" x2="1465" y2="738" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="699" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="728" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">C2</text>
+<polygon points="1494,709 1506,719 1506,709 1494,719" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="711" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="715" x2="1545.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="715" x2="1560.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="715" x2="1575.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="715" x2="1590.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="715" x2="1605.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="715" x2="1620.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="715" x2="1635.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="715" x2="1650.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="715" x2="1665.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="715" x2="1680.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="715" x2="1695.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="715" x2="1710.0" y2="733" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,714 1530,714 1530,715" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,735 1530,738 1465,738" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1015" y1="793" x2="1065" y2="793" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="985" y1="851" x2="1065" y2="851" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1065" y="765" width="260" height="103" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1073" y="782" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Flat A1</text>
+<polygon points="1088,787 1102,799 1102,787 1088,799" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1095" y="813" font-size="9" fill="#2c3e50" text-anchor="middle" font-weight="normal">TRV</text>
+<rect x="1130" y="807" width="170" height="30" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1144.1666666666667" y1="811" x2="1144.1666666666667" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1158.3333333333333" y1="811" x2="1158.3333333333333" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1172.5" y1="811" x2="1172.5" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1186.6666666666667" y1="811" x2="1186.6666666666667" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1200.8333333333333" y1="811" x2="1200.8333333333333" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1215.0" y1="811" x2="1215.0" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1229.1666666666667" y1="811" x2="1229.1666666666667" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1243.3333333333333" y1="811" x2="1243.3333333333333" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1257.5" y1="811" x2="1257.5" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1271.6666666666667" y1="811" x2="1271.6666666666667" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1285.8333333333333" y1="811" x2="1285.8333333333333" y2="833" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1110,793 1130,793 1130,811" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1130,835 1130,851 1065,851" fill="none" stroke="#2471a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1415" y1="783" x2="1465" y2="783" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="807" x2="1465" y2="807" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="765" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="794" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">B1</text>
+<polygon points="1494,778 1506,788 1506,778 1494,788" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="777" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="781" x2="1545.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="781" x2="1560.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="781" x2="1575.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="781" x2="1590.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="781" x2="1605.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="781" x2="1620.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="781" x2="1635.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="781" x2="1650.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="781" x2="1665.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="781" x2="1680.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="781" x2="1695.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="781" x2="1710.0" y2="799" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,783 1530,783 1530,781" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,801 1530,807 1465,807" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1415" y1="837" x2="1465" y2="837" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="1385" y1="861" x2="1465" y2="861" stroke="#2471a3" stroke-width="2.5"/>
+<rect x="1465" y="822" width="300" height="50" rx="6" fill="#fdfefe" stroke="#909497" stroke-dasharray="4 3"/>
+<text x="1737" y="851" font-size="11.5" fill="#2c3e50" text-anchor="start" font-weight="bold">C1</text>
+<polygon points="1494,832 1506,842 1506,832 1494,842" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<rect x="1530" y="834" width="195" height="26" rx="3" fill="#fff" stroke="#2c3e50" stroke-width="1.6"/>
+<line x1="1545.0" y1="838" x2="1545.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1560.0" y1="838" x2="1560.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1575.0" y1="838" x2="1575.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1590.0" y1="838" x2="1590.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1605.0" y1="838" x2="1605.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1620.0" y1="838" x2="1620.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1635.0" y1="838" x2="1635.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1650.0" y1="838" x2="1650.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1665.0" y1="838" x2="1665.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1680.0" y1="838" x2="1680.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1695.0" y1="838" x2="1695.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1710.0" y1="838" x2="1710.0" y2="856" stroke="#2c3e50" stroke-width="1.2"/>
+<polyline points="1510,837 1530,837 1530,838" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1530,858 1530,861 1465,861" fill="none" stroke="#2471a3" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1050" y="887" font-size="9.5" fill="#34495e" text-anchor="start" font-weight="normal">Per flat: 6.19 kW at 90/70, equal split [ASM], DN15 branches, TRV on every radiator group.</text>
+<text x="1050" y="898" font-size="9.5" fill="#34495e" text-anchor="start" font-weight="normal">Radiators EN 442, n = 1.3, rated 1.25 x flat load at 90/70/20 [ASM].</text>
+<polygon points="979,917 991,931 979,931 991,917" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<polygon points="1009,917 1021,931 1009,931 1021,917" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="975" y="928" font-size="9.5" fill="#2c3e50" text-anchor="end" font-weight="bold">V-B</text>
+<text x="1025" y="928" font-size="9.5" fill="#2c3e50" text-anchor="start" font-weight="normal">iso</text>
+<polygon points="1379,917 1391,931 1379,931 1391,917" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<polygon points="1409,917 1421,931 1409,931 1421,917" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<text x="1375" y="928" font-size="9.5" fill="#2c3e50" text-anchor="end" font-weight="bold">V-B</text>
+<text x="1425" y="928" font-size="9.5" fill="#2c3e50" text-anchor="start" font-weight="normal">iso</text>
+<polyline points="880,950 1415,950" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1385,980 880,980" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<line x1="979" y1="950" x2="991" y2="950" stroke="#f4f6f6" stroke-width="6"/>
+<line x1="1379" y1="950" x2="1391" y2="950" stroke="#f4f6f6" stroke-width="6"/>
+<line x1="985" y1="930" x2="985" y2="980" stroke="#2471a3" stroke-width="4"/>
+<line x1="1385" y1="930" x2="1385" y2="980" stroke="#2471a3" stroke-width="4"/>
+<text x="892" y="1010" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Trunk: DN50 steel, 30 m [ASM], 1.33 kg/s, 0.63 m/s, 3.1 kPa per leg.</text>
+<text x="892" y="1025" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Loss 0.25 W/(m K) [ASM], air 4 K above outdoor [ASM]: the loss in the unheated pilotis is not recoverable.</text>
+<text x="892" y="1040" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Inside the building: risers 0.25 and branches 0.15 W/(m K), 18 C [ASM]; 70 % of that loss heats the rooms [ASM].</text>
+<text x="892" y="1055" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Balancing valves V-B on each return riser (5 kPa [ASM]); TRV 10 kPa [ASM]; radiator 2 kPa [ASM].</text>
+<text x="892" y="1070" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Design flow 1.33 kg/s = 4.92 m3/h at 20 K (90/70 C [ASM]); secondary head 32.7 kPa, primary (boiler) 20 kPa [ASM].</text>
+<text x="892" y="1085" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">Single-loop head without a header: 52.7 kPa (5.5 m).</text>
+<rect x="1450" y="1000" width="320" height="142" fill="#fff" stroke="#bbb"/>
+<text x="1462" y="1018" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">Legend</text>
+<line x1="1462" y1="1036" x2="1500" y2="1036" stroke="#c0392b" stroke-width="3"/>
+<text x="1506" y="1040" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">heating flow</text>
+<line x1="1600" y1="1036" x2="1638" y2="1036" stroke="#2471a3" stroke-width="3"/>
+<text x="1644" y="1040" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">return</text>
+<line x1="1462" y1="1056" x2="1500" y2="1056" stroke="#9a7d0a" stroke-width="3"/>
+<text x="1506" y="1060" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">natural gas</text>
+<line x1="1600" y1="1056" x2="1638" y2="1056" stroke="#17a589" stroke-width="3"/>
+<text x="1644" y="1060" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">condensate</text>
+<line x1="1462" y1="1076" x2="1500" y2="1076" stroke="#707b7c" stroke-width="5"/>
+<text x="1506" y="1080" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">flue</text>
+<line x1="1600" y1="1076" x2="1638" y2="1076" stroke="#d68910" stroke-width="2.5" stroke-dasharray="7 4"/>
+<text x="1644" y="1080" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">DHW (model)</text>
+<circle cx="1475" cy="1100" r="10" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="1475" y="1104" text-anchor="middle" font-size="9.5" fill="#7d3c98" font-weight="bold">T</text>
+<text x="1492" y="1104" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">sensor</text>
+<circle cx="1612" cy="1100" r="10" fill="#fff" stroke="#1e8449" stroke-width="1.8"/><text x="1612" y="1104" text-anchor="middle" font-size="9.5" fill="#1e8449" font-weight="bold">HM</text>
+<text x="1629" y="1104" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">heat meter</text>
+<line x1="1462" y1="1124" x2="1500" y2="1124" stroke="#7d3c98" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="1506" y="1128" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">signal</text>
+<text x="1600" y="1128" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">valve: bow-tie</text>
+<rect x="40" y="940" width="790" height="150" rx="6" fill="#fdf2f2" stroke="#c0392b" stroke-dasharray="5 4"/>
+<text x="52" y="960" font-size="12.5" fill="#922b21" text-anchor="start" font-weight="bold">Open points for review (remove before external use)</text>
+<text x="52" y="980.0" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">1. Riser load split. The report sizes R1 and R2 for half the load each (DN32, 0.664 kg/s). The layout file puts flat A of each floor on R1 and flats B, C on R2:</text>
+<text x="66" y="994.5" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">6 and 12 of 18 flats. With equal flat loads and the same sizing rule: R1 0.443 kg/s, DN25, 0.82 m/s, 7.8 kPa; R2 0.885 kg/s, DN32, 0.94 m/s, 7.3 kPa (report: 4.2 kPa).</text>
+<text x="52" y="1009.0" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">2. Primary flow basis. In the header study the 'design' primary flow is the radiators' rated flow: 1.25 x the building design flow (about 1.66 against 1.33 kg/s).</text>
+<text x="66" y="1023.5" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">The primary-pump energy (389 kWh/yr, Corfu) is therefore about 1.25^3 = 1.95 x the value at 1.33 kg/s (about 197 kWh/yr); the P1 duty above uses 1.33 kg/s.</text>
+<text x="66" y="1038.0" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">The effect on efficiency is small but not isolated by a run (the 70 %-flow case gives +0.2 point).</text>
+<text x="52" y="1052.5" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">3. Flat loads. Hydraulics use an equal split (6.19 kW per flat); the thermal model uses weights 1.15 (F1), 1.25 (F6) and 0.9 (F2-F5) [ASM].</text>
+<text x="52" y="1067.0" font-size="10" fill="#641e16" text-anchor="start" font-weight="normal">4. Boiler size 116.3 kW is the Corfu case (size ratio 1.04); Athens (105.4 kW) and Thessaloniki-TOTEE (136.0 kW) boilers are not sized here.</text>
+<rect x="20" y="1170" width="880" height="250" rx="6" fill="#fff" stroke="#bbb"/>
+<text x="32" y="1190" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Equipment and pipe schedule (design values, report Sec. 2-7)</text>
+<text x="34" y="1212" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">B1</text>
+<text x="100" y="1212" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Condensing gas boiler</text>
+<text x="300" y="1212" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">116.3 kW out, 119.9 kW in (GCV); size ratio 1.04 (Corfu); turndown 1:5 [ASM]</text>
+<text x="34" y="1231" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">P1</text>
+<text x="100" y="1231" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Primary pump (A)</text>
+<text x="300" y="1231" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">4.92 m3/h, 20 kPa (boiler dp [ASM]), eta 0.45 [ASM]; constant flow</text>
+<text x="34" y="1250" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">P2</text>
+<text x="100" y="1250" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Secondary pump</text>
+<text x="300" y="1250" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">4.92 m3/h, 32.7 kPa (pipes, TRV, radiators, balancing [ASM]); const. or prop. pressure</text>
+<text x="34" y="1269" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">H1</text>
+<text x="100" y="1269" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Low-loss header</text>
+<text x="300" y="1269" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">same flow on both sides at design; size not designed</text>
+<text x="34" y="1288" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Gas</text>
+<text x="100" y="1288" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Gas pipe</text>
+<text x="300" y="1288" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">DN32, 12 m + 30 %, 11.0 Nm3/h, 0.63 mbar, 3.3 m/s (budget 1 mbar [ASM])</text>
+<text x="34" y="1307" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Flue</text>
+<text x="100" y="1307" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">PP flue</text>
+<text x="300" y="1307" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">DN80, 6 m + 2 bends + terminal, 160 Pa, 8.6 m/s (roughness 0.1 mm [ASM])</text>
+<text x="34" y="1326" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Trunk</text>
+<text x="100" y="1326" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Steel pipe</text>
+<text x="300" y="1326" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">DN50, 30 m [ASM], 1.33 kg/s, 0.63 m/s, 3.1 kPa per leg</text>
+<text x="34" y="1345" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">R1, R2</text>
+<text x="100" y="1345" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Risers (report)</text>
+<text x="300" y="1345" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">DN32, 19.4 m [ASM], 0.664 kg/s, 0.71 m/s, 4.2 kPa per leg each (half the load: see open point 1)</text>
+<text x="34" y="1364" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Flats</text>
+<text x="100" y="1364" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Branches, radiators</text>
+<text x="300" y="1364" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">DN15, 6.19 kW per flat at 90/70/20; EN 442 n = 1.3, rated 1.25 x load [ASM]</text>
+<text x="34" y="1383" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Pump</text>
+<text x="100" y="1383" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">Single loop, no header</text>
+<text x="300" y="1383" font-size="10.5" fill="#34495e" text-anchor="start" font-weight="normal">160 W electric at 52.7 kPa, 4.92 m3/h (eta 0.45 [ASM]); fixed speed, 3250 h/yr (Corfu)</text>
+<rect x="920" y="1170" width="860" height="250" rx="6" fill="#fff" stroke="#bbb"/>
+<text x="932" y="1190" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Seasonal efficiency by hydraulic arrangement (hourly model, 19-year series, heating + hot water)</text>
+<text x="932" y="1238" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="bold">City (load)</text>
+<text x="1090" y="1224" font-size="10.5" fill="#922b21" text-anchor="start" font-weight="bold">A  decoupled header (baseline)</text>
+<text x="1440" y="1224" font-size="10.5" fill="#1e8449" text-anchor="start" font-weight="bold">B  primary follows secondary</text>
+<text x="1090" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">eta GCV</text>
+<text x="1160" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">eta NCV</text>
+<text x="1230" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">condens.</text>
+<text x="1300" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">Tbi mean</text>
+<text x="1440" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">eta GCV</text>
+<text x="1510" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">eta NCV</text>
+<text x="1580" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">condens.</text>
+<text x="1650" y="1238" font-size="10.5" fill="#566573" text-anchor="start" font-weight="bold">Tbi mean</text>
+<text x="932" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Corfu (111.4 kW)</text>
+<text x="1090" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">85.2 %</text>
+<text x="1160" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">94.4 %</text>
+<text x="1230" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">17 %</text>
+<text x="1300" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">61.7 C</text>
+<text x="1440" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">88.4 %</text>
+<text x="1510" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">97.9 %</text>
+<text x="1580" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">91 %</text>
+<text x="1650" y="1260" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">42.3 C</text>
+<text x="932" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Athens (105.4 kW)</text>
+<text x="1090" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">85.0 %</text>
+<text x="1160" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">94.2 %</text>
+<text x="1230" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">15 %</text>
+<text x="1300" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">62.7 C</text>
+<text x="1440" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">87.8 %</text>
+<text x="1510" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">97.3 %</text>
+<text x="1580" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">89 %</text>
+<text x="1650" y="1282" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">43.5 C</text>
+<text x="932" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="bold">Thessaloniki (136.0 kW)</text>
+<text x="1090" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">85.1 %</text>
+<text x="1160" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">94.3 %</text>
+<text x="1230" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">12 %</text>
+<text x="1300" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">64.4 C</text>
+<text x="1440" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">88.5 %</text>
+<text x="1510" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">98.1 %</text>
+<text x="1580" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">85 %</text>
+<text x="1650" y="1304" font-size="11" fill="#2c3e50" text-anchor="start" font-weight="normal">43.8 C</text>
+<text x="932" y="1332" font-size="11" fill="#34495e" text-anchor="start" font-weight="bold">Difference B minus A (GCV): Corfu 3.2, Athens 2.8, Thessaloniki 3.4 points</text>
+<text x="932" y="1358" font-size="10.3" fill="#566573" text-anchor="start" font-weight="normal">NCV = GCV x 1.108 (natural gas, gas B [ASM]); condens. = share of boiler heat delivered with condensing flue gas (return below dew point minus 5 K).</text>
+<text x="932" y="1373" font-size="10.3" fill="#566573" text-anchor="start" font-weight="normal">Recommended quote (report): 85-90 % GCV, 87.8 % field-informed. Field data: UK trial 82.5-85.3 %, Minnesota about 90 % (basis not stated).</text>
+<text x="932" y="1388" font-size="10.3" fill="#566573" text-anchor="start" font-weight="normal">Unified model without any by-pass or separator: 89.8-90.9 %. A and B bracket the arrangement; the real Greek block is not measured.</text>
+<text x="932" y="1403" font-size="10.3" fill="#566573" text-anchor="start" font-weight="normal">Open data cover other buildings: the model reproduces UK median temperatures within 1.6 K after fitting four parameters.</text>
+<text x="932" y="1418" font-size="10.3" fill="#566573" text-anchor="start" font-weight="normal">No Greek boiler, radiator or gas measurements were available; all hydraulic values are catalogue-class assumptions.</text>
+<rect x="20" y="1436" width="1760" height="66" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<line x1="520" y1="1436" x2="520" y2="1502" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1010" y1="1436" x2="1010" y2="1502" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1260" y1="1436" x2="1260" y2="1502" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1420" y1="1436" x2="1420" y2="1502" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="20" y1="1469" x2="1780" y2="1469" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="32" y="1451" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Prepared by</text>
+<text x="32" y="1488" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Νικας Μαρκος, MSc Thermal Power &amp; Fluid Engineering</text>
+<text x="532" y="1451" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Drawing</text>
+<text x="532" y="1488" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Plant 7 - gas condensing boiler + radiators, concept P&amp;ID</text>
+<text x="1022" y="1451" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Revision</text>
+<text x="1022" y="1488" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">A</text>
+<text x="1272" y="1451" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Date</text>
+<text x="1272" y="1488" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">2026-12-01</text>
+<text x="1432" y="1451" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Status</text>
+<text x="1432" y="1488" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Concept, not for construction</text>
+</svg>

@@ -49,6 +49,13 @@ main{max-width:960px;margin:0 auto;padding:26px 20px 50px}
 .plant.wide{grid-column:1/-1}
 .plant figure.diagram{margin:12px 0 2px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--pale)}
 .plant figure.diagram img{display:block;width:100%;height:auto}
+.plant.pid figure.diagram{background:#fff;padding:6px}
+.plant.pid figure.diagram img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:200;display:none;background:rgba(8,18,32,.94);overflow:auto;padding:56px 20px 24px}
+.lightbox.open{display:block}
+.lightbox img{display:block;margin:0 auto;width:min(1800px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.lightbox .close{position:fixed;top:10px;right:14px;z-index:2;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;line-height:1;background:#fff;color:var(--navy);cursor:pointer}
+.lightbox .hint{margin:0 auto 10px;max-width:900px;color:#dce9f8;font-size:13px;text-align:center}
 .plants .note{margin:34px 0 12px;color:#5a6577;font-size:15px;max-width:760px}
 #costs-title{margin-top:44px}
 #plants-title{padding-left:calc(clamp(160px,22vw,260px) - 21px)}
@@ -153,6 +160,14 @@ footer a{color:var(--navy)}
         <p>Νέος επίδαφιος λέβητας αερίου συμπύκνωσης 116 kW με ρυθμιζόμενο καυστήρα, γραμμή και σωλήνωση αερίου, ανιχνευτή αερίου, επένδυση καμινάδας και υδραυλικό κεφαλάρι. Καλύπτει όλο το φορτίο θέρμανσης και τη δεξαμενή ζεστού νερού που υπάρχει ήδη. Δεν έχει γεωτρήσεις ούτε μονάδες στην ταράτσα.</p>
         <span class="go">Άνοιγμα του 3D μοντέλου →</span>
       </a>
+      <a class="plant pid" href="plant7-pid.svg" target="_blank" rel="noopener" data-pid>
+        <span class="code">P7</span>
+        <p>Διάγραμμα σωληνώσεων και οργάνων (P&amp;ID) του P7: λέβητας συμπύκνωσης, καπνοδόχος, υδραυλικό κεφαλάρι, δύο στήλες και τα 18 διαμερίσματα. Πατήστε για μεγέθυνση.</p>
+        <figure class="diagram">
+          <img src="plant7-pid.svg" alt="Διάγραμμα σωληνώσεων και οργάνων (P&amp;ID) του συστήματος θέρμανσης P7: λέβητας συμπύκνωσης, υδραυλικό κεφαλάρι, στήλες και διαμερίσματα." loading="lazy">
+        </figure>
+        <span class="go">Μεγέθυνση του διαγράμματος →</span>
+      </a>
       <a class="plant wide" href="https://markonika.github.io/EnergySystems/plant7_heating_explained.html">
         <span class="code">P7</span>
         <p>Πώς ένας λέβητας αερίου συμπύκνωσης θερμαίνει ένα συγκρότημα 18 διαμερισμάτων, Άνοιγμα της σελίδας.</p>
@@ -206,5 +221,25 @@ footer a{color:var(--navy)}
   </section>
 </main>
 <footer>By Nika Marko · <a href="https://github.com/Markonika/EnergySystems">Source on GitHub</a></footer>
+<div class="lightbox" id="pidLightbox" role="dialog" aria-modal="true" aria-label="Διάγραμμα σωληνώσεων και οργάνων P7">
+  <button class="close" type="button" aria-label="Κλείσιμο">×</button>
+  <p class="hint">P7 · Διάγραμμα σωληνώσεων και οργάνων · κλείσιμο με Esc ή κλικ στο φόντο · <a href="plant7-pid.svg" target="_blank" rel="noopener" style="color:#9cc4ee">άνοιγμα σε νέα καρτέλα</a></p>
+  <img src="plant7-pid.svg" alt="Διάγραμμα σωληνώσεων και οργάνων (P&amp;ID) του συστήματος θέρμανσης P7 σε πλήρες μέγεθος.">
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('pidLightbox');
+  if(!lb)return;
+  var pic=lb.querySelector('img'),btn=lb.querySelector('.close');
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  function open(){lb.classList.add('open');document.body.style.overflow='hidden';btn.focus();}
+  document.querySelectorAll('[data-pid]').forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();open();});
+  });
+  btn.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target!==pic)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+</script>
 </body>
 </html>
