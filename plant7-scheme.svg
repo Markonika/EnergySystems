@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-label="Schematic of the P7 heating plant: gas supply, condensing boiler, exhaust, boiler pump, low-loss header, radiator pump, main trunk, risers and 18 flats">
+<title>P7 heating plant schematic</title>
+<style>
+ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;fill:#5a6675}
+ .ttl{fill:#17202a;font-weight:700}
+ .lab{fill:#17202a;font-weight:600}
+ .hb{stroke:#5a6675;stroke-width:1.5;fill:#eef3f9}
+ .fl{stroke:#5a6675;stroke-width:1.5;fill:none}
+ .small{font-size:11px;fill:#5a6675}
+</style>
+<rect width="960" height="450" fill="#ffffff"/>
+
+<!-- pipes drawn first so the components sit on top -->
+<line x1="80" y1="395" x2="95" y2="395" stroke="#d49a1a" stroke-width="7" stroke-linecap="round"/>
+<line x1="230" y1="335" x2="330" y2="335" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<line x1="230" y1="385" x2="330" y2="385" stroke="#2b7bb9" stroke-width="5" stroke-linecap="round"/>
+<line x1="370" y1="335" x2="740" y2="335" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<line x1="370" y1="385" x2="758" y2="385" stroke="#2b7bb9" stroke-width="5" stroke-linecap="round"/>
+
+<line x1="560" y1="335" x2="560" y2="95" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<line x1="578" y1="385" x2="578" y2="95" stroke="#2b7bb9" stroke-width="5" stroke-linecap="round"/>
+<line x1="560" y1="139" x2="600" y2="139" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<line x1="560" y1="209" x2="600" y2="209" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<line x1="560" y1="279" x2="600" y2="279" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+
+<line x1="740" y1="335" x2="740" y2="95" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<line x1="758" y1="385" x2="758" y2="95" stroke="#2b7bb9" stroke-width="5" stroke-linecap="round"/>
+<line x1="740" y1="139" x2="780" y2="139" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<line x1="740" y1="209" x2="780" y2="209" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<line x1="740" y1="279" x2="780" y2="279" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+
+<!-- components -->
+<rect x="8" y="377" width="72" height="36" rx="8" class="hb"/>
+<text x="44" y="432" text-anchor="middle" class="lab">Gas supply</text>
+
+<rect x="95" y="290" width="135" height="125" rx="10" class="hb"/>
+<path d="M162 385 q-14 -22 0 -40 q4 12 14 16 q8 -10 2 -26 q22 20 12 50z" fill="#e67e22"/>
+<text x="162" y="440" text-anchor="middle" class="lab">Condensing boiler</text>
+
+<rect x="195" y="70" width="30" height="220" rx="6" class="hb"/>
+<text x="210" y="60" text-anchor="middle" class="lab">Exhaust</text>
+
+<circle cx="280" cy="335" r="22" class="hb"/>
+<path d="M270 325 l22 10 l-22 10z" fill="#17202a"/>
+<text x="280" y="298" text-anchor="middle" class="lab">Boiler pump</text>
+
+<rect x="330" y="300" width="40" height="115" rx="8" class="hb"/>
+<text x="350" y="440" text-anchor="middle" class="lab">Low-loss header</text>
+
+<circle cx="440" cy="335" r="22" class="hb"/>
+<path d="M430 325 l22 10 l-22 10z" fill="#17202a"/>
+<text x="440" y="298" text-anchor="middle" class="lab">Radiator pump</text>
+
+<rect x="480" y="316" width="90" height="88" rx="8" class="fl"/>
+<text x="525" y="432" text-anchor="middle" class="lab">Main trunk DN50</text>
+
+<rect x="548" y="84" width="50" height="242" rx="8" class="fl"/>
+<text x="573" y="76" text-anchor="middle" class="lab">Risers DN32</text>
+
+<rect x="610" y="95" width="100" height="58" rx="8" class="hb"/>
+<rect x="624" y="129" width="44" height="12" rx="3" fill="#c0392b" opacity="0.75"/>
+<text x="686" y="129" text-anchor="middle" class="small">flat</text>
+<rect x="610" y="165" width="100" height="58" rx="8" class="hb"/>
+<rect x="624" y="199" width="44" height="12" rx="3" fill="#c0392b" opacity="0.75"/>
+<text x="686" y="199" text-anchor="middle" class="small">flat</text>
+<rect x="610" y="235" width="100" height="58" rx="8" class="hb"/>
+<rect x="624" y="269" width="44" height="12" rx="3" fill="#c0392b" opacity="0.75"/>
+<text x="686" y="269" text-anchor="middle" class="small">flat</text>
+
+<rect x="790" y="95" width="100" height="58" rx="8" class="hb"/>
+<rect x="804" y="129" width="44" height="12" rx="3" fill="#c0392b" opacity="0.75"/>
+<text x="866" y="129" text-anchor="middle" class="small">flat</text>
+<rect x="790" y="165" width="100" height="58" rx="8" class="hb"/>
+<rect x="804" y="199" width="44" height="12" rx="3" fill="#c0392b" opacity="0.75"/>
+<text x="866" y="199" text-anchor="middle" class="small">flat</text>
+<rect x="790" y="235" width="100" height="58" rx="8" class="hb"/>
+<rect x="804" y="269" width="44" height="12" rx="3" fill="#c0392b" opacity="0.75"/>
+<text x="866" y="269" text-anchor="middle" class="small">flat</text>
+
+<text x="800" y="76" text-anchor="middle" class="lab">18 flats in total (6 drawn)</text>
+<text x="480" y="22" text-anchor="middle" class="ttl">Schematic of the P7 plant, not to scale</text>
+</svg>
