@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 168" width="320" height="168" role="img" aria-label="Moored floating buoy held by a curved mooring line to the seabed">
+<title>Mooring-line dynamics</title>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#14325C"/>
+    <stop offset="1" stop-color="#1f4677"/>
+  </linearGradient>
+</defs>
+<rect width="320" height="168" fill="url(#sky)"/>
+
+<!-- sea surface -->
+<path d="M0 78 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V168 H0 Z" fill="#0e2a4a" opacity="0.75"/>
+<path d="M0 78 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#6f9cc8" stroke-width="1.6" opacity="0.7"/>
+
+<!-- seabed -->
+<path d="M0 148 q40 -8 80 0 t80 0 t80 0 t80 0 V168 H0 Z" fill="#0a1e36"/>
+<path d="M0 148 q40 -8 80 0 t80 0 t80 0 t80 0" fill="none" stroke="#2c5178" stroke-width="1.4"/>
+
+<!-- mooring line, catenary from buoy to anchor -->
+<path d="M104 96 C 150 122, 196 136, 250 146" fill="none" stroke="#cfe0f5" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+
+<!-- anchor -->
+<circle cx="250" cy="146" r="5" fill="none" stroke="#cfe0f5" stroke-width="2"/>
+<path d="M250 139 v10 M243 146 h14" stroke="#cfe0f5" stroke-width="2" stroke-linecap="round"/>
+
+<!-- buoy hull -->
+<path d="M78 84 h44 l-7 16 h-30 z" fill="#E0712C"/>
+<rect x="86" y="66" width="28" height="18" rx="3" fill="#f2f6fb"/>
+<rect x="93" y="56" width="14" height="11" rx="2" fill="#E0712C"/>
+<line x1="84" y1="84" x2="116" y2="84" stroke="#0a1e36" stroke-width="2" opacity="0.35"/>
+<path d="M100 56 v-9" stroke="#cfe0f5" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="100" cy="44" r="2.6" fill="#E0712C"/>
+
+<!-- motion arcs -->
+<path d="M126 52 q8 6 0 12" fill="none" stroke="#8fb6dd" stroke-width="1.5" opacity="0.65"/>
+<path d="M134 48 q11 9 0 20" fill="none" stroke="#8fb6dd" stroke-width="1.5" opacity="0.4"/>
+
+<!-- tension arrow along the top of the line -->
+<path d="M150 108 l10 2 M150 108 l7 -5 M150 108 l3 8" stroke="#E0712C" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.95"/>
+</svg>
