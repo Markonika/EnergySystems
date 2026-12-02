@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greece HTHP Jobs and Economics Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2436; --ink-soft:#4A5A5F; --paper:#EEF2F2; --card:#FFFFFF; --line:#D8DEDC;
+  --accent:#1479A8; --accent-deep:#0E5577; --warm:#C26A1B; --violet:#7A4EA3; --grey:#8C969A;
+  --good:#2F7D55; --bad:#B03A2E; --shadow:0 1px 2px rgba(15,36,54,.06),0 6px 20px rgba(15,36,54,.05);
+  --radius:10px; --serif:'Spectral',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --ink:#E7EEED; --ink-soft:#9FB2B0; --paper:#0B1A20; --card:#102A32; --line:#1E3B42;
+   --accent:#3A9AC8; --accent-deep:#8CCBEA; --warm:#D27A2A; --violet:#9378CC; --grey:#7C8A8F; --good:#6FC79B; --bad:#E08A7C; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
+}
+:root[data-theme="dark"]{ --ink:#E7EEED; --ink-soft:#9FB2B0; --paper:#0B1A20; --card:#102A32; --line:#1E3B42;
+   --accent:#3A9AC8; --accent-deep:#8CCBEA; --warm:#D27A2A; --violet:#9378CC; --grey:#7C8A8F; --good:#6FC79B; --bad:#E08A7C; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:70px;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .4em;}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);} h2{font-size:1.55rem;margin-top:0;} h3{font-size:1.1rem;}
+p{max-width:72ch;margin:.6em 0;} a{color:var(--accent-deep);}
+.mono{font-family:var(--mono);} .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+@media(max-width:640px){.wrap{padding:0 16px;}}
+header.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+header.site .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap;}
+header.site .brand{font-family:var(--serif);font-weight:600;white-space:nowrap;}
+header.site nav{display:flex;gap:4px 14px;flex-wrap:wrap;flex:1;font-size:.85rem;}
+header.site nav a{text-decoration:none;color:var(--ink-soft);padding:4px 2px;} header.site nav a:hover{color:var(--accent-deep);}
+button,select,input{font:inherit;color:var(--ink);}
+button{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:.85rem;}
+button:hover{border-color:var(--accent);} button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+section.block{padding:42px 0 14px;border-top:1px solid var(--line);}
+section.block:first-of-type{border-top:0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;}
+.note{font-size:.85rem;color:var(--ink-soft);max-width:80ch;}
+.banner{border:1px solid var(--warm);border-left-width:5px;border-radius:8px;background:color-mix(in srgb,var(--warm) 8%,var(--card));padding:10px 14px;margin:16px 0;font-size:.9rem;max-width:90ch;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;font-size:.8rem;}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;color:var(--ink-soft);}
+.chip b{color:var(--ink);font-weight:600;} .chip.ok{border-color:var(--good);} .chip.warn{border-color:var(--warm);}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px;margin-top:10px;}
+.ctrls label{display:block;font-size:.78rem;color:var(--ink-soft);margin-bottom:3px;}
+.ctrls select,.ctrls input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:.85rem;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;}
+.stat .v{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1;} .stat .l{font-size:.78rem;color:var(--ink-soft);} .stat .d{font-size:.75rem;color:var(--ink-soft);font-family:var(--mono);margin-top:3px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px;}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr;}}
+.chartbox{position:relative;height:310px;} .chartbox.tall{height:420px;}
+.ct{font-size:.85rem;font-weight:600;color:var(--ink);margin:0 0 6px;} .cs{font-size:.78rem;color:var(--ink-soft);margin:0 0 8px;}
+details.dt{margin-top:8px;font-size:.8rem;} details.dt summary{cursor:pointer;color:var(--accent-deep);font-weight:500;}
+.scroll{overflow-x:auto;margin-top:8px;}
+table.t{border-collapse:collapse;width:100%;font-size:.8rem;}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;}
+table.t th{color:var(--ink-soft);font-weight:600;white-space:nowrap;position:sticky;top:0;background:var(--card);}
+table.t td.n,table.t th.n{text-align:right;font-family:var(--mono);white-space:nowrap;}
+table.t input{width:76px;padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:var(--paper);text-align:right;font-family:var(--mono);font-size:.78rem;}
+table.t input.mod{border-color:var(--warm);}
+td.flag-bad{color:var(--bad);font-weight:600;} td.flag-ok{color:var(--good);font-weight:600;}
+.finding{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;}
+.finding .no{font-family:var(--mono);color:var(--accent-deep);font-weight:600;}
+.finding dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:3px 12px;font-size:.88rem;} .finding dt{color:var(--ink-soft);} .finding dd{margin:0;}
+@media(max-width:640px){.finding dl{grid-template-columns:1fr;}}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:6px;}
+.tools{display:grid;gap:18px;margin-top:12px;}
+.tool h3{margin-bottom:6px;} .tool .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}
+.tool input[type=url],.tool input[type=text],.tool input[type=number]{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);min-width:240px;flex:1;}
+.log{font-size:.8rem;color:var(--ink-soft);min-height:1.2em;margin-top:10px;} .log div{padding:2px 0;} .log .ok{color:var(--good);} .log .bad{color:var(--bad);}
+footer{padding:36px 0 60px;font-size:.8rem;color:var(--ink-soft);}
+#errBanner{display:none;position:fixed;bottom:12px;left:12px;right:12px;z-index:90;background:var(--card);border:1px solid var(--bad);border-radius:8px;padding:8px 12px;font-size:.8rem;}
+.tools{grid-template-columns:minmax(0,1fr)!important}.tools>*,.card.tool{min-width:0;max-width:100%}.card.tool input,.card.tool select{max-width:100%;box-sizing:border-box}.card.tool .row{flex-wrap:wrap}.card.tool p,.card.tool .mono{overflow-wrap:anywhere}
+#secTable td:nth-child(n+12){min-width:230px;max-width:300px;font-size:.74rem;line-height:1.35;vertical-align:top}#secTable td{vertical-align:top}
+@media(max-width:700px){header.site{position:static}header.site nav{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;order:3;white-space:nowrap;padding-bottom:6px}header.site .wrap{min-height:0;padding-top:8px}}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:10px}@media(max-width:860px){.mapgrid{grid-template-columns:1fr}}
+.maprow{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.mapkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--ink-soft)}.mapkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid var(--ink-soft)}
+.mapwrap{position:relative}#mapSvg{width:100%;height:auto;display:block}.land{fill:color-mix(in srgb,var(--line) 55%,var(--card));stroke:var(--ink-soft);stroke-width:.6}
+.site{stroke:var(--card);stroke-width:1.6;fill-opacity:.88;cursor:pointer}.site:hover,.site:focus{stroke:var(--ink);stroke-width:2.2;outline:none}.lbl{font-size:12px;font-style:italic;fill:var(--ink-soft)}.lead{stroke:var(--ink-soft);stroke-width:.7;fill:none}
+.maptip{position:absolute;pointer-events:none;display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.78rem;line-height:1.45;max-width:250px;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:5}
+.maplist label{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;padding:3px 0;color:var(--ink)}.maplist input{margin-top:4px}.maplist .mn{color:var(--ink-soft);font-family:var(--mono);font-size:.74rem}
+#priceTable td{vertical-align:top}#priceTable th{white-space:normal;vertical-align:bottom;line-height:1.25}#priceTable input{width:74px}#priceTable td:last-child{min-width:320px;font-size:.78rem;line-height:1.45}#priceTable td:first-child{white-space:nowrap}
+#priceTable tr.seltr td{background:color-mix(in srgb,var(--accent) 9%,transparent)}#priceTable button{padding:3px 10px;font-size:.78rem}
+#mapSvg{touch-action:none;cursor:grab;background:color-mix(in srgb,var(--accent) 5%,var(--card));border-radius:8px;border:1px solid var(--line)}#mapSvg.grab{cursor:grabbing}#mapSvg:focus-visible{outline:3px solid var(--warm);outline-offset:-3px}
+.land{vector-effect:non-scaling-stroke}.site{vector-effect:non-scaling-stroke;stroke-width:1.6px}.xsite{fill:none;stroke:var(--ink-soft);stroke-width:1.6px;stroke-dasharray:2 2;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:all}.xsite:hover,.xsite:focus{stroke:var(--ink);outline:none}.xk{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px dashed var(--ink-soft);box-sizing:border-box;margin-right:5px}.selring{fill:none;stroke:var(--ink);stroke-width:2.2px;vector-effect:non-scaling-stroke;pointer-events:none}
+.cl ellipse{fill:transparent;stroke:var(--ink-soft);stroke-width:1.1px;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;cursor:pointer}.cl:hover ellipse,.cl.on ellipse{stroke:var(--warm);stroke-width:2px;fill:color-mix(in srgb,var(--warm) 7%,transparent)}.cl{outline:none}.cl:focus-visible ellipse{stroke:var(--warm);stroke-width:2.4px}.cl .mlbl{pointer-events:none}
+.sname{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;pointer-events:none;display:none}.cityd{fill:var(--ink-soft)}.cityl{font-size:10px;fill:var(--ink-soft);paint-order:stroke;stroke:var(--card);stroke-width:2.5px;pointer-events:none}
+.map-zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px}.map-zoom button{width:34px;height:34px;padding:0;font-size:18px;line-height:1}.mapz{position:absolute;left:10px;bottom:8px;font-size:.74rem}
+.chk{display:flex;gap:6px;align-items:center;font-size:.85rem;padding-bottom:6px}.mapdetail{min-width:0;border:1px solid var(--line);border-radius:8px;padding:12px 14px}.mapempty{color:var(--ink-soft);font-size:.85rem;padding:30px 0;text-align:center}
+.kv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:3px 12px;font-size:.8rem;margin:6px 0}.kv dt{color:var(--ink-soft)}.kv dd{margin:0}.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.maprow>div{min-width:0;max-width:100%}.maprow select{max-width:100%}@media(max-width:700px){.maprow>div{flex:1 1 100%}.maprow select{width:100%}}.maplist,.maplist label,#mapNote,#mapDetail{overflow-wrap:anywhere}.mapcols>div{min-width:0}.maprow>div{display:flex;flex-direction:column;gap:3px}.mapcols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.75fr);gap:20px;margin-top:16px}@media(max-width:860px){.mapcols{grid-template-columns:1fr}}.mapdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid var(--ink-soft)}
+.sr{position:absolute;left:-9999px;}
+</style>
+</head>
+<body>
+<a class="sr" href="#overview">Skip to content</a>
+<header class="site"><div class="wrap">
+  <span class="brand">Greece HTHP: jobs and economics</span>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#map">Map</a><a href="#economics">Economics</a><a href="#jobs">Jobs</a><a href="#sectors">Sectors</a><a href="#prices">Price cases</a><a href="#audit">Audit</a><a href="#sources">Sources and gaps</a><a href="#data">Data and updates</a></nav>
+  <button id="themeBtn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+</div></header>
+<div id="errBanner" role="alert"></div>
+<main class="wrap">
+
+<section class="block" id="overview">
+  <h1>Industrial high-temperature heat pumps in Greece: jobs and economics</h1>
+  <p>An interactive version of the scenario model in the companion paper on turbocompressor high-temperature heat pumps (HTHPs) in Greek industry. It rebuilds the paper's investment, energy-cost and employment calculations, shows where the paper's method is weak, and lets you test other prices, capital costs, COPs and employment factors.</p>
+  <div class="banner"><b>Read this first.</b> These are benchmark and scenario calculations, not forecasts. Sector potentials are mostly the paper's own assumptions; the Greek employment factor comes from 2005 data for non-industrial investments; no Greek heat-pump workforce data were found. Yellow-flagged choices (domestic share, labour cost, discount rate) are the author's assumptions. See the Audit and Gaps sections.</div>
+  <div class="chips" id="chips" aria-live="polite"></div>
+  <div class="card">
+    <h3>Cases</h3>
+    <div class="ctrls" id="ctrls"></div>
+    <div class="presets"><span>Presets:</span>
+      <button type="button" data-preset="published">As published (paper)</button>
+      <button type="button" data-preset="jobs">Corrected jobs</button>
+      <button type="button" data-preset="stress">Stress: Eurostat prices, DEA capex, COP x0.8</button>
+      <button type="button" data-preset="carbon">Eurostat prices + ETS, DEA capex</button>
+    </div>
+  </div>
+  <div class="cards" id="headline"></div>
+  <div class="card"><h3>Selected case against the paper</h3><div class="scroll"><table class="t" id="cmpTable"></table></div>
+  <p class="note">"Paper" columns always use the paper's own method and inputs. "Selected" columns use the cases chosen above.</p></div>
+</section>
+
+<section class="block" id="map">
+  <h2>Where the heat pumps could go</h2>
+  <p class="note">Approximate locations of the Greek sites and clusters in the paper (city or area level; markers are not exact plant positions). Marker area shows the selected case's investment for that sector, shared equally between its listed sites. This is an illustration, not a site-level estimate. Greece outline: geo-countries dataset.</p>
+  <div class="card mapcard">
+    <div class="maprow">
+      <div><label for="mapMode">Colour by</label><select id="mapMode"><option value="family">Heat-pump family</option><option value="payback">Payback including O&amp;M</option><option value="margin">COP against break-even</option><option value="invest">Investment per site</option></select></div>
+      <div><label for="mapSize">Marker area</label><select id="mapSize"><option value="inv">Investment per site</option><option value="heat">Heat per site</option><option value="jobs">Construction FTE-years</option><option value="uni">Same for all</option></select></div>
+      <div><label for="mapGo">Go to a site</label><select id="mapGo"></select></div>
+      <label class="chk"><input type="checkbox" id="mapCl"> Cluster outlines</label><label class="chk"><input type="checkbox" id="mapNm"> Site names</label><label class="chk"><input type="checkbox" id="mapEx"> Candidate sites (not in paper)</label>
+    </div>
+    <div class="maprow" style="margin-top:8px"><span class="mn">Fly to:</span><span id="mapFly" class="presets"></span></div>
+    <div id="mapKey" class="mapkey" style="margin-top:8px"></div>
+    <div class="mapgrid">
+      <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 712 720" tabindex="0" role="application" aria-label="Interactive map of Greece with the application sites of industrial high-temperature heat pumps. Arrow keys pan, plus and minus zoom, zero resets."></svg>
+        <div class="map-zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">&minus;</button><button type="button" id="zReset" aria-label="Reset view">&#8634;</button></div>
+        <div class="mapz mn">Zoom <span id="mapZoomRead">1.0x</span></div><div id="mapTip" class="maptip" role="status"></div></div>
+      <div id="mapDetail" class="mapdetail"></div>
+    </div>
+    <div class="mapcols">
+      <div><p class="ct">Sectors on the map</p><div class="btns" style="margin:0 0 6px"><button type="button" id="mapAll">All</button><button type="button" id="mapNone">None</button></div><div id="mapList" class="maplist"></div><p class="cs" id="mapNote"></p></div>
+      <div><p class="ct">Clusters</p><p class="cs">Totals of the sites in each cluster, for the case chosen under Overview</p><div class="scroll" id="tCl"></div></div>
+    </div>
+    <details class="dt"><summary>Show data</summary><div class="scroll" id="tMap"></div></details>
+  </div>
+</section>
+
+<section class="block" id="economics">
+  <h2>Economics</h2>
+  <p class="note">All economics are for the 2040 stock; investment is the cumulative 2026&ndash;2040 spend. Payback is simple (undiscounted). The price and capex grid uses the Central scenario and the COP factor chosen above.</p>
+  <div class="grid2">
+    <div class="card"><p class="ct">Payback by price case and capex case</p><p class="cs">Left panel of Figure 10 in the revised paper. Central scenario, simple payback including O&amp;M, years</p><div class="chartbox"><canvas id="cPay" role="img" aria-label="Payback by price and capex case"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tPay"></div></details></div>
+    <div class="card"><p class="ct">Design-point COP of each sector against the break-even COP of each price case</p><p class="cs">Right panel of Figure 10 in the revised paper. Vertical lines: the COP below which the heat pump costs more to run than the gas boiler, one per price case. If you change the COP factor, hollow markers show the adjusted COPs.</p><div class="chartbox tall"><canvas id="cCop" role="img" aria-label="Sector COP and break-even COP"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tCop"></div></details></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><p class="ct">Installed capacity, 2026&ndash;2040</p><p class="cs">MW of heat delivered</p><div class="chartbox"><canvas id="cCap" role="img" aria-label="Installed capacity by scenario"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tCap"></div></details></div>
+    <div class="card"><p class="ct">Cumulative investment, 2026&ndash;2040</p><p class="cs">EUR million, selected capex case</p><div class="chartbox"><canvas id="cInv" role="img" aria-label="Cumulative investment by scenario"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tInv"></div></details></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><p class="ct">Investment and net annual saving by sector</p><p class="cs">Selected scenario; EUR million (investment) and EUR million per year (saving after O&amp;M)</p><div class="chartbox tall"><canvas id="cSec" role="img" aria-label="Investment and net saving by sector"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tSec"></div></details></div>
+    <div class="card"><p class="ct">Levelised cost of heat by sector</p><p class="cs">Heat pump against gas boiler, EUR per kWh of heat (discount rate and life as set in Data and updates)</p><div class="chartbox tall"><canvas id="cLcoh" role="img" aria-label="Levelised cost of heat by sector"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tLcoh"></div></details></div>
+  </div>
+</section>
+
+<section class="block" id="jobs">
+  <h2>Jobs</h2>
+  <p class="note">Construction jobs are FTE-years over 2026&ndash;2040; operation jobs are permanent staff at the 2040 stock; manufacturing is jobs per year. The comparison charts always show the paper's method against a corrected case (mid factor, 60 % domestic spending), whatever is selected above.</p>
+  <div class="grid2">
+    <div class="card"><p class="ct">Construction phase: paper method against corrected</p><p class="cs">FTE-years in Greece, 2026&ndash;2040</p><div class="chartbox"><canvas id="cJobC" role="img" aria-label="Construction jobs, paper and corrected"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tJobC"></div></details></div>
+    <div class="card"><p class="ct">Selected case: direct, indirect and induced</p><p class="cs">FTE-years in Greece, 2026&ndash;2040</p><div class="chartbox"><canvas id="cJobS" role="img" aria-label="Direct indirect induced jobs"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tJobS"></div></details></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><p class="ct">Operation and maintenance</p><p class="cs">Jobs at the 2040 stock; whiskers: EUR 55,000 to 27,000 per FTE</p><div class="chartbox"><canvas id="cJobO" role="img" aria-label="O and M jobs"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tJobO"></div></details></div>
+    <div class="card"><p class="ct">Manufacturing in Greece</p><p class="cs">Jobs per year; a subset of the direct jobs, not additive</p><div class="chartbox"><canvas id="cJobM" role="img" aria-label="Manufacturing jobs"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tJobM"></div></details></div>
+  </div>
+  <div class="card" style="margin-top:18px"><p class="ct">Construction FTE-years by sector (selected scenario and case)</p><p class="cs">Allocated in proportion to investment</p><div class="chartbox tall"><canvas id="cJobSec" role="img" aria-label="Construction jobs by sector"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tJobSec"></div></details></div>
+  <div class="card" style="margin-top:18px"><h3>Scale check</h3><div class="scroll"><table class="t" id="scaleTable"></table></div><p class="note">Greek employment, 3rd quarter 2025 (ELSTAT): manufacturing 423.1 thousand, construction 204.8 thousand persons. Persons, not FTE.</p></div>
+</section>
+
+<section class="block" id="sectors">
+  <h2>Sectors</h2>
+  <p class="note">The 14 sectors of the paper. Orange-outlined cells differ from the defaults; edits are saved in this browser only and recalculate everything. "Cost used" follows the capex case.</p>
+  <div class="card" style="margin-bottom:14px"><p class="ct">Prices by sector (optional)</p><p class="cs">Large and mid-size plants pay different prices. Each sector has an electricity and a gas price factor (1.00 = the price of the case in use). Eurostat's two electricity bands differ by about 5 % (EUR 0.1614 for 20-70 GWh/yr against 0.1533 for 70-150 GWh/yr), which is the only sourced step. The button below applies that step by size of plant: +5 % below 20 GWh/yr of electricity per site, -5 % above 70, and the same step for gas below 2.8 and above 28 GWh/yr of fuel per site. The gas step and the extension below 20 GWh are our assumptions, and the site counts are the paper's listed sites. Edit any factor in the table below.</p>
+    <button type="button" id="btnSize">Apply size-based factors (illustrative)</button> <button type="button" id="btnSizeReset">Reset all factors to 1</button></div>
+  <div class="grid2">
+    <div class="card"><p class="ct">Technical potential by sector</p><p class="cs">Low to high potential in MW of heat; labels give the range, which the scenarios scale (Low uses the low end, Central the midpoint, High the high end)</p><div class="chartbox tall" style="height:540px"><canvas id="cPot" role="img" aria-label="Technical potential range by sector"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tPot"></div></details></div>
+    <div class="card"><p class="ct">Installed cost by sector</p><p class="cs">EUR per kW of heat: the paper's value against the DEA-adjusted value. They differ only for the closed-cycle sectors</p><div class="chartbox tall" style="height:540px"><canvas id="cCost" role="img" aria-label="Installed cost per kW by sector, paper and DEA-adjusted"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tCost"></div></details></div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="scroll"><table class="t" id="secTable"></table></div></div>
+</section>
+
+<section class="block" id="prices">
+  <h2>Price cases</h2>
+  <p class="note">Each case is a set of energy prices. The first two columns of results show what each case gives for the scenario, capital cost and COP factor chosen under Overview. Pick the case that drives the headline numbers with the "Use" button; editing a value selects that case automatically. Effective gas price = gas price + ETS price x gas emission factor x share borne. Break-even COP = electricity price x boiler efficiency / effective gas price.</p>
+  <div class="card"><div class="scroll"><table class="t" id="priceTable"></table></div></div>
+  <div class="card" style="margin-top:14px"><p class="ct">Add your own price case</p><p class="cs">Electricity and gas in EUR per kWh (gas per kWh of fuel), carbon price in EUR per tonne, and the share of the gas CO2 that bears it (0 to 1). The new case is selected straight away and stays in this browser.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end"><div style="display:flex;flex-direction:column;gap:3px"><label for="pcName">Name</label><input id="pcName" type="text" maxlength="30" placeholder="My case" style="width:150px"></div><div style="display:flex;flex-direction:column;gap:3px"><label for="pcPe">Electricity</label><input id="pcPe" type="number" step="0.005" style="width:90px"></div><div style="display:flex;flex-direction:column;gap:3px"><label for="pcPg">Gas</label><input id="pcPg" type="number" step="0.001" style="width:90px"></div><div style="display:flex;flex-direction:column;gap:3px"><label for="pcEts">ETS (EUR/t)</label><input id="pcEts" type="number" step="5" style="width:90px"></div><div style="display:flex;flex-direction:column;gap:3px"><label for="pcShare">Share borne</label><input id="pcShare" type="number" step="0.1" style="width:90px"></div><button type="button" id="btnAddCase">Add case</button></div></div>
+  <div class="grid2">
+    <div class="card"><p class="ct">Prices by case</p><p class="cs">EUR per kWh. The effective gas price adds the carbon cost to the gas price</p><div class="chartbox"><canvas id="cPrice" role="img" aria-label="Electricity, gas and effective gas price by price case"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tPrice"></div></details></div>
+    <div class="card"><p class="ct">Payback against the electricity price</p><p class="cs">Central scenario, including O&amp;M, with the capital cost and COP factor chosen above. One curve per case's effective gas price; dots mark each case's own electricity price. Curves stop where there is no payback or it exceeds 40 years</p><div class="chartbox"><canvas id="cPbEl" role="img" aria-label="Payback against electricity price for each price case"></canvas></div><details class="dt"><summary>Show data</summary><div class="scroll" id="tPbEl"></div></details></div>
+  </div>
+</section>
+
+<section class="block" id="audit">
+  <h2>Audit of the paper's investment and jobs section</h2>
+  <div class="card"><h3>Reproduction check</h3><p class="note">The explorer's model, run with the paper's inputs, against the numbers printed in the paper.</p><div class="scroll"><table class="t" id="reproTable"></table></div></div>
+  <div class="card" style="margin-top:18px"><h3>Findings</h3><div id="findings"></div></div>
+</section>
+
+<section class="block" id="sources">
+  <h2>Sources and gaps</h2>
+  <div class="card"><h3>Published figures used or checked</h3><div class="scroll"><table class="t" id="benchTable"></table></div></div>
+  <div class="card" style="margin-top:18px"><h3>What is missing</h3><div class="scroll"><table class="t" id="gapTable"></table></div></div>
+</section>
+
+<section class="block" id="data">
+  <h2>Data and updates</h2>
+  <p class="note">This page runs entirely in your browser. Most statistics-office, company and agency sites do not allow other pages to read them, so the page cannot scrape them. It can read open data interfaces that allow it (the Eurostat API), a JSON file you host, and files you import.</p>
+  <div class="tools">
+    <div class="card tool"><h3>1. Eurostat prices (live)</h3><p class="note">Fetches the latest Greek industrial gas price (nrg_pc_203, 10,000&ndash;100,000 GJ) and electricity price (nrg_pc_205, 20&ndash;70 GWh) from the Eurostat API, excluding VAT and recoverable taxes, and adds them as a "Live Eurostat" price case. If your browser or network blocks the request, nothing changes.</p>
+      <div class="row"><label>ETS price to add (EUR/t) <input type="number" id="liveEts" value="0" min="0" step="1"></label><label>Share of gas CO<sub>2</sub> borne (0&ndash;1) <input type="number" id="liveShare" value="0" min="0" max="1" step="0.1"></label><button class="primary" id="btnEuro" type="button">Fetch from Eurostat</button></div></div>
+    <div class="card tool"><h3>2. Your own JSON feed</h3><p class="note">Point to a JSON file you host (with cross-origin access enabled) to update prices, sector data or constants. Values outside plausible ranges are rejected. Format: <span class="mono">{"prices":[{"name":"Paper","pe":0.15,"pg":0.06,"ets":0,"share":0}], "sectors":{"Refining (4 complexes)":{"plo":80,"phi":200,"cp":900,"cd":900,"cop":5,"hrs":7500}}, "const":{"om":0.02,"rate":0.08}}</span></p>
+      <div class="row"><input type="url" id="feedUrl" placeholder="https://example.org/hthp-feed.json" aria-label="Feed URL"><button class="primary" id="btnFeed" type="button">Load feed</button></div></div>
+    <div class="card tool"><h3>3. Import, export and reset</h3>
+      <div class="row"><button id="btnExpJson" type="button">Export inputs (JSON)</button><button id="btnExpXlsx" type="button">Export results (xlsx)</button><label class="note">Import JSON or xlsx <input type="file" id="fileIn" accept=".json,.xlsx"></label><button id="btnReset" type="button">Reset everything to defaults</button></div>
+      <div class="row"><label>Discount rate <input type="number" id="inRate" step="0.005" min="0" max="0.3"></label><label>Life (years) <input type="number" id="inLife" step="1" min="5" max="40"></label><label>O&amp;M (share of capex) <input type="number" id="inOm" step="0.005" min="0" max="0.1"></label><label>Labour cost per O&amp;M FTE (EUR) <input type="number" id="inCost" step="1000" min="15000" max="120000"></label><label>Labour share of O&amp;M <input type="number" id="inLab" step="0.05" min="0" max="1"></label></div></div>
+    <div class="card tool"><h3>4. Page watchers</h3><p class="note">Checks whether a source page has changed since you last looked (compares a fingerprint of the text). Most sites block this from a web page; those are reported as unreachable rather than guessed.</p>
+      <div class="row"><button id="btnWatch" type="button">Check source pages now</button></div><div id="watchOut" class="log"></div></div>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+</section>
+</main>
+<footer><div class="wrap">Companion workbook: Greece_HTHP_jobs_economics_matrix.xlsx (same model, live formulas). Prices and statistics looked up October&ndash;November 2026. Benchmark and scenario calculations, not forecasts.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script>
+(function(){
+'use strict';
+const DEF={
+ "prices": [
+  {
+   "name": "Paper",
+   "pe": 0.15,
+   "pg": 0.06,
+   "ets": 0,
+   "share": 0,
+   "note": "Bellos et al. 2025 prices as used in the paper. No carbon price."
+  },
+  {
+   "name": "Eurostat 2025",
+   "pe": 0.157,
+   "pg": 0.0424,
+   "ets": 0,
+   "share": 0,
+   "note": "Electricity: mean of Greek Eurostat H1 2025 bands 20-70 GWh/yr (0.1614) and 70-150 GWh/yr (0.1533) as reported by in.gr. Gas: Eurostat H2 2025, 10,000-100,000 GJ/yr band, EUR 4.24 per 100 kWh. Tax basis of the gas figure not stated in the source article."
+  },
+  {
+   "name": "Eurostat+ETS",
+   "pe": 0.157,
+   "pg": 0.0424,
+   "ets": 85.6,
+   "share": 1,
+   "note": "As above plus EU ETS average price for September 2026 (EUR 85.6/t, GMK Center) on 100 % of the gas CO2. UPPER BOUND on the carbon effect: free allocation and non-ETS (small) plants reduce the exposed share."
+  }
+ ],
+ "const": {
+  "eta": 0.9,
+  "efGas": 0.196,
+  "efEl": 0.252,
+  "om": 0.02,
+  "life": 25,
+  "rate": 0.08,
+  "lowF": 0.47058823529411764,
+  "highF": 1.7647058823529411,
+  "jobsPaper": 24.75,
+  "eurPerUsd": 0.92,
+  "iea": 10.869565217391305,
+  "split": {
+   "direct": 0.5649,
+   "indirect": 0.2329,
+   "induced": 0.2022
+  },
+  "dom": {
+   "Paper": 1,
+   "Adjusted": 0.6,
+   "Low": 0.4
+  },
+  "labShare": 0.5,
+  "costFTE": {
+   "lowJobs": 55000,
+   "central": 40000,
+   "highJobs": 27000
+  },
+  "eqShare": 0.5,
+  "localEq": 0.3,
+  "ehpaJobs": 117000,
+  "ehpaMfg": 0.37,
+  "ehpaTurn": 14500
+ },
+ "scen": {
+  "Low": {
+   "s30": 0.1,
+   "s35": 0.25,
+   "s40": 0.4,
+   "learn": 0,
+   "note": "Low potential; 40 % of it by 2040; no cost learning"
+  },
+  "Central": {
+   "s30": 0.2,
+   "s35": 0.45,
+   "s40": 0.7,
+   "learn": 0.02,
+   "note": "Mid potential; 70 % by 2040; 2 % per year cost learning"
+  },
+  "High": {
+   "s30": 0.35,
+   "s35": 0.7,
+   "s40": 1,
+   "learn": 0.03,
+   "note": "High potential; 100 % by 2040; 3 % per year cost learning"
+  }
+ },
+ "sectors": [
+  {
+   "name": "Refining (4 complexes)",
+   "short": "Refining",
+   "tech": "MVR / R718 turbo",
+   "plo": 80,
+   "phi": 200,
+   "cp": 900,
+   "cd": 900,
+   "cop": 5,
+   "hrs": 7500,
+   "basis": "assumption: one 20-50 MW steam-upgrading unit per complex, benchmarked to BASF 50 MW",
+   "dbasis": "MVR: DEA brief does not cover MVR; paper value kept"
+  },
+  {
+   "name": "Hydrogen, CCS, e-fuels (Corinth, Amyntaio)",
+   "short": "Hydrogen / e-fuels",
+   "tech": "Closed-cycle HFO",
+   "plo": 30,
+   "phi": 45,
+   "cp": 800,
+   "cd": 1550,
+   "cop": 4.4,
+   "hrs": 6000,
+   "basis": "derived: 25-30 % of 100 MWe electrolysis as heat, upgraded at COP 4.4 (G4)",
+   "dbasis": "DEA 1,550 (closed-cycle, lift 65 K)"
+  },
+  {
+   "name": "Alumina / aluminium",
+   "short": "Alumina",
+   "tech": "MVR / R718 turbo",
+   "plo": 20,
+   "phi": 50,
+   "cp": 900,
+   "cd": 900,
+   "cop": 5,
+   "hrs": 7500,
+   "basis": "assumption: 1-2 flash-vapour MVR units",
+   "dbasis": "MVR: paper value kept"
+  },
+  {
+   "name": "Ammonia / fertilisers (Kavala)",
+   "short": "Ammonia",
+   "tech": "MVR / R718 turbo",
+   "plo": 5,
+   "phi": 15,
+   "cp": 900,
+   "cd": 900,
+   "cop": 5,
+   "hrs": 7000,
+   "basis": "derived: ~14 MW steam load of the ammonia unit",
+   "dbasis": "MVR: paper value kept"
+  },
+  {
+   "name": "Food, beverage, dairy, brewing",
+   "short": "Food & beverage",
+   "tech": "Closed-cycle HFO / NH3 / CO2",
+   "plo": 80,
+   "phi": 130,
+   "cp": 800,
+   "cd": 1550,
+   "cop": 3.6,
+   "hrs": 5000,
+   "basis": "derived: Marina et al. EU food potential (5.5 GW) x Greek share of EU food-industry energy (~1.9 %)",
+   "dbasis": "DEA 1,550 (closed-cycle, lift 75 K)"
+  },
+  {
+   "name": "Paper and tissue",
+   "short": "Paper & tissue",
+   "tech": "Cascade / MVR / rev. Brayton",
+   "plo": 10,
+   "phi": 30,
+   "cp": 1000,
+   "cd": 1950,
+   "cop": 3,
+   "hrs": 7500,
+   "basis": "assumption based on Oinofyta and board mills; 165 C steam needs cascades",
+   "dbasis": "DEA 1,550 + 200 steam + 200 lift above 75 K (85 to 165 C)"
+  },
+  {
+   "name": "Pharmaceuticals",
+   "short": "Pharmaceuticals",
+   "tech": "Oil-free closed-cycle HFO",
+   "plo": 30,
+   "phi": 60,
+   "cp": 900,
+   "cd": 1550,
+   "cop": 3.6,
+   "hrs": 5000,
+   "basis": "assumption: 107 production units, average 0.3-0.6 MW HP each",
+   "dbasis": "DEA 1,550"
+  },
+  {
+   "name": "Textiles, cotton, olive pomace",
+   "short": "Textiles / olive",
+   "tech": "tCO2 / HFO / rev. Brayton",
+   "plo": 20,
+   "phi": 50,
+   "cp": 800,
+   "cd": 1550,
+   "cop": 3.2,
+   "hrs": 3000,
+   "basis": "assumption: seasonal drying and finishing loads",
+   "dbasis": "DEA 1,550"
+  },
+  {
+   "name": "Building materials (drying)",
+   "short": "Building materials",
+   "tech": "Closed-cycle HFO",
+   "plo": 5,
+   "phi": 20,
+   "cp": 800,
+   "cd": 1550,
+   "cop": 5,
+   "hrs": 5000,
+   "basis": "assumption: brick and tile drying",
+   "dbasis": "DEA 1,550"
+  },
+  {
+   "name": "Wastewater sludge drying",
+   "short": "Sludge drying",
+   "tech": "MVR / R718 turbo",
+   "plo": 25,
+   "phi": 35,
+   "cp": 900,
+   "cd": 900,
+   "cop": 8,
+   "hrs": 7000,
+   "basis": "derived: Psyttalia ~22 MW latent duty plus other large WWTPs",
+   "dbasis": "MVR: paper value kept"
+  },
+  {
+   "name": "Desalination (MVC / brine ZLD)",
+   "short": "Desalination",
+   "tech": "MVR / MVC",
+   "plo": 5,
+   "phi": 15,
+   "cp": 1000,
+   "cd": 1000,
+   "cop": 6,
+   "hrs": 6000,
+   "basis": "assumption: brine concentrators for island plants",
+   "dbasis": "MVR: paper value kept"
+  },
+  {
+   "name": "District heating (W. Macedonia)",
+   "short": "District heating",
+   "tech": "Large NH3 / HFO / CO2",
+   "plo": 70,
+   "phi": 140,
+   "cp": 700,
+   "cd": 700,
+   "cop": 3.5,
+   "hrs": 3500,
+   "basis": "derived: 20-40 % of ~350 MWth installed; consistent with EUR 39 m heat-pump budget in Kozani",
+   "dbasis": "Large district-heating units: not covered by the DEA process-heat brief; paper value kept"
+  },
+  {
+   "name": "Data-centre heat recovery",
+   "short": "Data centres",
+   "tech": "Closed-cycle HFO / HC",
+   "plo": 20,
+   "phi": 60,
+   "cp": 700,
+   "cd": 1550,
+   "cop": 4.6,
+   "hrs": 6000,
+   "basis": "assumption: heat offtake for 7-20 % of ~300 MW announced load",
+   "dbasis": "DEA 1,550 (closed-cycle, lift 60 K)"
+  },
+  {
+   "name": "Carnot batteries (pilots)",
+   "short": "Carnot batteries",
+   "tech": "Closed-cycle HFO + ORC",
+   "plo": 10,
+   "phi": 50,
+   "cp": 800,
+   "cd": 1550,
+   "cop": 3.9,
+   "hrs": 2500,
+   "basis": "assumption: pilot plants at lignite sites; heat-pump part only",
+   "dbasis": "DEA 1,550"
+  }
+ ],
+ "repro": [
+  {
+   "q": "Central: cumulative investment 2026-40 (EUR m)",
+   "paper": 328,
+   "wb": 327.898633027384
+  },
+  {
+   "q": "Low: cumulative investment (EUR m)",
+   "paper": 135,
+   "wb": 135.2
+  },
+  {
+   "q": "High: cumulative investment (EUR m)",
+   "paper": 612,
+   "wb": 611.662070007277
+  },
+  {
+   "q": "Mid-potential investment, full potential (EUR m)",
+   "paper": 542,
+   "wb": 541.5
+  },
+  {
+   "q": "Low-potential envelope at 400 EUR/kW basis (EUR m)",
+   "paper": 159,
+   "wb": 159.058823529412
+  },
+  {
+   "q": "High-potential envelope at 1,500 EUR/kW basis (EUR m)",
+   "paper": 1315,
+   "wb": 1314.70588235294
+  },
+  {
+   "q": "Central: installed capacity 2040 (MWth)",
+   "paper": 458,
+   "wb": 458.5
+  },
+  {
+   "q": "Central: heat 2040 (TWh/yr)",
+   "paper": 2.5,
+   "wb": 2.53925
+  },
+  {
+   "q": "Central: electricity use 2040 (TWh/yr)",
+   "paper": 0.6,
+   "wb": 0.590755815470761
+  },
+  {
+   "q": "Central: fuel avoided (TWh/yr)",
+   "paper": 2.8,
+   "wb": 2.82138888888889
+  },
+  {
+   "q": "Central: net energy-cost saving, paper prices (EUR m/yr)",
+   "paper": 81,
+   "wb": 80.6699610127192
+  },
+  {
+   "q": "Central: construction job-years, Greek I-O",
+   "paper": 8115,
+   "wb": 8115.49116742776
+  },
+  {
+   "q": "Central: construction job-years, IEA",
+   "paper": 3564,
+   "wb": 3564.11557638461
+  },
+  {
+   "q": "Central: permanent O&M-related jobs",
+   "paper": 162,
+   "wb": 162.309823348555
+  },
+  {
+   "q": "Central: manufacturing jobs/yr (30 % local)",
+   "paper": 26,
+   "wb": 26.4580276304855
+  },
+  {
+   "q": "Central: payback, total (yr)",
+   "paper": 4.1,
+   "wb": 4.06469308911262
+  }
+ ],
+ "findings": [
+  {
+   "n": "1",
+   "does": "\"Net energy-cost saving\" (Table 6, 7) is fuel saved x gas price minus electricity x electricity price. The 2 % O&M the paper assumes in the text is not subtracted.",
+   "found": "Re-running the model code confirms O&M is never deducted. Table 6 paybacks are therefore energy-only.",
+   "effect": "Central saving EUR 80.7 m/yr falls to about EUR 74 m/yr after O&M (EUR 6.6 m/yr); simple payback 4.1 to about 4.4 years. Short-payback sectors move little; seasonal sectors move more.",
+   "where": "Econ L vs K; Price_sens B",
+   "status": "Correct: either deduct O&M or rename the row \"energy saving\"."
+  },
+  {
+   "n": "2",
+   "does": "Manufacturing jobs use 8.07 jobs per EUR m of output = 117,000 / 14,500.",
+   "found": "The EHPA 117,000 counts all heat-pump jobs (manufacturing, installation, service); EUR 14.5 bn is manufacturing turnover only. EHPA says about 37 % are in manufacturing, so manufacturing intensity is about 2.99 jobs per EUR m.",
+   "effect": "Central manufacturing jobs/yr fall from about 26 to about 10; High from 49 to about 18.",
+   "where": "Jobs rows 28-29; Assumptions B56-B57",
+   "status": "Correct."
+  },
+  {
+   "n": "3",
+   "does": "Manufacturing jobs are listed in addition to the construction-phase and O&M jobs.",
+   "found": "The Greek I-O \"direct\" jobs already include domestic production of machinery and electrical equipment (about 40 % of the source's investment mix). Adding manufacturing jobs risks counting them twice.",
+   "effect": "Do not add the manufacturing line to the construction totals.",
+   "where": "Jobs note E29",
+   "status": "Clarify in text."
+  },
+  {
+   "n": "4",
+   "does": "\"Permanent O&M-related jobs\" = O&M spend x 24.75 (162 in the central case).",
+   "found": "24.75 is a construction-investment multiplier that includes indirect and induced effects. A labour-based count (O&M spend x labour share / cost per FTE) gives about 80 direct staff (range about 60-120) and about 145 including indirect and induced.",
+   "effect": "162 is defensible only as \"jobs supported\", not as permanent O&M staff.",
+   "where": "Jobs rows 21-25",
+   "status": "Relabel, or replace with the labour-based figure."
+  },
+  {
+   "n": "5",
+   "does": "The Greek I-O factor 24.75 FTE per EUR m is applied to all heat-pump investment and described as \"job-years\".",
+   "found": "The source is a 2010 conference paper using a 2005 I-O table at 2009 prices, covering renewables, building efficiency, vehicles and waste. The figure appears only in its abstract, the unit is FTE, and it counts domestic production only. It is more than twice the IEA industrial-efficiency figure. The paper's bibliography dates it 2016 with a descriptive title.",
+   "effect": "The paper already calls it an \"upper bound\". The mid factor with a 60 % domestic share gives about 43 % of the paper's construction job-years (central: about 3,500 against 8,100).",
+   "where": "Assumptions B31-B44; Jobs rows 12, 18-19",
+   "status": "State vintage and mix; fix the citation (2010; correct title; MPRA record)."
+  },
+  {
+   "n": "6",
+   "does": "IEA factor of 10 jobs per USD 1 m is described as covering \"heat pumps for process heat\".",
+   "found": "The IEA industry chapter text gives about 10 jobs per USD 1 m for industrial energy-efficiency measures in aggregate; I found no heat-pump-specific figure and no price base year.",
+   "effect": "Describe it as industrial energy efficiency in aggregate.",
+   "where": "Benchmarks row 2",
+   "status": "Reword."
+  },
+  {
+   "n": "7",
+   "does": "Gas price EUR 0.06/kWh (Bellos et al.); ratio electricity / gas = 2.5, called \"the binding constraint\".",
+   "found": "Eurostat H2 2025 gives EUR 0.0424/kWh for Greek industrial gas (band 10,000-100,000 GJ; tax basis not stated). Greek industrial electricity is EUR 0.153-0.161/kWh (H1 2025). The measured ratio is about 3.7, i.e. worse than 2.5. The paper's EUR 0.06 is close to Eurostat gas plus the ETS cost at EUR 85.6/t (0.0424 + 0.0168 = 0.059).",
+   "effect": "Break-even COP (the COP below which the heat pump costs more to run than the boiler) rises from 2.25 on the paper's prices to 3.33 on Eurostat prices without a carbon cost, and is 2.39 with full ETS exposure. Central energy saving falls from EUR 80.7 m/yr to EUR 26.9 m/yr on Eurostat prices without carbon (EUR 74.2 m/yr with it); payback including O&M goes from 4.4 to 16.1 years (4.8 with ETS). Sectors with COP 3.0-3.6 (paper, textiles, food, pharmaceuticals) fall to or near break-even without a carbon price. The electricity bands used are for large consumers (20-150 GWh/yr); the same source shows prices falling with band size, so a mid-size plant would pay more, which would worsen these figures.",
+   "where": "Price_sens A, D",
+   "status": "Add a price-case sensitivity; state that 0.06 implicitly includes a carbon price."
+  },
+  {
+   "n": "8",
+   "does": "Central installed cost EUR 700-1,000/kW (sensitivity 400-1,500).",
+   "found": "The Danish Energy Agency catalogue gives EUR 1,550/kW for closed-cycle HTHP up to 150 C including installation, plus 200 for steam and 200 for lift above 75 K. MVR vendors quote EUR 200-1,600/kW. The paper's central values are inside the vendor range but about half of the DEA value for closed-cycle sectors.",
+   "effect": "Total central investment rises from EUR 328 m to about EUR 478 m (+46 %) on the DEA-adjusted mapping; payback including O&M lengthens from 4.4 to 6.7 years on the paper's prices (7.4 with ETS).",
+   "where": "Sectors G; Price_sens B",
+   "status": "Add as a sensitivity."
+  },
+  {
+   "n": "9",
+   "does": "COPs from the reduced-order model are used directly for energy savings.",
+   "found": "They are design-point values. The DEA catalogue gives COP 2.4 at 80 K lift; Arpagaus et al. (2026) report HTHP COP 2-6 and MVR COP 3-11 across installed plants.",
+   "effect": "At 80 % of the paper COPs central payback lengthens from 4.4 to 6.3 years on the paper's prices and to 7.4 with ETS; on Eurostat prices without carbon the portfolio no longer saves energy cost (Price_sens C).",
+   "where": "Price_sens C",
+   "status": "Add seasonal-COP sensitivity."
+  },
+  {
+   "n": "10",
+   "does": "IOBE: 20 jobs per EUR 1 m invested in new pharmaceutical units.",
+   "found": "I could not open the IOBE page (blocked), so the figure and its unit (direct or total jobs) are unverified. It is not used in the model.",
+   "effect": "None (not used in the calculation).",
+   "where": "Gaps",
+   "status": "Check at source."
+  },
+  {
+   "n": "11",
+   "does": "Funding section: capex grants of 30-40 % would cost EUR 100-130 m (central).",
+   "found": "Consistent with 30-40 % of EUR 328 m (EUR 98-131 m). On the DEA-adjusted cost basis (EUR 478 m) the same grant would cost about EUR 145-190 m.",
+   "effect": "Arithmetic checks out for the paper's own capex.",
+   "where": "Econ",
+   "status": "No change needed; note sensitivity."
+  },
+  {
+   "n": "12",
+   "does": "Greek electricity EUR 0.15/kWh.",
+   "found": "Consistent with Eurostat H1 2025 large-consumer bands (EUR 0.153-0.161/kWh), about 2-8 % higher.",
+   "effect": "Minor.",
+   "where": "Assumptions rows 14-15",
+   "status": "No change."
+  }
+ ],
+ "bench": [
+  {
+   "src": "Belegri-Roboli, Markaki, Michaelides (NTUA), \"The effects of environmental investments on employment in the Greek economy: an input-output approach (2010-2020)\"",
+   "what": "Total employment per EUR m of \"green\" investment, Greece",
+   "fig": "24.75 (56.49 % direct, 23.29 % indirect, 20.22 % induced)",
+   "unit": "FTE per EUR 1 m",
+   "year": "Conference paper 2010; MPRA 74488 posted 2016",
+   "cav": "Figure appears only in the abstract; body does not derive it. 2005 Greek I-O table, 2008 employment, 2009 prices, domestic production only (footnote 6: a total table would overstate). Mix: machinery 27 %, construction 24 %, electrical equipment 12 % of spending; categories are renewables, building efficiency, vehicles/biofuels, waste. About 74,300 FTE on about EUR 3 bn per year. Unit is FTE, not stated as job-years. The paper cites it as 2016 with a descriptive title.",
+   "url": "https://mpra.ub.uni-muenchen.de/74488/1/MPRA_paper_74488.pdf"
+  },
+  {
+   "src": "IEA, Sustainable Recovery (2020), industry chapter",
+   "what": "Jobs created by industrial energy-efficiency spending",
+   "fig": "about 10",
+   "unit": "jobs per USD 1 m",
+   "year": "2020; USD base year not stated",
+   "cav": "General industrial efficiency; no heat-pump-specific figure in the page text; no split of construction vs manufacturing.",
+   "url": "https://www.iea.org/reports/sustainable-recovery/industry"
+  },
+  {
+   "src": "EHPA, \"Wanted: half a million heat pump workers\" (Jan 2023)",
+   "what": "European heat-pump industry employment and turnover",
+   "fig": "117,000 people; EUR 14.5 bn; 170+ sites; 37 % manufacturing",
+   "unit": "people, EUR",
+   "year": "Published Jan 2023; data year not stated",
+   "cav": "All heat pumps, not industrial. Paper divides all 117,000 jobs by manufacturing turnover (8.07 jobs per EUR m); manufacturing only gives 2.99.",
+   "url": "https://www.ehpa.org/news-and-resources/news/wanted-half-a-million-heat-pump-installers"
+  },
+  {
+   "src": "EHPA, Annual Report 2025",
+   "what": "European heat-pump sector jobs",
+   "fig": "about 433,000 direct and indirect; 300 manufacturing sites; about 500,000 more FTE needed in 7 years",
+   "unit": "jobs",
+   "year": "Year not stated",
+   "cav": "No split by activity on the page.",
+   "url": "https://ehpa.org/news-and-resources/publications/annual-report-2025-keeping-competitive-and-qualified"
+  },
+  {
+   "src": "EHPA news, sales drop 21 % in 2024",
+   "what": "European heat-pump direct jobs and job cuts",
+   "fig": "around 170,000 direct; at least 4,000 cut",
+   "unit": "jobs",
+   "year": "2025",
+   "cav": "Year of the 170,000 not stated.",
+   "url": "https://www.ehpa.org/news-and-resources/news/heat-pump-sales-drop-21-in-2024-leading-to-thousands-of-european-job-losses"
+  },
+  {
+   "src": "IIR / EHPA, \"Employment in the European heat pump sector\" (2016)",
+   "what": "Employment, older vintage",
+   "fig": "43,465 persons; 36 % in manufacturing",
+   "unit": "persons",
+   "year": "8 Feb 2016",
+   "cav": "Shows the sector has grown strongly; later figures may use broader definitions.",
+   "url": "https://iifiir.org/en/news/employment-in-the-european-heat-pump-sector"
+  },
+  {
+   "src": "Danish Energy Agency, Technology Catalogue, process-heating revisions (brief dated Jan 2026)",
+   "what": "Investment cost of industrial HTHP up to 150 C",
+   "fig": "1,550 (+200 for steam, +200 for lift above 75 K); COP 2.4 at 80 K lift (60 to 140 C)",
+   "unit": "EUR/kW (MEUR/MW), 2025 prices",
+   "year": "2025 catalogue; brief Jan 2026",
+   "cav": "Catalogue summary: no size class, O&M or lifetime in the brief; brief header and body give different dates.",
+   "url": "https://ens.dk/media/7778/download"
+  },
+  {
+   "src": "EPCON / IEA HPT Annex 58 MVR factsheet (Feb 2024)",
+   "what": "Turnkey MVR heat-pump cost, vendor-supplied",
+   "fig": "500-1,600 (1-3 MW); 200-1,000 (3-30 MW); lifetime 25 years",
+   "unit": "EUR/kW",
+   "year": "Feb 2024; year of prices not stated",
+   "cav": "Vendor figures, not validated; integration drives the spread.",
+   "url": "https://heatpumpingtechnologies.org/content/uploads/sites/70/2024/02/epcon-mvr-hpannex58final.pdf"
+  },
+  {
+   "src": "Arpagaus et al. (2026), extended abstract on steam compressors vs closed-cycle HTHP",
+   "what": "COP ranges and sizes",
+   "fig": "MVR COP 3-11; HTHP COP 2-6; European median 3.0 MW; sweet spot 1-3 MW",
+   "unit": "COP; MW",
+   "year": "2026",
+   "cav": "No cost figures in the abstract.",
+   "url": "https://www.ost.ch/fileadmin/dateiliste/3_forschung_dienstleistung/institute/ies/projekte/projekte_tes/publikationen/arpagaus_et_al._2026_extended_abstract_steam_compressors_or_closed-cycle_hthp.pdf"
+  },
+  {
+   "src": "Eurostat news item, 8 May 2026 (gas prices, second half of 2025)",
+   "what": "Non-household natural gas price, band 10,000-100,000 GJ per year",
+   "fig": "Greece 4.24; EU average 6.05",
+   "unit": "EUR per 100 kWh",
+   "year": "H2 2025",
+   "cav": "Tax treatment not stated in the news item (Eurostat usually reports excluding VAT and recoverable taxes; unconfirmed here). Greece 12.2 % lower than a year earlier.",
+   "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260508-3"
+  },
+  {
+   "src": "in.gr, 7 Apr 2026, quoting Eurostat for H1 2025",
+   "what": "Non-household electricity price, large consumers",
+   "fig": "Greece 0.1614 (20-70 GWh/yr), 0.1533 (70-150 GWh/yr); EU 0.1382, 0.1240",
+   "unit": "EUR/kWh",
+   "year": "H1 2025",
+   "cav": "Secondary source; tax treatment not stated. Bands differ from the gas band.",
+   "url": "https://www.in.gr/2026/04/07/english-edition/greek-industry-says-e300m-energy-aid-falls-short/"
+  },
+  {
+   "src": "GMK Center, 15 Oct 2026",
+   "what": "EU ETS average price",
+   "fig": "85.6",
+   "unit": "EUR/t CO2",
+   "year": "September 2026",
+   "cav": "One month; ETS exposure of Greek plants depends on free allocation and installation size.",
+   "url": "https://gmk.center/en/news/european-carbon-prices-rose-to-e88-t-in-october/amp/"
+  },
+  {
+   "src": "Eurostat via To Vima, 27 Mar 2024",
+   "what": "Hourly labour cost",
+   "fig": "Greece 15.7",
+   "unit": "EUR/hour",
+   "year": "2023 (apparent)",
+   "cav": "Whole economy; article inconsistent on the EU average.",
+   "url": "https://www.tovima.com/finance/eurostat-greece-among-cheaper-hourly-labor-cost-zones/amp/"
+  },
+  {
+   "src": "To Vima / OT, 6 Apr 2026",
+   "what": "Greek EUR 300 m plan to cut industrial energy cost",
+   "fig": "EUR 300 m: stronger carbon-cost compensation, lower public service obligation charges",
+   "unit": "EUR m",
+   "year": "April 2026",
+   "cav": "Industry associations call it insufficient; details not given. Relevant to the electricity price in the economics.",
+   "url": "https://www.tovima.com/finance/greece-unveils-e300m-plan-to-cut-industrial-energy-costs"
+  },
+  {
+   "src": "Paper's own cost references: IEA HPT survey; Marsidi 2018; Marina 2021; Leonardo ENERGY 2025",
+   "what": "Capex benchmarks cited in the paper",
+   "fig": "200-1,500; about 400 (10 MW); 200-500 (EU average about 400); about half of project is equipment",
+   "unit": "EUR/kW",
+   "year": "various",
+   "cav": "Taken from the paper; not re-opened here except where listed above.",
+   "url": "see paper"
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "No employment coefficient for industrial heat pumps in Greece (jobs per MW or per EUR m)",
+   "why": "The construction factor is a general green-investment multiplier from 2005 data; the true value for import-heavy machinery could be much lower.",
+   "who": "NTUA authors of the I-O study (update with a recent Greek I-O table); ELSTAT / Eurostat supply-use tables; a vendor or EPC contractor for hours per MW"
+  },
+  {
+   "gap": "No Greek heat-pump, HVAC or installer workforce count",
+   "why": "Cannot size the skills gap or the installers available.",
+   "who": "ELSTAT special extract (NACE 28.25, 43.22, 33.12 and ISCO occupations); Hellenic association of HVAC/refrigeration companies"
+  },
+  {
+   "gap": "No evidence found of a Greek maker of industrial turbo-compressors or high-speed drives",
+   "why": "Determines the real local manufacturing share (30 % is the paper's assumption).",
+   "who": "Greek metalworking and shipyard firms; Hellenic Association of Mechanical Engineers; vendors"
+  },
+  {
+   "gap": "Sector potentials are mostly assumptions",
+   "why": "Every output scales with them.",
+   "who": "Site-level feasibility studies at refineries, alumina, sludge plants (the paper's own next step)"
+  },
+  {
+   "gap": "O&M staffing per MW unknown",
+   "why": "The O&M jobs figure depends on assumed labour share and cost.",
+   "who": "Vendor service contracts; operators of installed MVR and HTHP plants"
+  },
+  {
+   "gap": "IOBE 20 jobs per EUR m not verified",
+   "why": "Cited in the paper; could not open the source.",
+   "who": "IOBE"
+  },
+  {
+   "gap": "Gas price tax basis and electricity band mismatch",
+   "why": "Eurostat gas band is 2.8-28 GWh/yr and electricity bands 20-150 GWh/yr; tax basis of the gas figure is not stated in the news item.",
+   "who": "Eurostat database tables nrg_pc_203 and nrg_pc_205 (blocked from here); site-specific tariffs"
+  },
+  {
+   "gap": "ETS exposure of Greek plants",
+   "why": "Decides whether the carbon cost (EUR 0.017/kWh at EUR 85.6/t) applies fully, partly or not at all.",
+   "who": "Greek ETS installation registry; free-allocation data; ETS2 timing for small plants"
+  },
+  {
+   "gap": "Dedicated Greek funding instrument for industrial heat pumps not confirmed for 2026",
+   "why": "The paper says none exists; I could not confirm the October 2026 position.",
+   "who": "Ministry of Environment and Energy; Modernisation Fund calls"
+  },
+  {
+   "gap": "Regional effects (Western Macedonia, Elefsina, Thessaloniki) not estimated",
+   "why": "Siting of district heating and refining potentials is regional.",
+   "who": "Regional development agencies; Just Transition programme bodies"
+  }
+ ],
+ "base": {
+  "total": 4402.9,
+  "manuf": 423.1,
+  "constr": 204.8
+ },
+ "ref_default": {
+  "inv": 327.898633027384,
+  "saving": 80.6699610127191,
+  "net": 74.1119883521715,
+  "pbNet": 4.42436696569587,
+  "pbPaper": 4.06469308911263,
+  "heat": 2539.25,
+  "co2": 404.12175672359,
+  "jobs12": 8115.49116742777,
+  "om22": 81.9746582568461,
+  "man29": 9.78947022327964,
+  "jobs52": 3503.88202314371
+ }
+};
+(function(){ const R=['Paper','Eurostat 2025','Eurostat+ETS']; DEF.prices.forEach(p=>p.ref=R.includes(p.name));
+  const e25=DEF.prices.find(p=>p.name==='Eurostat 2025'), eu=DEF.prices.find(p=>p.name==='Eurostat+ETS');
+  DEF.prices.push({name:'Eurostat+ETS 50%',pe:e25.pe,pg:e25.pg,ets:eu.ets,share:0.5,ref:false,note:'What-if (assumption): Eurostat 2025 prices with half of the gas CO2 bearing the EU ETS price, as a rough allowance for free allocation and non-ETS plants.'});
+  DEF.prices.push({name:'Electricity -20%',pe:+(e25.pe*0.8).toFixed(4),pg:e25.pg,ets:0,share:0,ref:false,note:'What-if (assumption): Eurostat 2025 gas with electricity 20 % cheaper, for example through a power purchase agreement or support scheme. No source; it shows the size of the lever.'});
+  DEF.sectors.forEach(s=>{ s.fe=1; s.fg=1; }); })();
+const LS='hthp-explorer-v1', YEARS=[]; for(let y=2026;y<=2040;y++) YEARS.push(y);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=0)=>{ if(n==null||!isFinite(n)) return 'none'; if(Math.abs(n)<Math.pow(10,-d)/2) n=0; return Number(n).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+const clone=o=>JSON.parse(JSON.stringify(o));
+const SELOPT={scenario:['Low','Central','High'],capex:['Paper','DEA-adjusted'],jobs:['Paper','Mid','IEA'],dom:['Paper','Adjusted','Low']};
+const DEFSEL={scenario:'Central',capex:'Paper',price:'Paper',jobs:'Paper',dom:'Paper',copF:1};
+const BOUNDS={pe:[0.02,0.6],pg:[0.005,0.3],ets:[0,500],share:[0,1],plo:[0,5000],phi:[0,5000],cp:[100,6000],cd:[100,6000],cop:[1.2,15],hrs:[500,8760],om:[0,0.1],rate:[0,0.3],life:[5,40],labShare:[0,1],costCentral:[15000,120000],fe:[0.5,2],fg:[0.5,2]};
+const SECFIELDS=['plo','phi','cp','cd','cop','hrs','fe','fg'];
+
+// ---------------------------------------------------------------- state
+let ST={mapSize:'inv',mapCl:true,customPrices:[],mapMode:'family',mapOff:[],sel:clone(DEFSEL),ovSec:{},ovPrice:{},ovConst:{},live:null,theme:'auto',watch:{}};
+function load(){ try{ const j=JSON.parse(localStorage.getItem(LS)||'null'); if(j){ ST=Object.assign(ST,j); ST.sel=Object.assign(clone(DEFSEL),j.sel||{}); } }catch(e){} }
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(ST)); }catch(e){} }
+function logMsg(t,cls){ const l=$('log'); if(!l) return; const d=document.createElement('div'); if(cls) d.className=cls; d.textContent=new Date().toLocaleTimeString()+'  '+t; l.prepend(d); while(l.children.length>14) l.lastChild.remove(); }
+
+// working data = defaults + overrides
+function getData(){
+  const D=clone(DEF);
+  D.prices.forEach((p,i)=>{ const o=ST.ovPrice[p.name]; if(o) Object.assign(p,o); });
+  if(ST.live) D.prices.push(Object.assign({ref:true},clone(ST.live)));
+  (ST.customPrices||[]).forEach(c=>D.prices.push(Object.assign({ref:false,custom:true},clone(c))));
+  D.sectors.forEach(s=>{ const o=ST.ovSec[s.name]; if(o) Object.assign(s,o); });
+  const C=D.const, o=ST.ovConst;
+  if(o.om!=null) C.om=o.om; if(o.rate!=null) C.rate=o.rate; if(o.life!=null) C.life=o.life; if(o.labShare!=null) C.labShare=o.labShare; if(o.costCentral!=null) C.costFTE.central=o.costCentral;
+  return D;
+}
+
+// ---------------------------------------------------------------- model (mirrors the workbook)
+function interp(y,sc){ if(y<=2030) return sc.s30*(y-2025)/5; if(y<=2035) return sc.s30+(sc.s35-sc.s30)*(y-2030)/5; return sc.s35+(sc.s40-sc.s35)*(y-2035)/5; }
+function phasing(sc){ let F=0,prev=0; const cum=[],share=[]; YEARS.forEach(y=>{ const s=interp(y,sc); F+=(s-prev)*Math.pow(1-sc.learn,y-2026); cum.push(F); share.push(s); prev=s; }); return {F,cum,share}; }
+const potOf=(s,scn)=>scn==='Low'?s.plo:scn==='High'?s.phi:(s.plo+s.phi)/2;
+function priceRow(D,name){ return D.prices.find(p=>p.name===name)||D.prices[0]; }
+function crf(C){ return C.rate/(1-Math.pow(1+C.rate,-C.life)); }
+function runScenario(D,sel,scn){
+  const C=D.const, sc=D.scen[scn], ph=phasing(sc), pr=priceRow(D,sel.price);
+  const pgEff=pr.pg+pr.ets*C.efGas/1000*pr.share, CRF=crf(C);
+  const rows=D.sectors.map(s=>{
+    const P=potOf(s,scn), cost=sel.capex==='Paper'?s.cp:s.cd, cap=P*sc.s40;
+    const inv=P*cost*ph.F/1000, heat=cap*s.hrs/1000, copU=s.cop*sel.copF, elec=heat/copU, fuel=heat/C.eta;
+    const fe=s.fe==null?1:s.fe, fg=s.fg==null?1:s.fg, peS=pr.pe*fe, pgS=pgEff*fg;
+    const esave=fuel*pgS-elec*peS, om=C.om*inv, net=esave-om;
+    return {name:s.name,short:s.short,P,cost,cap,inv,heat,elec,fuel,esave,om,net,co2:fuel*C.efGas-elec*C.efEl,
+      pbPaper:esave>0?inv/esave:Infinity,pbNet:net>0?inv/net:Infinity,
+      lcoh:heat>0?(inv*CRF+om)/heat+peS/copU:null,boiler:pgS/C.eta,peS,pgS,eCost:elec*peS,fCost:fuel*pgS,copU,heatRaw:heat,copRaw:s.cop};
+  });
+  const sum=k=>rows.reduce((a,r)=>a+r[k],0), T={};
+  ['P','cap','inv','heat','elec','fuel','esave','om','net','co2','eCost','fCost'].forEach(k=>T[k]=sum(k));
+  T.pbPaper=T.esave>0?T.inv/T.esave:Infinity; T.pbNet=T.net>0?T.inv/T.net:Infinity;
+  T.lcoh=T.heat>0?(T.inv*CRF+T.om)/T.heat+T.eCost/T.heat:null; T.boiler=T.heat>0?T.fCost/T.heat:pgEff/C.eta;
+  return {rows,T,ph,pgEff,pr};
+}
+function jobsOf(D,sel,run){
+  const C=D.const, inv=run.T.inv;
+  const mid=(C.jobsPaper+C.iea)/2, fac=sel.jobs==='Paper'?C.jobsPaper:sel.jobs==='Mid'?mid:C.iea, dom=C.dom[sel.dom];
+  const tot=inv*fac*dom, dir=tot*C.split.direct;
+  const omS=run.T.om*1e6*C.labShare;
+  const val=inv/15*C.eqShare*C.localEq;
+  return {inv,fac,dom,paper:inv*C.jobsPaper,iea:inv*C.iea,tot,dir,ind:tot*C.split.indirect,indu:tot*C.split.induced,avgTot:tot/15,avgDir:dir/15,
+    corr:inv*mid*C.dom.Adjusted,corrDir:inv*mid*C.dom.Adjusted*C.split.direct,low:inv*C.iea*C.dom.Low,high:inv*C.jobsPaper*C.dom.Paper,
+    omPaper:run.T.om*C.jobsPaper,omDir:omS/C.costFTE.central,omLo:omS/C.costFTE.lowJobs,omHi:omS/C.costFTE.highJobs,omTot:omS/C.costFTE.central/C.split.direct,
+    manPaper:val*C.ehpaJobs/C.ehpaTurn,manCorr:val*C.ehpaJobs*C.ehpaMfg/C.ehpaTurn};
+}
+const PAPERSEL=sc=>({scenario:sc,capex:'Paper',price:'Paper',jobs:'Paper',dom:'Paper',copF:1});
+function paperRun(scn){ const D=clone(DEF); return {D,run:runScenario(D,PAPERSEL(scn),scn)}; }
+function gridBase(D,sel){ // central scenario, independent of capex and price
+  const sC=Object.assign({},sel,{capex:'Paper'}), sD=Object.assign({},sel,{capex:'DEA-adjusted'});
+  const rp=runScenario(D,sC,'Central'), rd=runScenario(D,sD,'Central');
+  const heat=rp.T.heat, fe=D.sectors.map(x=>x.fe==null?1:x.fe), fg=D.sectors.map(x=>x.fg==null?1:x.fg);
+  const elecF=rp.rows.reduce((a,r,i)=>a+r.heat/r.copRaw*fe[i],0), fuelF=rp.rows.reduce((a,r,i)=>a+r.heat/D.const.eta*fg[i],0);
+  return {heat,elecF,fuelF,invP:rp.T.inv,invD:rd.T.inv};
+}
+function chartIdx(D,sel){ const idx=[]; D.prices.forEach((p,i)=>{ if(p.ref&&p.name!=='Live Eurostat') idx.push(i); }); const si=D.prices.findIndex(p=>p.name===sel.price); if(si>=0&&!idx.includes(si)) idx.push(si); const li=D.prices.findIndex(p=>p.name==='Live Eurostat'); if(li>=0&&!idx.includes(li)&&idx.length<4) idx.push(li); return idx.slice(0,4); }
+function paybackGrid(D,sel){
+  const B=gridBase(D,sel), C=D.const;
+  return D.prices.map(p=>{ const pg=p.pg+p.ets*C.efGas/1000*p.share, fuel=B.fuelF, elec=B.elecF/sel.copF;
+    const es=fuel*pg-elec*p.pe, nP=es-C.om*B.invP, nD=es-C.om*B.invD;
+    return {name:p.name,pe:p.pe,pgEff:pg,ratio:p.pe/pg,be:p.pe*C.eta/pg,es,pbP:nP>0?B.invP/nP:Infinity,pbD:nD>0?B.invD/nD:Infinity}; });
+}
+function reproValues(){
+  const D=clone(DEF), C=D.const, S=D.sectors, g=sc=>runScenario(D,PAPERSEL(sc),sc), c=g('Central'), l=g('Low'), h=g('High');
+  const sumP=(f)=>S.reduce((a,s)=>a+f(s),0);
+  const j=jobsOf(D,PAPERSEL('Central'),c);
+  return [c.T.inv,l.T.inv,h.T.inv,sumP(s=>(s.plo+s.phi)/2*s.cp)/1000,sumP(s=>s.plo*s.cp*C.lowF)/1000,sumP(s=>s.phi*s.cp*C.highF)/1000,
+    c.T.cap,c.T.heat/1000,c.T.elec/1000,c.T.fuel/1000,c.T.esave,j.paper,j.iea,j.omPaper,j.manPaper,c.T.pbPaper];
+}
+
+// ---------------------------------------------------------------- UI helpers
+function pal(){
+  const cs=getComputedStyle(document.documentElement), g=n=>cs.getPropertyValue(n).trim();
+  const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  return {accent:g('--accent'),warm:g('--warm'),violet:g('--violet'),grey:g('--grey'),ink:g('--ink'),soft:g('--ink-soft'),line:g('--line'),
+    ramp:dark?['#9CCBE6','#3A9AC8','#1F6A8F']:['#7FB8D6','#1479A8','#0B4A68'],cat:[g('--accent'),g('--warm'),g('--violet'),g('--grey')],dark};
+}
+function tbl(h,rows,numFrom=1){ return '<table class="t"><thead><tr>'+h.map((x,i)=>`<th class="${i>=numFrom?'n':''}">${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td class="${i>=numFrom?'n':''}">${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table>'; }
+const hasChart=()=>typeof Chart!=='undefined';
+function mk(id,type,data,options,plugins){
+  if(!hasChart()) return null; const el=$(id); if(!el) return null; const old=Chart.getChart(el); if(old) old.destroy();
+  if(options&&options.indexAxis==='y'){ options.scales=options.scales||{}; options.scales.y=Object.assign({ticks:{autoSkip:false}},options.scales.y||{}); }
+  const P=pal(); Chart.defaults.color=P.soft; Chart.defaults.borderColor=P.line; Chart.defaults.font.family="'IBM Plex Sans',system-ui,sans-serif"; Chart.defaults.font.size=11;
+  return new Chart(el,{type,data,options:Object.assign({responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,boxHeight:12}}}},options),plugins:plugins||[]});
+}
+const valLabels={id:'valLabels',afterDatasetsDraw(ch,_a,o){ if(!o||!o.on) return; const c=ch.ctx; c.save(); c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); c.font='11px "IBM Plex Mono",monospace';
+  ch.data.datasets.forEach((ds,di)=>{ const meta=ch.getDatasetMeta(di); if(!ch.isDatasetVisible(di)) return; meta.data.forEach((b,i)=>{ const v=ds.data[i]; const txt=(o.fmt?o.fmt(v,di,i):String(v)); if(txt==null) return;
+    if(ch.options.indexAxis==='y'){ c.textAlign='left'; c.textBaseline='middle'; c.fillText(txt,b.x+(ch.config.type==='line'?11:4),b.y); } else { c.textAlign='center'; c.textBaseline='bottom'; const yy=(o.hiFor===di&&o.hi)?ch.scales.y.getPixelForValue(o.hi[i]):b.y; c.fillText(txt,b.x,yy-3); } }); }); c.restore(); }};
+const vlines={id:'vlines',afterDatasetsDraw(ch,_a,o){ if(!o||!o.lines) return; const x=ch.scales.x, a=ch.chartArea, c=ch.ctx; c.save(); c.font='10.5px "IBM Plex Sans",sans-serif';
+  o.lines.forEach((L,i)=>{ const px=x.getPixelForValue(L.x); if(px<a.left||px>a.right) return; c.strokeStyle=L.color; c.lineWidth=1.6; c.setLineDash(L.dash||[]); c.beginPath(); c.moveTo(px,a.top-2-(o.lines.length-1-i)*12-12); c.lineTo(px,a.bottom); c.stroke(); c.setLineDash([]);
+    c.fillStyle=L.color; c.textAlign='left'; c.textBaseline='bottom'; c.fillText(L.label,px+4,a.top-2-(o.lines.length-1-i)*12); }); c.restore(); }};
+const whisk={id:'whisk',afterDatasetsDraw(ch,_a,o){ if(!o||!o.lo) return; const m=ch.getDatasetMeta(o.ds), y=ch.scales.y, c=ch.ctx; c.save(); c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); c.lineWidth=1.3;
+  m.data.forEach((b,i)=>{ const y1=y.getPixelForValue(o.lo[i]), y2=y.getPixelForValue(o.hi[i]); c.beginPath(); c.moveTo(b.x,y1); c.lineTo(b.x,y2); c.moveTo(b.x-5,y1); c.lineTo(b.x+5,y1); c.moveTo(b.x-5,y2); c.lineTo(b.x+5,y2); c.stroke(); }); c.restore(); }};
+const endLabels={id:'endLabels',afterDatasetsDraw(ch,_a,o){ if(!o||!o.on) return; const c=ch.ctx; c.save(); c.font='11px "IBM Plex Sans",sans-serif'; ch.data.datasets.forEach((ds,di)=>{ const m=ch.getDatasetMeta(di); const p=m.data[m.data.length-1]; if(!p) return; c.fillStyle=ds.borderColor; c.textAlign='right'; c.textBaseline='bottom'; c.fillText(ds.label,p.x-2,p.y-5); }); c.restore(); }};
+
+// ---------------------------------------------------------------- controls
+function buildControls(){
+  const D=getData(); const h=[];
+  const sel=(id,label,opts,cur)=>`<div><label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+  h.push(sel('sScenario','Scenario shown',SELOPT.scenario,ST.sel.scenario));
+  h.push(sel('sCapex','Capital cost case',SELOPT.capex,ST.sel.capex));
+  h.push(sel('sPrice','Price case',D.prices.map(p=>p.name),ST.sel.price));
+  h.push(sel('sJobs','Employment factor',SELOPT.jobs,ST.sel.jobs));
+  h.push(sel('sDom','Share of spending in Greece',SELOPT.dom,ST.sel.dom));
+  h.push(`<div><label for="sCop">COP factor (x paper COPs)</label><input type="number" id="sCop" min="0.3" max="1.5" step="0.05" value="${ST.sel.copF}"></div>`);
+  $('ctrls').innerHTML=h.join('');
+  const map={sScenario:'scenario',sCapex:'capex',sPrice:'price',sJobs:'jobs',sDom:'dom'};
+  Object.keys(map).forEach(id=>$(id).addEventListener('change',e=>{ ST.sel[map[id]]=e.target.value; save(); render(); }));
+  $('sCop').addEventListener('change',e=>{ let v=parseFloat(e.target.value); if(!(v>=0.3&&v<=1.5)) v=1; ST.sel.copF=v; e.target.value=v; save(); render(); });
+}
+const PRESETS={published:{capex:'Paper',price:'Paper',jobs:'Paper',dom:'Paper',copF:1},jobs:{capex:'Paper',price:'Paper',jobs:'Mid',dom:'Adjusted',copF:1},
+  stress:{capex:'DEA-adjusted',price:'Eurostat 2025',jobs:'Mid',dom:'Adjusted',copF:0.8},carbon:{capex:'DEA-adjusted',price:'Eurostat+ETS',jobs:'Mid',dom:'Adjusted',copF:1}};
+
+
+// ---------------------------------------------------------------- map
+const MAPPATH='M130.3 105.1L141.8 104.6L147.4 103.0L156.2 103.9L160.0 102.7L164.7 99.1L172.9 99.9L176.4 103.0L178.6 103.4L181.9 100.6L183.8 100.4L184.5 98.2L186.7 97.2L190.7 98.1L193.0 97.6L193.9 96.6L194.4 93.6L198.1 90.6L203.0 84.6L204.2 80.3L215.1 74.8L219.4 77.8L223.9 74.8L227.4 73.9L235.0 75.5L235.5 77.5L241.1 76.8L244.3 78.5L246.6 78.6L257.5 77.5L260.2 74.7L260.6 72.3L261.7 72.0L266.5 76.0L268.2 73.4L270.1 58.5L272.4 56.5L275.9 55.9L298.6 58.7L301.9 58.4L305.2 56.7L306.0 53.1L307.1 52.1L312.1 50.2L315.1 53.1L322.0 50.0L329.7 50.2L334.9 52.8L337.5 52.9L342.2 49.7L348.6 49.9L350.4 47.1L356.2 46.0L359.6 43.6L363.9 46.2L367.9 43.6L370.5 44.9L371.9 43.7L371.5 37.4L373.8 36.4L376.9 36.7L381.1 38.8L382.0 36.3L386.1 33.8L387.4 33.7L390.2 36.0L390.3 38.2L391.0 38.5L402.2 37.2L403.8 35.0L407.8 33.8L409.4 35.2L410.8 41.5L413.3 44.0L413.3 45.9L414.5 47.0L418.3 47.2L417.8 48.2L422.5 49.1L428.4 55.2L430.0 55.3L430.7 50.7L437.2 49.9L452.4 56.6L454.1 56.3L455.2 57.9L459.9 60.6L463.3 65.0L466.6 66.2L481.6 62.0L485.6 61.9L489.2 58.4L496.2 58.9L499.3 60.3L509.6 55.9L515.1 59.6L518.2 58.4L521.2 58.5L526.1 55.8L533.8 54.2L536.8 47.8L538.1 46.8L535.8 42.2L536.8 40.6L537.1 37.1L536.3 35.3L534.6 34.7L533.4 28.3L529.6 26.5L528.1 22.5L528.5 19.8L532.8 17.2L539.2 16.5L542.0 15.0L545.8 18.5L552.5 18.5L556.0 20.8L561.6 22.4L560.7 25.1L569.5 30.9L570.9 28.8L570.9 36.3L574.2 50.0L573.1 56.0L570.6 57.1L566.6 54.8L556.6 63.4L549.4 65.4L550.6 67.1L549.5 71.2L550.6 74.7L549.2 77.8L550.9 78.6L549.8 82.6L551.6 85.9L553.6 86.9L553.2 89.2L550.4 90.9L552.5 93.5L547.4 97.3L548.1 99.1L546.4 99.3L544.7 98.0L543.1 101.4L542.0 100.1L542.0 101.6L540.9 102.1L541.5 102.8L540.5 103.5L540.9 105.3L536.7 108.8L533.1 115.3L530.7 116.4L527.8 116.2L526.5 110.4L524.8 109.6L524.8 108.9L528.6 108.4L528.6 106.9L525.3 107.6L524.2 106.1L524.2 108.3L520.6 105.4L518.0 104.7L516.3 105.5L508.9 104.3L503.4 104.8L493.4 102.4L490.5 103.5L488.2 103.0L484.2 100.3L478.9 99.4L469.5 94.8L466.9 97.3L460.2 95.7L456.6 93.7L457.1 91.6L459.4 90.4L456.9 89.0L449.1 89.4L449.2 91.0L445.4 93.2L446.0 95.0L445.3 95.8L442.5 95.9L437.6 97.9L430.6 104.7L427.8 103.5L423.3 104.8L419.7 102.0L417.0 104.1L414.5 99.9L414.8 98.6L412.9 97.3L412.2 94.8L407.4 93.8L404.1 95.9L402.5 95.2L398.5 96.4L397.0 98.6L392.3 102.0L393.8 104.5L391.7 105.8L392.5 106.8L394.5 106.9L376.4 117.2L373.5 117.9L366.8 116.8L355.5 111.7L352.9 112.0L346.8 114.8L344.1 117.9L344.4 122.6L348.7 125.4L351.6 131.2L355.8 134.0L359.1 133.6L361.2 136.1L360.6 137.5L355.2 138.1L354.0 139.3L354.3 143.9L357.5 148.6L361.2 151.1L365.0 152.1L368.0 151.4L368.7 149.8L367.1 145.2L368.7 145.1L374.5 153.4L381.9 154.8L383.8 158.3L386.1 158.3L397.8 172.1L398.6 174.8L396.1 176.8L391.3 177.2L390.2 173.9L386.5 171.3L381.0 162.5L369.3 159.0L362.9 153.5L354.8 152.8L349.0 155.1L346.7 154.1L343.8 159.1L345.6 164.5L348.9 166.8L350.5 169.7L359.7 172.9L367.1 178.1L366.1 180.9L368.2 183.3L366.6 184.6L366.8 185.8L368.7 185.6L369.3 188.4L366.9 191.0L367.7 192.5L365.5 193.2L367.1 194.6L361.5 194.4L361.8 192.5L360.1 192.9L360.2 191.2L356.9 189.4L355.7 187.6L354.1 187.8L354.3 189.1L351.0 183.3L351.6 180.6L342.4 168.2L339.8 166.5L331.8 165.5L323.9 162.1L320.7 162.2L318.1 163.8L316.2 167.2L316.0 169.2L318.0 175.0L320.9 175.6L328.6 185.8L336.7 190.2L342.0 191.4L342.5 193.9L344.1 196.0L348.1 197.0L344.6 198.7L337.8 197.7L326.4 192.8L317.8 193.9L319.4 189.7L317.2 184.3L313.5 179.6L315.0 172.5L314.5 168.9L313.0 166.5L302.6 162.0L301.2 162.4L297.2 159.4L291.8 157.4L290.4 154.9L286.7 152.1L280.8 151.4L281.6 149.8L280.9 148.2L275.6 139.8L285.0 138.3L288.2 134.7L287.8 132.9L285.0 131.3L285.6 129.5L282.6 125.5L278.1 126.1L278.7 127.9L277.9 130.7L275.2 132.9L272.2 132.2L270.7 133.2L269.4 136.0L270.0 137.7L269.0 137.0L269.0 138.5L267.9 137.7L266.9 138.8L264.0 137.3L262.7 139.5L264.2 140.4L262.9 140.7L262.2 142.7L258.5 141.9L256.6 143.2L258.6 145.6L258.8 148.6L263.0 153.1L259.9 159.0L257.5 167.0L254.5 173.3L256.0 184.6L257.3 185.5L258.3 188.4L263.5 192.6L266.7 193.9L268.5 201.5L274.0 206.0L277.8 210.9L279.5 218.4L284.8 231.9L297.2 239.8L299.4 244.6L310.8 257.7L316.5 272.0L313.1 274.9L306.0 276.8L307.6 278.2L305.5 279.5L302.8 279.3L298.6 281.2L293.6 280.2L295.9 275.3L298.5 274.1L297.4 279.5L303.0 276.5L303.8 274.1L305.2 274.9L306.6 272.0L303.3 266.6L302.8 263.1L300.1 260.3L297.2 258.8L291.2 258.2L289.4 254.3L284.5 253.9L285.1 255.6L284.0 257.6L285.1 259.7L277.2 261.2L276.0 262.8L276.0 267.9L278.1 274.1L280.2 272.0L279.9 271.0L281.3 272.7L281.9 272.0L283.3 277.5L284.6 278.9L284.6 276.8L286.5 278.1L289.4 283.0L289.4 285.1L286.3 287.5L286.7 289.1L292.9 286.0L295.3 285.8L295.3 286.4L291.4 289.2L288.4 294.6L284.6 295.3L285.1 296.7L281.6 298.0L277.6 297.4L276.8 300.4L274.3 300.9L273.3 302.2L268.6 302.8L267.5 301.0L265.2 302.2L260.0 298.6L253.5 302.2L252.4 301.5L252.4 304.2L256.1 303.6L254.7 305.2L256.9 306.8L258.3 305.6L257.7 307.0L261.5 307.0L266.3 304.9L269.8 310.1L272.2 311.8L276.2 311.4L279.2 314.5L280.8 312.9L282.9 312.4L285.3 314.2L292.9 315.3L297.7 326.2L303.8 324.6L304.9 323.4L302.7 322.1L304.2 321.4L313.5 324.7L315.5 327.0L315.6 329.6L312.5 332.1L311.9 334.4L313.6 333.1L316.2 335.4L319.4 336.5L319.4 337.1L316.2 337.8L315.8 339.6L322.3 339.6L330.2 340.9L332.1 338.8L334.0 339.9L336.6 342.6L334.4 344.7L336.2 345.3L336.1 347.4L338.5 348.6L342.2 354.4L345.1 356.3L350.8 355.6L364.0 360.9L373.2 369.5L373.3 372.6L374.1 373.4L372.8 374.5L372.5 376.9L372.0 375.5L370.8 375.6L367.0 377.7L368.5 385.9L370.4 389.2L368.7 393.3L368.7 397.5L370.5 397.7L371.5 399.4L368.7 400.8L373.1 403.6L373.1 406.3L372.0 407.7L373.9 408.9L374.7 411.5L374.2 414.7L372.5 416.7L373.5 417.3L373.5 418.0L372.5 418.0L372.5 420.1L373.5 421.0L370.4 424.8L363.9 422.3L363.4 417.3L361.8 417.9L360.2 411.8L359.1 412.6L357.3 409.2L353.2 407.0L352.7 409.1L351.1 408.8L350.5 409.8L350.3 408.6L349.4 408.4L349.5 406.1L347.9 404.2L347.7 402.3L344.1 396.0L342.8 395.4L338.7 396.7L339.8 394.7L338.6 395.3L337.3 393.8L333.5 392.7L332.8 392.0L336.4 387.9L335.1 385.4L330.4 385.7L324.8 387.9L320.5 391.2L323.2 392.0L321.6 392.6L315.4 392.0L307.3 392.6L296.9 398.9L293.6 397.5L290.8 397.5L290.4 400.3L289.2 401.8L290.5 405.2L295.3 405.9L298.5 404.9L303.8 409.1L303.8 412.6L299.6 414.0L299.0 415.9L303.3 418.0L302.4 421.8L303.3 425.5L302.2 425.5L302.4 427.7L307.6 431.7L308.2 431.0L311.1 433.9L315.9 436.5L317.8 435.2L317.7 432.6L314.0 428.3L316.8 426.6L320.8 426.2L321.6 427.4L321.2 430.1L318.9 434.4L322.6 437.2L320.5 438.5L327.1 440.9L330.7 444.0L330.7 446.1L324.5 448.5L313.5 448.8L314.0 450.2L310.1 449.9L310.3 450.9L307.6 451.5L307.6 452.5L309.7 452.9L309.2 454.3L311.3 455.0L304.1 455.9L305.5 459.7L303.9 460.1L300.6 459.0L302.2 457.7L299.2 457.5L298.5 456.4L300.1 457.1L299.7 456.1L297.4 454.3L295.3 454.5L295.2 449.9L297.0 451.0L298.5 447.4L300.6 448.8L299.9 445.1L297.2 443.8L293.2 444.0L294.2 443.3L293.2 441.3L289.9 444.0L288.1 439.1L283.4 436.0L281.9 435.8L283.5 437.2L280.6 436.7L278.1 438.5L275.4 436.5L276.0 435.1L274.1 433.9L272.2 430.3L269.1 431.9L267.9 435.8L269.0 438.2L268.5 440.6L270.0 443.3L270.0 445.7L271.2 446.8L270.6 450.2L275.4 455.6L275.4 458.4L282.3 470.6L281.3 476.6L282.0 477.9L286.2 477.6L286.2 480.4L288.1 481.7L286.7 481.7L289.6 486.7L290.5 491.3L288.8 491.3L289.9 493.3L290.5 492.7L290.5 496.1L293.2 503.1L296.9 508.2L295.9 511.1L298.5 511.9L297.0 513.9L296.5 516.7L293.6 515.3L292.0 517.4L292.1 520.7L294.2 520.7L292.3 522.5L292.4 525.1L295.9 532.1L301.7 535.9L300.6 536.6L301.2 538.3L300.1 539.2L305.5 544.4L304.9 546.7L302.2 545.4L300.5 546.6L297.0 545.7L294.8 542.7L295.2 540.7L293.6 537.8L292.4 537.2L287.4 538.0L284.0 530.4L279.8 526.9L280.9 525.8L280.5 524.6L276.8 521.3L275.4 523.5L275.1 522.9L275.3 518.2L272.9 510.7L271.2 509.6L265.0 509.1L260.0 509.7L256.5 511.7L256.6 516.0L254.0 517.9L252.4 521.5L254.3 522.2L254.5 524.9L253.1 522.9L251.7 523.4L251.2 525.2L252.9 526.7L252.5 528.8L251.4 529.7L250.8 527.6L249.2 529.3L249.4 537.5L251.3 543.3L250.0 546.5L250.8 549.5L250.1 549.5L249.7 550.9L248.1 544.8L243.3 541.3L241.1 542.0L239.0 538.8L240.1 535.2L241.3 535.6L241.7 534.4L240.6 531.7L241.7 529.7L240.1 529.7L240.4 525.7L241.7 525.6L240.1 524.4L241.7 519.4L239.4 519.8L235.2 512.5L234.1 508.0L228.6 500.2L227.0 499.4L225.0 500.9L222.1 498.3L223.3 487.9L215.1 486.5L206.9 490.7L205.2 503.7L206.2 506.6L205.7 507.8L209.0 510.5L207.0 511.0L206.3 513.4L202.1 517.3L197.4 509.1L192.8 510.5L188.0 507.4L186.9 505.0L186.9 500.9L188.6 495.7L186.9 493.5L185.3 494.1L186.4 492.7L184.8 494.1L184.3 490.5L179.9 485.4L178.3 482.3L177.5 474.4L179.4 468.0L186.4 461.6L187.5 458.4L185.9 450.4L180.6 440.1L176.1 433.9L167.7 428.1L164.5 424.5L159.9 423.1L158.4 423.5L157.5 426.2L156.4 422.7L157.4 417.4L155.3 411.5L150.8 408.8L142.6 406.3L141.5 404.5L143.5 395.4L145.9 397.0L149.3 395.4L154.8 389.9L155.9 390.3L158.6 387.9L158.0 386.5L155.3 388.5L161.8 377.9L162.3 367.9L165.0 371.4L164.4 368.5L166.0 369.8L170.1 370.4L174.0 373.4L181.7 374.5L185.9 372.0L187.9 369.5L192.8 360.4L199.5 355.9L204.7 356.9L207.9 356.3L212.9 358.7L215.1 362.5L218.3 363.8L220.2 363.2L222.5 365.1L223.9 368.7L228.4 371.2L235.8 372.8L237.2 372.1L243.8 376.2L245.2 375.7L251.3 377.1L264.6 383.3L272.2 389.9L273.6 392.3L280.4 396.2L285.4 395.4L287.6 392.1L285.7 389.8L280.2 387.1L280.8 386.6L278.1 386.5L279.8 385.1L282.6 384.0L285.1 381.7L294.9 384.1L303.1 382.1L306.5 379.7L304.8 377.3L303.3 376.9L303.3 375.5L307.0 374.8L307.0 374.1L299.6 372.8L301.2 371.4L299.2 369.2L298.1 369.0L294.8 371.7L292.1 371.4L292.1 370.7L293.6 370.7L291.5 368.3L285.8 367.5L284.4 367.8L283.5 369.3L285.7 369.0L287.2 370.7L282.4 370.7L281.3 365.9L280.2 367.3L279.8 365.9L274.4 367.3L271.2 365.2L273.8 361.8L265.8 358.3L264.2 355.6L264.9 353.9L263.8 351.8L261.9 351.0L260.4 352.8L261.8 353.0L261.9 353.8L261.1 354.4L259.2 353.6L257.3 356.3L258.8 357.7L258.3 359.7L257.4 360.7L255.3 360.6L252.5 356.8L253.5 356.3L252.4 354.1L248.0 347.9L242.7 344.7L243.3 348.4L240.6 350.8L242.5 352.4L241.1 354.2L241.2 355.7L233.6 355.3L232.2 354.1L228.9 354.0L226.1 357.7L224.5 354.9L222.7 354.6L222.9 353.6L221.7 352.7L215.1 350.1L212.2 350.8L210.3 348.9L208.0 348.8L201.9 352.2L198.1 350.3L194.3 353.6L192.7 357.2L189.1 354.2L184.5 354.2L181.1 355.5L180.0 354.9L173.6 360.4L166.6 356.9L167.9 356.6L171.4 359.1L171.4 356.3L170.3 355.6L171.4 354.2L169.8 354.2L170.3 352.8L166.1 353.6L166.6 351.6L165.6 350.6L162.6 350.1L161.2 343.2L158.3 340.4L157.2 340.6L157.5 341.3L160.7 346.7L159.6 346.7L160.2 347.4L159.4 350.4L155.8 352.2L155.8 353.6L154.1 353.2L154.3 354.6L152.6 356.3L149.7 356.9L147.9 355.9L147.2 356.9L148.7 357.7L146.7 358.7L146.7 359.7L145.2 359.6L144.0 356.3L139.7 355.6L141.3 354.7L141.4 352.8L140.3 353.6L141.4 351.5L141.9 352.6L144.0 350.1L142.6 349.0L141.4 350.1L140.5 349.7L139.4 347.9L139.7 346.0L141.4 347.5L142.4 346.0L141.4 346.7L141.4 341.9L139.2 341.2L140.8 340.6L139.7 339.8L140.6 336.8L139.8 336.4L136.7 338.9L135.4 338.9L134.4 335.4L135.0 329.2L131.4 322.7L128.4 322.7L126.3 321.4L123.1 310.5L122.1 309.6L120.9 310.0L118.3 313.7L117.7 312.7L115.3 313.9L111.9 309.0L113.4 304.3L117.8 303.2L114.0 299.3L115.0 294.1L116.0 296.5L118.7 297.9L120.2 297.1L122.1 293.9L123.0 295.3L122.6 297.4L125.5 297.2L126.8 294.6L128.1 295.6L131.1 295.3L135.2 296.7L135.0 300.2L139.7 303.6L140.8 301.5L140.2 299.5L141.0 298.9L142.5 299.0L145.6 302.2L146.9 302.4L146.1 298.9L145.1 298.7L144.0 295.9L144.4 292.9L145.6 292.6L145.6 290.2L139.7 283.7L139.2 286.4L137.4 286.2L136.0 287.8L137.6 289.1L133.3 288.5L130.4 286.1L129.4 286.6L127.9 284.3L129.0 283.0L126.8 283.5L125.3 282.3L122.6 284.7L124.2 286.4L120.9 286.3L122.1 285.8L121.9 284.1L121.0 283.7L121.0 282.3L119.4 283.0L120.4 280.8L119.1 278.6L115.6 280.9L116.8 281.9L116.1 285.1L114.1 287.8L112.9 287.1L113.1 288.5L119.2 292.2L119.9 293.6L114.8 292.2L112.3 295.0L109.7 290.2L110.8 288.5L108.5 282.8L101.4 277.6L95.3 269.9L92.3 267.5L92.5 261.7L90.8 262.3L89.9 261.1L87.6 261.7L85.6 260.3L83.4 261.2L80.2 259.6L77.7 256.7L77.5 253.5L75.9 251.3L73.3 250.1L73.8 248.8L71.7 246.0L75.7 245.3L75.4 243.9L71.7 240.5L74.7 240.8L75.4 239.1L72.2 237.9L72.2 239.1L69.7 237.8L70.6 237.0L69.1 236.7L65.2 237.0L66.3 232.9L67.4 233.6L68.4 232.3L68.4 230.2L69.5 229.6L69.0 227.6L61.7 222.7L54.8 220.6L56.0 219.9L61.8 221.7L69.2 226.3L70.4 226.0L71.4 223.3L74.0 223.7L74.3 221.5L76.9 219.6L78.2 217.2L76.4 214.0L76.7 209.6L83.9 211.6L85.9 208.2L81.9 200.6L79.7 198.2L78.1 191.3L84.2 190.6L86.1 185.5L88.7 183.6L91.2 183.9L93.9 182.9L100.0 183.3L105.5 180.6L107.1 176.2L106.5 172.1L108.4 170.9L109.3 168.5L109.5 162.2L112.4 159.6L115.1 153.7L115.1 147.8L118.1 146.3L120.5 142.8L126.2 144.0L128.1 142.7L129.8 138.5L131.6 137.7L134.5 134.1L135.8 124.1L134.5 120.9L128.6 113.5L130.5 109.8L130.3 105.1ZM377.9 704.5L377.3 706.4L378.4 708.5L374.6 707.4L371.5 704.5L375.1 703.0L377.9 703.7L377.9 704.5ZM600.7 646.9L603.5 646.2L602.6 647.5L603.2 650.2L599.4 651.0L593.9 654.7L592.0 654.6L590.7 652.8L594.8 647.5L596.7 648.2L600.7 646.9ZM549.5 658.5L545.2 664.0L547.8 671.4L549.5 670.2L546.7 674.9L547.4 676.4L546.1 680.0L542.8 686.6L535.9 689.8L532.6 690.1L530.7 688.0L525.9 687.9L523.2 686.1L521.2 687.1L515.1 687.3L509.3 689.4L493.1 688.6L485.7 691.5L473.3 690.8L463.6 694.6L457.9 694.4L454.5 696.2L452.1 695.5L447.6 696.8L444.8 696.1L425.6 696.8L426.9 694.2L427.3 687.3L426.0 682.3L423.2 680.4L412.0 679.4L407.0 674.8L404.1 675.0L399.4 672.5L399.3 670.9L390.8 671.8L384.9 670.9L383.8 669.5L382.1 670.2L374.5 669.5L374.1 670.5L371.7 670.9L366.9 666.7L360.1 666.9L356.9 666.4L354.3 664.7L350.8 666.5L345.3 666.3L343.0 667.4L341.9 666.3L335.5 666.1L335.0 664.0L332.8 663.3L330.1 660.6L330.1 659.2L332.8 657.9L331.7 652.6L334.4 646.5L333.4 644.8L334.8 640.7L333.9 637.3L335.0 632.4L336.9 628.7L338.1 637.6L339.6 638.1L340.5 639.6L343.0 640.0L345.8 638.7L346.5 637.0L345.6 630.8L345.3 629.3L346.2 628.3L345.2 625.1L347.6 621.3L350.5 622.8L349.7 624.6L350.5 632.4L353.5 636.5L362.3 637.9L369.8 637.9L371.3 637.2L372.3 634.7L375.2 634.6L374.2 631.0L376.8 629.9L380.4 630.3L382.1 631.4L383.7 635.8L382.5 638.2L379.0 639.3L374.2 638.5L373.1 639.3L373.5 640.2L382.4 644.8L387.6 642.1L388.6 653.0L394.4 655.2L401.3 653.0L404.1 653.8L414.3 650.9L420.8 647.7L424.2 647.3L433.6 649.6L437.9 647.5L442.8 649.6L443.8 647.5L447.6 648.5L448.4 649.7L450.3 649.6L450.4 654.5L452.1 655.6L461.5 655.1L463.4 656.4L470.1 655.7L473.2 656.4L474.4 655.7L474.9 656.4L475.5 655.7L479.4 660.0L481.6 660.6L497.7 655.1L501.5 656.4L506.1 656.4L502.8 660.6L503.2 663.5L503.9 664.0L503.8 662.3L504.9 661.6L505.5 664.0L503.4 665.4L502.4 668.9L502.8 670.9L501.9 671.7L503.1 676.7L505.0 676.7L508.3 678.5L511.1 677.8L512.4 674.9L515.2 673.6L516.3 671.5L522.7 670.5L529.1 666.7L533.7 668.5L532.8 669.5L534.5 670.4L538.4 669.3L544.7 661.6L547.4 661.2L547.4 658.5L549.5 658.5ZM619.2 637.9L620.9 639.6L620.8 642.8L618.8 642.2L616.8 643.1L615.3 645.0L614.9 647.5L616.0 646.9L614.2 649.1L613.3 649.6L613.8 648.0L611.1 646.9L609.9 644.8L611.1 643.4L610.6 642.1L611.9 641.7L611.5 634.9L608.5 632.0L608.0 629.8L609.3 627.4L611.6 625.8L612.6 620.7L614.7 618.2L614.9 609.9L616.0 609.1L617.1 609.9L619.3 607.2L620.8 607.8L619.2 612.3L619.7 617.4L617.5 620.3L614.9 626.6L615.0 628.8L619.9 634.9L618.7 636.6L619.2 637.9ZM311.3 600.3L315.4 603.5L315.6 607.1L312.7 604.0L311.3 600.3ZM290.5 559.2L295.6 562.9L297.7 566.3L294.1 568.4L293.6 575.5L290.7 575.2L288.8 576.3L288.6 574.8L285.6 573.5L285.6 572.8L284.0 572.2L282.4 569.4L283.0 561.5L281.9 556.2L285.2 551.1L290.5 559.2ZM503.7 551.7L506.2 549.8L513.0 553.6L512.4 555.0L510.1 553.6L506.9 554.6L504.5 554.2L503.7 551.7ZM699.6 546.7L698.5 548.2L699.4 552.7L697.4 554.2L696.9 557.7L694.6 561.0L693.7 566.2L691.1 571.5L689.0 571.5L687.6 573.5L685.7 578.3L688.4 579.6L686.8 582.4L687.9 584.5L682.2 583.1L676.8 586.1L670.2 595.9L663.7 601.0L659.8 597.8L658.3 594.7L661.6 586.3L661.9 581.6L658.1 577.3L658.3 575.6L656.2 574.2L663.0 570.2L665.5 563.0L668.1 561.9L673.0 556.0L677.7 554.3L690.1 547.2L695.3 547.6L697.6 544.5L699.0 545.0L699.6 546.7ZM476.0 542.0L481.5 545.0L484.5 550.2L482.5 555.8L481.0 556.4L475.8 555.1L474.4 554.3L478.1 553.6L480.3 550.9L478.7 546.7L479.1 544.9L474.9 543.3L476.0 542.0ZM633.7 546.1L632.9 547.9L633.9 549.0L636.9 548.2L637.3 548.8L636.9 550.6L635.2 552.0L632.2 551.8L630.6 549.0L631.0 547.5L630.0 546.9L627.3 548.9L625.7 546.4L626.1 542.7L626.9 544.2L630.5 542.0L633.7 546.1ZM552.7 526.2L555.1 526.3L558.0 528.1L560.8 531.7L560.0 532.3L559.1 531.0L556.9 532.5L553.6 532.8L551.6 535.9L551.1 539.1L547.9 538.7L545.2 535.2L545.7 533.8L545.2 530.4L546.3 531.0L547.4 530.3L551.1 533.1L553.0 531.0L556.0 531.0L552.7 526.2ZM670.7 531.0L671.2 533.8L670.2 534.5L671.2 535.9L667.4 537.2L669.1 535.2L664.6 533.3L665.8 532.4L662.1 532.4L664.8 528.1L670.0 525.3L670.2 526.2L667.0 527.6L666.4 529.0L667.5 528.7L668.0 529.7L670.7 527.6L670.7 531.0ZM435.8 523.5L442.0 527.6L443.2 529.7L443.2 530.4L440.0 529.8L437.9 527.6L434.3 525.3L433.6 523.5L435.8 523.5ZM457.5 518.0L460.6 518.1L460.4 519.4L453.4 526.3L451.4 526.2L454.3 520.1L457.5 518.0ZM192.8 514.6L194.2 516.4L193.9 520.1L193.2 519.2L192.8 518.0L191.8 518.8L192.8 514.6ZM405.0 515.3L409.6 513.2L410.6 514.6L409.9 521.9L405.8 523.5L396.4 523.7L393.4 524.9L393.4 520.1L394.5 518.8L393.4 518.0L395.6 514.6L397.7 516.6L398.8 516.4L399.7 519.3L401.2 520.1L403.9 520.1L404.7 519.6L404.5 518.5L403.1 516.6L402.0 517.3L401.3 516.6L399.8 513.9L400.7 512.9L405.0 515.3ZM418.1 511.1L420.1 513.6L418.3 515.3L417.1 514.2L415.4 511.9L416.5 510.5L418.1 511.1ZM467.4 518.0L468.0 517.3L465.8 517.3L466.6 513.2L470.1 510.5L472.4 514.2L477.3 517.2L478.1 518.8L476.6 519.6L477.0 522.1L475.3 524.6L472.5 523.2L467.4 518.0ZM187.5 516.0L187.9 510.9L188.6 509.8L190.1 511.1L187.5 516.0ZM415.4 506.4L412.7 511.8L411.4 512.0L409.5 510.8L408.6 508.3L409.6 506.4L411.8 505.4L415.4 506.4ZM479.2 506.7L481.1 504.3L482.9 502.9L483.4 503.7L483.5 506.5L480.1 507.7L479.2 506.7ZM624.6 499.2L625.4 500.8L629.3 501.8L630.5 503.7L619.4 507.6L612.8 513.9L609.1 513.9L606.3 512.5L602.0 514.6L600.7 515.9L601.5 518.0L599.9 519.4L600.5 522.1L599.1 521.8L596.2 518.4L596.8 513.4L597.7 513.9L599.4 511.9L601.5 513.2L607.4 506.1L615.5 500.9L624.6 499.2ZM493.7 501.6L496.9 498.8L497.7 499.3L499.6 500.9L498.8 502.1L493.7 501.6ZM524.8 496.1L530.1 500.8L524.8 500.9L518.2 505.9L514.9 510.5L505.2 513.0L503.9 510.5L505.0 511.1L506.7 509.3L509.3 509.8L512.3 509.1L513.6 506.4L512.7 506.9L512.3 505.0L522.1 500.2L520.5 498.2L524.8 496.1ZM452.4 494.7L449.8 493.1L448.1 489.2L451.8 485.8L453.0 485.8L450.8 492.7L452.4 494.7ZM422.9 486.5L426.6 491.4L427.8 495.1L423.4 499.6L421.0 494.9L420.2 492.2L420.8 490.0L419.9 489.3L418.1 487.2L418.1 485.1L421.8 487.1L422.9 486.5ZM595.7 495.4L597.2 493.3L596.8 491.8L599.0 487.2L598.2 485.9L596.7 486.5L596.1 485.8L593.7 482.4L594.0 481.0L594.9 482.3L601.5 485.1L600.5 485.8L603.1 488.4L603.2 490.0L604.5 488.7L605.8 489.2L605.8 495.5L602.1 494.7L601.3 497.0L598.3 497.4L597.1 495.7L595.7 495.4ZM509.3 479.7L508.7 480.4L507.2 477.6L511.4 476.2L511.6 479.8L510.2 480.3L509.3 479.7ZM468.0 485.1L464.3 489.5L460.8 491.5L458.0 491.3L454.2 488.7L454.9 483.7L458.3 481.0L456.7 480.6L460.1 477.1L464.8 474.8L463.6 476.6L466.4 477.6L467.4 476.2L466.9 474.8L469.0 474.8L466.7 481.0L466.7 482.4L468.0 483.1L466.9 484.5L468.0 485.1ZM487.3 470.4L487.9 469.9L491.1 472.1L492.5 475.7L491.5 488.2L489.3 493.1L481.3 498.2L479.2 493.3L476.5 491.3L476.0 486.5L472.8 481.7L475.2 481.1L478.1 477.6L483.2 473.8L484.8 471.1L487.3 470.4ZM402.5 472.1L402.0 471.5L404.5 469.8L409.0 470.0L409.5 477.0L408.4 475.6L407.6 478.4L406.8 479.0L406.4 477.7L405.5 477.0L404.1 477.6L403.8 476.3L400.9 477.6L400.9 474.5L402.5 472.1ZM299.6 461.2L302.0 462.9L302.5 464.6L301.5 466.0L299.8 465.6L297.0 462.5L299.6 461.2ZM335.5 452.9L332.4 455.0L329.1 455.0L329.4 457.0L328.4 458.0L325.1 458.4L320.6 459.7L318.9 459.7L318.9 459.0L325.8 454.3L335.5 452.9ZM396.6 448.8L397.2 446.2L402.5 441.3L401.5 445.4L405.6 448.8L405.2 450.9L404.1 450.6L403.3 451.7L402.5 455.0L400.1 457.6L396.6 459.0L398.0 453.9L399.3 452.9L398.2 451.5L398.7 448.8L396.6 448.8ZM477.0 448.2L470.1 448.8L471.6 443.7L470.1 442.7L470.6 441.2L473.3 439.2L475.6 443.3L477.0 440.6L482.3 443.0L481.9 445.4L478.0 446.3L477.0 448.2ZM441.7 446.5L443.2 448.2L443.3 449.8L436.8 453.6L437.4 450.2L435.2 450.2L436.2 447.9L436.8 447.4L435.8 446.8L437.2 446.5L438.5 443.4L437.9 439.0L440.6 439.2L442.0 441.4L442.8 444.0L441.7 446.5ZM326.9 434.4L330.7 437.8L327.2 439.0L323.7 437.8L326.8 435.9L326.9 434.4ZM453.2 431.7L449.8 428.3L445.9 426.2L444.9 422.1L450.3 422.1L451.4 422.7L450.8 424.2L453.0 425.5L455.7 424.8L457.8 426.9L459.0 425.4L465.3 427.6L464.8 428.3L466.4 431.0L463.0 436.7L455.9 434.4L453.2 431.7ZM397.2 421.4L399.3 424.4L398.8 427.5L390.8 437.4L389.4 436.8L389.6 427.7L391.7 423.9L392.9 424.2L393.7 421.6L396.1 422.1L397.2 421.4ZM552.7 421.4L549.3 426.6L542.4 432.9L534.4 434.4L528.9 438.1L523.6 438.7L522.5 438.4L522.1 436.5L527.6 428.3L530.2 426.2L539.8 426.8L544.2 424.8L546.3 422.5L552.7 421.4ZM332.3 412.6L333.6 413.2L331.2 417.5L330.7 420.8L327.5 422.1L326.9 421.5L325.4 420.8L326.2 418.5L323.6 416.6L322.9 413.2L332.3 412.6ZM606.3 417.3L607.7 417.1L607.4 419.3L605.5 418.7L602.7 419.3L595.6 422.2L591.7 425.7L586.0 425.3L583.9 421.0L579.8 418.6L574.5 420.1L573.1 422.1L572.0 421.4L571.2 422.3L570.5 421.3L569.8 415.9L570.9 413.9L574.7 412.8L575.8 410.7L584.8 408.6L590.2 409.1L600.0 415.2L600.3 414.1L598.3 411.1L600.5 411.6L602.1 410.4L602.1 411.6L607.9 412.6L605.3 413.9L606.3 417.3ZM125.3 410.8L126.6 413.5L132.0 417.0L132.8 420.1L129.5 417.6L124.7 416.7L120.8 419.8L121.1 424.7L118.6 424.8L109.9 416.2L109.7 414.5L103.3 407.7L103.9 404.2L103.3 403.6L108.4 397.0L110.3 397.5L113.7 404.5L115.6 405.7L118.1 405.0L121.3 406.4L125.3 410.8ZM445.4 413.2L445.6 414.6L442.8 419.3L442.8 421.4L439.5 418.0L437.6 413.2L435.5 412.6L431.7 407.6L430.4 408.4L430.0 405.6L428.5 403.8L425.6 400.8L423.9 402.1L424.0 400.1L421.3 396.7L422.3 396.4L422.0 395.3L422.8 392.7L428.8 390.0L429.9 390.6L430.0 392.3L432.8 393.7L434.2 398.5L436.3 399.4L442.5 399.4L443.2 400.3L441.7 405.7L444.9 408.4L443.8 409.1L442.8 412.6L445.4 413.2ZM321.5 400.1L321.0 398.8L322.7 396.7L324.0 396.0L326.2 396.8L328.1 394.4L328.5 393.3L325.6 394.7L322.6 394.0L325.4 392.6L323.2 391.2L326.4 392.0L326.4 390.6L328.3 389.8L331.1 390.5L332.3 394.7L334.4 394.7L331.8 396.0L332.1 397.1L330.4 398.6L330.1 400.1L328.8 399.4L326.1 401.6L321.5 400.1ZM112.2 383.8L108.1 380.2L102.9 378.0L100.2 378.5L99.0 381.0L94.7 378.9L91.5 370.7L94.7 372.8L94.7 372.0L89.6 362.4L88.8 362.1L88.3 363.8L88.9 368.8L88.1 372.5L84.5 374.8L84.1 373.1L81.8 371.8L81.3 370.0L82.7 367.1L82.3 365.4L85.5 360.0L86.1 353.6L86.6 355.6L88.2 353.7L88.8 354.4L90.4 357.7L91.0 356.9L92.3 359.1L96.2 356.3L97.0 352.6L96.3 350.8L97.9 351.5L96.9 342.6L99.5 342.6L103.9 355.6L103.8 357.2L101.7 359.7L105.1 364.7L108.1 361.8L107.6 363.2L109.1 363.5L110.3 367.3L113.6 370.3L117.8 378.4L117.0 383.4L112.2 383.8ZM110.8 350.8L114.1 352.8L112.5 352.8L113.0 355.6L114.5 357.7L110.0 358.2L105.5 349.4L104.9 345.3L102.9 343.3L103.3 341.9L104.5 342.7L105.2 342.1L106.0 339.8L107.4 340.2L106.5 343.9L110.3 345.3L107.6 352.2L110.8 352.8L109.7 351.5L111.3 351.5L110.8 350.8ZM128.4 329.6L125.8 335.1L124.7 335.1L128.4 329.6ZM537.1 335.7L535.6 340.7L533.9 341.2L535.5 342.6L535.0 343.2L536.4 343.3L535.3 348.1L537.1 359.7L535.1 360.0L533.2 361.6L532.3 363.8L533.1 367.7L527.5 370.0L525.9 374.1L522.4 373.4L518.4 369.7L517.3 367.3L515.7 367.9L515.7 365.2L514.4 366.0L513.9 365.4L514.7 362.5L519.2 359.7L521.6 359.7L522.4 356.3L523.7 355.6L523.2 350.8L522.6 351.5L520.5 349.4L520.9 347.2L520.0 344.7L515.7 342.6L512.1 338.5L511.3 335.6L512.5 332.0L525.6 329.8L529.4 331.0L532.8 335.7L533.9 334.4L533.4 333.7L534.6 333.3L537.1 335.7ZM492.2 328.8L494.8 331.6L493.4 336.5L490.0 336.5L489.7 333.2L487.3 329.6L488.9 330.3L489.9 329.1L491.5 329.6L492.2 328.8ZM100.6 328.2L97.4 333.0L98.8 320.9L101.9 311.8L106.7 305.9L108.5 305.0L109.7 306.3L111.0 307.7L111.9 311.8L111.8 316.9L109.3 321.0L110.0 322.0L111.3 319.3L111.2 326.2L110.3 327.4L109.2 326.2L109.7 328.2L108.6 327.5L108.1 329.6L105.6 329.1L105.5 331.6L104.6 331.5L104.3 329.6L102.8 329.3L101.9 327.3L100.6 328.2ZM420.8 309.0L421.3 311.6L419.3 313.1L415.9 312.7L414.8 310.7L412.4 312.2L412.2 313.7L409.5 310.4L412.7 309.0L412.0 306.1L411.4 305.4L410.1 306.3L409.2 304.8L407.4 305.6L405.2 302.2L404.7 302.9L403.4 301.5L402.0 302.2L401.9 301.2L404.0 298.9L403.9 293.2L406.3 291.9L412.7 296.7L413.1 302.4L418.1 305.8L420.8 309.0ZM413.8 374.1L413.2 381.6L414.4 383.8L412.2 391.2L407.7 393.7L405.1 393.8L402.9 388.9L401.5 387.9L398.1 390.3L399.3 392.0L396.9 392.8L392.4 387.1L393.4 385.7L390.2 381.4L387.3 380.3L383.8 381.0L384.3 377.6L382.1 376.5L384.3 373.4L382.3 368.2L380.1 367.0L379.0 367.3L379.5 368.7L377.7 368.3L380.6 363.2L379.8 361.9L377.9 363.2L377.7 364.4L376.4 364.4L376.8 362.5L375.7 362.5L377.3 359.1L374.0 357.5L369.8 356.9L373.1 354.9L371.1 349.8L361.0 350.8L355.6 349.4L351.7 350.1L345.1 348.7L340.4 349.4L337.7 343.9L336.1 344.7L339.3 339.9L339.3 337.1L336.5 332.9L330.2 331.1L329.1 330.3L328.5 326.9L325.0 324.2L323.7 321.7L319.4 319.3L316.0 316.1L314.8 313.7L305.4 307.0L300.8 304.9L295.0 305.3L292.4 302.6L287.2 301.1L286.2 302.2L288.9 303.5L288.1 305.5L278.3 306.7L276.5 307.7L276.8 304.6L279.8 302.5L292.4 297.4L293.2 295.3L296.4 294.6L297.0 291.2L299.5 289.4L305.2 289.1L313.0 285.8L318.6 289.0L319.7 293.2L322.9 294.6L324.8 302.5L327.2 306.2L336.1 311.1L336.1 313.0L337.1 312.4L341.4 314.5L346.1 313.8L348.5 318.1L356.7 321.7L363.7 323.1L365.2 323.0L366.6 321.4L368.3 322.2L373.5 322.1L380.0 324.7L377.7 326.5L377.7 330.1L385.9 337.8L384.0 339.3L382.6 342.6L382.3 346.0L383.8 348.7L382.3 349.2L384.3 352.2L384.6 356.4L387.6 360.8L387.6 367.2L393.4 371.4L394.8 374.1L398.6 373.6L400.7 375.3L405.2 376.1L413.8 374.1ZM323.7 275.4L320.5 275.4L320.8 273.6L323.2 272.4L325.4 269.2L326.4 268.6L327.7 269.4L329.7 272.1L329.1 274.1L327.8 273.1L326.7 274.2L325.6 276.8L323.7 275.4ZM342.0 278.2L338.2 274.4L335.5 269.2L336.6 268.6L341.7 273.0L346.7 275.4L346.4 276.9L351.6 277.6L347.6 282.0L345.7 282.3L341.7 280.7L341.1 279.6L342.0 278.2ZM65.8 265.8L69.7 269.7L70.6 272.0L68.0 271.7L64.8 267.7L64.6 266.4L65.8 265.8ZM362.9 267.9L359.7 273.8L357.2 275.6L354.8 275.4L357.9 272.0L359.2 268.3L363.1 262.0L364.5 261.1L363.9 262.5L365.6 262.8L365.2 264.9L362.9 267.9ZM572.3 285.1L572.1 287.7L571.1 288.8L568.8 287.8L566.6 288.1L565.0 286.4L565.6 281.7L563.9 279.1L560.0 278.9L558.5 279.6L567.2 289.1L567.2 291.2L557.5 293.3L550.9 291.7L546.0 288.9L536.5 287.5L531.2 281.7L536.9 280.2L538.5 277.9L542.0 276.8L547.3 272.3L546.3 270.4L542.9 269.3L537.9 270.5L532.0 279.4L530.8 280.5L527.7 280.7L515.7 275.5L511.4 272.0L512.6 270.1L513.0 267.9L512.0 267.2L513.3 264.1L517.9 260.3L519.4 262.3L526.9 261.7L528.0 259.7L529.1 261.1L531.7 259.0L537.1 257.6L537.9 256.5L537.1 252.1L551.2 251.7L552.7 252.1L552.1 254.3L557.0 257.0L554.3 262.3L557.5 265.5L560.8 267.1L563.8 271.5L566.6 273.4L565.6 274.1L565.9 274.9L567.4 278.1L568.8 278.2L569.7 282.5L572.3 285.1ZM447.0 233.6L449.8 235.5L449.2 237.9L445.4 243.3L444.0 238.5L444.3 236.2L445.9 235.0L445.8 233.8L447.0 233.6ZM62.0 246.6L64.0 252.2L63.1 253.5L54.7 250.1L51.2 247.4L47.9 247.0L49.1 245.3L45.4 243.9L45.3 244.7L43.4 241.1L41.4 232.8L35.1 228.0L32.8 222.7L29.8 222.0L29.5 218.3L29.1 217.6L27.6 218.5L27.4 215.8L25.6 215.2L26.3 214.4L28.8 210.6L39.1 209.7L43.2 207.5L49.6 211.7L50.7 211.0L49.6 215.9L42.4 219.6L42.2 222.0L43.7 223.4L42.7 224.7L49.1 227.5L48.8 229.6L47.0 229.6L49.8 242.7L57.3 246.1L61.2 245.3L62.0 246.6ZM481.3 186.4L480.3 187.7L481.3 191.2L477.5 193.6L476.3 195.6L476.5 198.0L473.3 199.4L474.9 200.1L472.7 202.6L473.9 203.4L472.9 204.5L475.0 208.3L473.9 209.0L473.4 211.2L469.2 209.2L468.8 206.9L466.2 204.4L464.8 204.2L468.0 201.1L467.6 199.6L465.7 198.1L461.5 200.7L463.7 201.5L461.3 202.6L460.0 205.5L461.0 204.8L461.9 205.9L463.4 209.0L462.9 209.7L457.3 208.3L459.4 205.2L459.0 204.1L456.7 206.2L455.6 204.2L449.8 206.2L451.4 204.2L449.8 203.4L449.8 202.1L450.8 201.5L450.3 200.1L451.4 199.4L451.4 197.9L449.8 195.3L449.6 191.5L448.7 190.5L456.4 189.1L458.3 190.5L463.7 189.1L466.5 190.9L468.4 194.7L473.3 191.8L476.0 187.7L478.4 187.7L481.3 186.4ZM500.1 145.2L500.5 146.7L499.5 147.7L490.5 150.0L482.6 144.4L480.8 141.8L482.2 141.8L486.8 139.2L491.2 138.5L498.7 141.3L500.7 143.9L500.1 145.2ZM429.4 116.5L427.7 116.6L427.2 117.7L427.8 118.9L429.4 119.2L429.4 121.2L428.0 121.7L427.8 123.0L428.9 128.8L427.0 128.0L426.1 129.2L421.2 130.5L418.1 132.9L416.0 130.1L415.1 130.2L414.8 128.8L413.2 127.5L408.3 126.1L408.4 120.7L412.2 114.4L418.1 109.6L425.1 111.6L426.0 114.1L428.5 115.1L429.4 116.5ZM325.5 497.9L326.1 499.4L325.1 498.5L324.8 497.1L325.5 497.9ZM646.9 565.5L651.1 566.2L650.4 568.4L647.1 568.5L644.2 568.8L643.2 568.3L643.1 566.9L643.8 566.0L646.9 565.5ZM617.1 528.4L618.7 531.3L618.1 533.2L613.6 533.7L612.5 532.0L613.3 530.0L617.1 528.4ZM592.6 476.6L593.8 479.4L590.9 480.2L589.9 478.8L591.0 477.5L588.3 478.0L588.3 475.3L586.0 473.8L584.8 471.7L587.0 470.1L590.9 471.3L590.4 473.8L592.0 474.7L592.6 476.6ZM571.2 454.5L571.8 456.0L569.1 455.3L567.3 457.3L568.6 459.2L568.8 462.5L567.1 462.3L565.7 459.9L566.3 452.7L568.8 452.6L571.2 454.5ZM425.7 428.6L425.8 430.4L424.0 430.6L420.4 430.0L419.5 429.3L420.9 429.1L423.9 426.9L425.2 426.8L425.7 428.6ZM128.8 324.8L129.4 326.1L128.5 327.3L124.2 330.4L122.9 331.7L122.7 330.8L124.3 327.1L125.5 325.7L128.8 324.8ZM117.5 323.5L117.1 324.9L114.5 326.1L114.2 327.3L117.4 330.5L113.6 327.4L112.5 324.8L116.1 322.5L117.5 323.5ZM374.2 254.8L375.2 255.4L374.2 259.5L372.8 260.3L371.4 257.7L372.4 253.9L373.1 253.7L373.3 255.4L374.2 254.8Z';
+const SITES=[['Refining','Corinth (Motor Oil)',37.92,23.08],['Refining','Aspropyrgos',38.06,23.61],['Refining','Elefsina',38.02,23.50],['Refining','Thessaloniki',40.66,22.86],
+['Hydrogen / e-fuels','EPHYRA, Corinth',37.86,23.00],['Hydrogen / e-fuels','Amyntaio',40.69,21.68],['Hydrogen / e-fuels','Mandra (Linde)',38.09,23.47],
+['Ammonia','Kavala',40.955,24.48],['Alumina','Agios Nikolaos',38.36,22.66],
+['Building materials','Volos',39.36,22.97],['Building materials','Milaki',38.39,24.05],['Building materials','Kamari',38.30,23.30],['Building materials','Efkarpia',40.70,22.96],['Building materials','Patras',38.30,21.80],
+['Paper & tissue','Oinofyta',38.31,23.64],['Paper & tissue','MEL, Kato Gefira',40.74,22.67],
+['Food & beverage','Brewery, Patras',38.22,21.70],['Food & beverage','Brewery, Thessaloniki',40.62,22.98],['Food & beverage','Tomato paste, Sofades',39.34,22.10],
+['Textiles / olive','Olive pomace, Messinia',37.05,21.95],['Textiles / olive','Olive pomace, Chania',35.51,24.02],['Textiles / olive','Cotton ginning, Larissa',39.64,22.42],['Textiles / olive','Cotton ginning, Karditsa',39.36,21.92],
+['Pharmaceuticals','Tripoli',37.51,22.37],['Sludge drying','Psyttalia',37.94,23.59],
+['District heating','Kozani',40.30,21.79],['District heating','Ptolemaida',40.51,21.68],
+['Data centres','East Attica cluster',37.95,23.88],['Data centres','PPC W. Macedonia (planned)',40.42,21.85],
+['Desalination','Mykonos',37.45,25.33],['Desalination','Syros',37.44,24.94],['Desalination','Paros',37.08,25.15],['Desalination','Santorini',36.40,25.43]];
+const LABELS=[['Attica–Corinth–Viotia belt',38.7,24.6,38.1,23.6,'start'],['W. Macedonia (lignite region)',41.6,19.4,40.5,21.7,'start'],['Thessaly–Macedonia agro zone',39.75,24.3,39.7,22.5,'start'],['Cyclades (desalination)',36.75,26.2,37.2,25.3,'start']];
+const mx=lon=>(lon-19.3)*78.26, my=lat=>(41.9-lat)*100;
+function famOf(t){ return /^MVR/.test(t)?0:/^(Closed|Large|Oil-free)/.test(t)?1:2; }
+const FAMN=['MVR / R718 turbocompressor','Closed cycle (HFO, NH3, CO2, HC)','Mixed or cascade options'];
+const CLUSTERS=[['Attica–Corinth–Viotia belt',['Corinth (Motor Oil)','Aspropyrgos','Elefsina','EPHYRA, Corinth','Mandra (Linde)','Agios Nikolaos','Kamari','Milaki','Oinofyta','Psyttalia','East Attica cluster']],
+  ['W. Macedonia (lignite region)',['Amyntaio','Kozani','Ptolemaida','PPC W. Macedonia (planned)']],
+  ['Thessaly–Macedonia agro-industrial zone',['Thessaloniki','Efkarpia','MEL, Kato Gefira','Brewery, Thessaloniki','Kavala','Volos','Tomato paste, Sofades','Cotton ginning, Larissa','Cotton ginning, Karditsa']],
+  ['Cyclades (desalination)',['Mykonos','Syros','Paros','Santorini']]];
+
+// Candidate sites from a later web search. NOT in the paper, NOT in any total. [sector, name, lat, lon, source, status]. Coordinates are town level.
+const EXTRA=[
+['Building materials','Titan cement, Eleusis',38.04,23.54,'Search-result titles only (gem.wiki, Titan)','Plant existence not verified in detail'],
+['Food & beverage','Athenian Brewery, Athens area',38.01,23.72,'Wikipedia, Beer in Greece','Large brewery; exact plant address not checked'],
+['Food & beverage','Olympic Brewery, Sindos',40.67,22.80,'Wikipedia, Beer in Greece','Large brewery; exact plant address not checked'],
+['Food & beverage','Hellenic Breweries, Atalanti',38.65,23.00,'Wikipedia, Beer in Greece','Plant at Kyparissi; town-level position'],
+['Food & beverage','Macedonian Thrace Brewery, Komotini',41.12,25.41,'Wikipedia, Beer in Greece','Current operating status not checked'],
+['Food & beverage','Dodoni dairy, Ioannina',39.64,20.88,'Dodoni company page (greekbreakfast.gr)','Main plant at Eleousa, Ioannina; steam use not checked'],
+['Food & beverage','Sugar, Platy (Imathia)',40.57,22.40,'Wikipedia, Hellenic Sugar Industry','Company in special liquidation; plant status unclear'],
+['Food & beverage','Sugar, Larissa',39.64,22.42,'Wikipedia, Hellenic Sugar Industry','Company in special liquidation; plant status unclear'],
+['Food & beverage','Sugar, Xanthi',41.13,24.89,'Wikipedia, Hellenic Sugar Industry','Company in special liquidation; plant status unclear'],
+['Food & beverage','Sugar, Serres',41.09,23.55,'Wikipedia, Hellenic Sugar Industry','Reported closed around 2014'],
+['Food & beverage','Sugar, Orestiada',41.50,26.53,'Wikipedia, Hellenic Sugar Industry','Reported closed around 2014'],
+['Pharmaceuticals','ELPEN, Pikermi',37.97,23.95,'ELPEN company information','Main plant; process heat demand not checked'],
+['Pharmaceuticals','ELPEN, Keratea',37.80,23.97,'ELPEN company information','Newer plant; process heat demand not checked'],
+['Sludge drying','Thessaloniki sewage works (EYATH)',40.63,22.90,'EYATH, thermal drying unit','Unit being rebuilt, about 100 t dewatered sludge per day'],
+['District heating','Amyntaio (DETEPA)',40.68,21.70,'detepa.gr, municipal district heating company','Network in operation; heat source today not checked'],
+['Not a modelled sector','Steel, Sovel (Almyros)',39.19,22.76,'inzonex steel producers list','Steel is not one of the 14 modelled sectors'],
+['Not a modelled sector','Steel, Sidenor (Thessaloniki)',40.68,22.80,'inzonex steel producers list','Steel is not one of the 14 modelled sectors'],
+['Not a modelled sector','Steel, Halyvourgia (Velestino)',39.39,22.75,'inzonex steel producers list','Steel is not one of the 14 modelled sectors'],
+['Desalination','Almyros (Volos)',39.19,22.76,'greeceindex.com, desalination in Greece','Operating since 2019, 5,000 to 11,000 m3/day'],
+['Desalination','Tinos',37.54,25.16,'greeceindex.com, desalination in Greece','Planned unit, 1,000 m3/day'],
+['Desalination','Milos',36.72,24.43,'greeceindex.com, desalination in Greece','Unit powered by a wind turbine; capacity not given'],
+['Desalination','Naxos',37.10,25.38,'greeceindex.com, desalination in Greece','Existing or planned; capacity not given'],
+['Desalination','Hydra',37.35,23.46,'greeceindex.com, desalination in Greece','Existing; capacity not given'],
+['Desalination','Leros',37.15,26.85,'greeceindex.com, desalination in Greece','Existing or planned; capacity not given'],
+['Desalination','Kalymnos',36.95,26.98,'greeceindex.com, desalination in Greece','New unit licensed October 2024'],
+['Desalination','Chios',38.37,26.14,'greeceindex.com, desalination in Greece','Covers part of needs; capacity not given']];
+const clOf=i=>{ const k=CLUSTERS.findIndex(c=>c[1].includes(SITES[i][1])); return k<0?-1:k; };
+const CITIES=[['Athens',37.98,23.73],['Thessaloniki',40.64,22.94],['Patras',38.25,21.73],['Heraklion',35.34,25.14],['Larissa',39.64,22.42],['Ioannina',39.67,20.85],['Alexandroupoli',40.85,25.88],['Rhodes',36.43,28.22]];
+const MV0={x:0,y:0,w:712,h:720}; let MV=Object.assign({},MV0), MSEL=null, MANIM=0, MPTS={};
+function mapViewApply(){ const svg=$('mapSvg'); if(!svg) return; svg.setAttribute('viewBox',`${MV.x.toFixed(1)} ${MV.y.toFixed(1)} ${MV.w.toFixed(1)} ${MV.h.toFixed(1)}`); const s=MV.w/712;
+  svg.querySelectorAll('.site,.selring').forEach(c=>c.setAttribute('r',(+c.dataset.r*Math.pow(s,0.55)+(c.classList.contains('selring')?3*Math.pow(s,0.55):0)).toFixed(2)));
+  svg.querySelectorAll('.mlbl').forEach(t=>t.style.fontSize=(12*s).toFixed(2)+'px'); svg.querySelectorAll('.sname').forEach(t=>{ t.style.fontSize=(11*s).toFixed(2)+'px'; t.style.display=(ST.mapNm||s<0.45)?'':'none'; });
+  svg.querySelectorAll('.cityl').forEach(t=>{ t.style.fontSize=(10*s).toFixed(2)+'px'; t.style.display=(s<0.7)?'':'none'; }); svg.querySelectorAll('.cityd').forEach(c=>c.setAttribute('r',(2.2*Math.pow(s,0.55)).toFixed(2)));
+  const z=$('mapZoomRead'); if(z) z.textContent=(1/s).toFixed(1)+'x'; }
+function mapSet(x,y,w){ w=Math.max(70,Math.min(712,w)); const h=w*720/712; x=Math.max(-30,Math.min(742-w,x)); y=Math.max(-30,Math.min(750-h,y)); MV={x,y,w,h}; mapViewApply(); }
+function mapFly(x,y,w){ cancelAnimationFrame(MANIM); w=Math.max(70,Math.min(712,w)); const h=w*720/712, a=Object.assign({},MV), t0=performance.now(), T=450; const ez=t=>t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const step=now=>{ const u=Math.min(1,(now-t0)/T), e=ez(u); mapSet(a.x+(x-a.x)*e,a.y+(y-a.y)*e,a.w+(w-a.w)*e); if(u<1) MANIM=requestAnimationFrame(step); }; MANIM=requestAnimationFrame(step); }
+function mapFit(idx,pad){ if(!idx.length){ mapFly(0,0,712); return; } const xs=idx.map(i=>mx(SITES[i][3])), ys=idx.map(i=>my(SITES[i][2])); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const w=Math.max((x1-x0),(y1-y0)*712/720)*(pad||1.5)+90, cx=(x0+x1)/2, cy=(y0+y1)/2; mapFly(cx-w/2,cy-w*720/712/2,w); }
+function siteInfo(D,run,J,i){ const x=SITES[i], k=D.sectors.findIndex(s=>s.short===x[0]), r=run.rows[k], n=Math.max(1,SITES.filter(q=>q[0]===x[0]).length), C=D.const, f=J.fac*J.dom;
+  const omS=r.om*1e6*C.labShare/C.costFTE.central, be=r.peS*C.eta/r.pgS;
+  return {i,k,r,n,s:D.sectors[k],inv:r.inv/n,heat:r.heat/n,co2:r.co2/n,jobs:r.inv*f/n,jobsDir:r.inv*f*C.split.direct/n,om:omS/n,be,q:r.copU/be,cl:clOf(i)}; }
+function mapView(D,run){
+  const svg=$('mapSvg'); if(!svg) return; const P=pal(), mode=ST.mapMode||'family', size=ST.mapSize||'inv', off=new Set(ST.mapOff||[]), J=LAST.J;
+  const info=SITES.map((_,i)=>siteInfo(D,run,J,i)); MPTS={D,run,J,info};
+  const famCol=[P.accent,P.warm,P.violet], pbCol=[P.ramp[2],P.ramp[1],P.ramp[0],P.grey], mgCol=[P.accent,P.warm,P.grey], ivCol=[P.ramp[0],P.ramp[1],P.ramp[2]];
+  const pbc=v=>!isFinite(v)?3:v<=5?0:v<=8?1:2, mgc=q=>q>=1.5?0:q>=1?1:2, ivc=v=>v<10?0:v<25?1:2;
+  const keyDefs={family:[famCol,FAMN],payback:[pbCol,['5 years or less','5 to 8 years','more than 8 years','no payback']],margin:[mgCol,['COP at least 1.5x break-even','COP 1.0 to 1.5x break-even','COP below break-even (costlier than gas)']],invest:[ivCol,['under EUR 10 m per site','EUR 10 to 25 m per site','over EUR 25 m per site']]};
+  const colOf=t=>mode==='family'?famCol[famOf(t.s.tech)]:mode==='payback'?pbCol[pbc(t.r.pbNet)]:mode==='margin'?mgCol[mgc(t.q)]:ivCol[ivc(t.inv)];
+  ['mapMode','mapSize'].forEach(id=>{ $(id).value=id==='mapMode'?mode:size; }); $('mapCl').checked=ST.mapCl!==false; $('mapNm').checked=!!ST.mapNm; $('mapEx').checked=ST.mapEx!==false;
+  const kd=keyDefs[mode]; $('mapKey').innerHTML=kd[1].map((n,i)=>`<span><i style="background:${kd[0][i]}"></i>${esc(n)}</span>`).join('')+(ST.mapEx!==false?`<span><i class="xk"></i>Candidate site, not in the paper (${EXTRA.length})</span>`:'')+`<span class="mn">Marker area: ${({inv:'investment per site',heat:'heat per site',jobs:'construction FTE-years per site',uni:'same for all'})[size]}</span>`;
+  const val=t=>size==='inv'?t.inv:size==='heat'?t.heat:size==='jobs'?t.jobs:1, vis=info.filter(t=>!off.has(t.s.short)), vmax=Math.max(1e-9,...vis.map(val));
+  let h=`<path class="land" d="${MAPPATH}"/>`;
+  CITIES.forEach(c=>{ h+=`<circle class="cityd" cx="${mx(c[2]).toFixed(1)}" cy="${my(c[1]).toFixed(1)}" r="2.2"/><text class="cityl" x="${(mx(c[2])+5).toFixed(1)}" y="${(my(c[1])+3).toFixed(1)}">${esc(c[0])}</text>`; });
+  if(ST.mapCl!==false) CLUSTERS.forEach((c,k)=>{ const m=SITES.map((_,i)=>i).filter(i=>clOf(i)===k); if(!m.length) return; const xs=m.map(i=>mx(SITES[i][3])), ys=m.map(i=>my(SITES[i][2])); const cx=(Math.min(...xs)+Math.max(...xs))/2, cy=(Math.min(...ys)+Math.max(...ys))/2, rx=(Math.max(...xs)-Math.min(...xs))/2+26, ry=(Math.max(...ys)-Math.min(...ys))/2+26;
+    h+=`<g class="cl${MSEL&&MSEL.t==='c'&&MSEL.k===k?' on':''}" data-c="${k}" tabindex="0" role="button" aria-label="${esc(c[0])}: show cluster summary"><ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/><text class="mlbl" x="${cx.toFixed(1)}" y="${(cy-ry-4).toFixed(1)}" text-anchor="middle">${esc(c[0])}</text></g>`; });
+  const order=vis.map(t=>t.i).sort((a,b)=>val(info[b])-val(info[a]));
+  order.forEach(i=>{ const t=info[i], r=size==='uni'?7:4+11*Math.sqrt(val(t)/vmax), sel=MSEL&&MSEL.t==='s'&&MSEL.i===i;
+    if(sel) h+=`<circle class="selring" data-r="${r.toFixed(2)}" cx="${mx(SITES[i][3]).toFixed(1)}" cy="${my(SITES[i][2]).toFixed(1)}" r="${(r+3).toFixed(1)}"/>`;
+    h+=`<circle class="site" data-i="${i}" data-r="${r.toFixed(2)}" cx="${mx(SITES[i][3]).toFixed(1)}" cy="${my(SITES[i][2]).toFixed(1)}" r="${r.toFixed(2)}" fill="${colOf(t)}" tabindex="0" role="button" aria-label="${esc(SITES[i][1]+', '+SITES[i][0]+': show details')}"/>`; });
+  if(ST.mapEx!==false) EXTRA.forEach((x,j)=>{ const a=D.sectors.find(s=>s.short===x[0]); if(a&&off.has(a.short)) return; h+=`<circle class="xsite" data-j="${j}" cx="${mx(x[3]).toFixed(1)}" cy="${my(x[2]).toFixed(1)}" r="4.2" tabindex="0" role="button" aria-label="${esc(x[1]+', candidate site not in the paper: show details')}"/>`; if(ST.mapNm) h+=`<text class="sname" x="${(mx(x[3])+7).toFixed(1)}" y="${(my(x[2])+3).toFixed(1)}" style="opacity:.7">${esc(x[1])}</text>`; });
+  order.forEach(i=>{ h+=`<text class="sname" x="${(mx(SITES[i][3])+9).toFixed(1)}" y="${(my(SITES[i][2])+3).toFixed(1)}">${esc(SITES[i][1])}</text>`; });
+  svg.innerHTML=h; mapViewApply();
+  // tooltip
+  const tip=$('mapTip'), wrap=svg.parentNode;
+  const place=(el,html)=>{ const rc=el.getBoundingClientRect(), wc=wrap.getBoundingClientRect(); tip.innerHTML=html; tip.style.display='block'; let L=rc.left-wc.left+rc.width+8; if(L>wc.width-230) L=rc.left-wc.left-232; tip.style.left=Math.max(0,L)+'px'; tip.style.top=Math.max(0,rc.top-wc.top-8)+'px'; };
+  svg.querySelectorAll('.site').forEach(el=>{ const t=info[+el.dataset.i], tx=`<b>${esc(SITES[t.i][1])}</b><br>${esc(SITES[t.i][0])}<br>Site share: EUR ${fmt(t.inv,1)} m, payback ${isFinite(t.r.pbNet)?fmt(t.r.pbNet,1)+' yr':'none'}<br><span class="mn">Click for details</span>`;
+    el.addEventListener('mouseenter',()=>place(el,tx)); el.addEventListener('focus',()=>place(el,tx)); el.addEventListener('mouseleave',()=>tip.style.display='none'); el.addEventListener('blur',()=>tip.style.display='none');
+    const pick=()=>{ MSEL={t:'s',i:t.i}; tip.style.display='none'; mapDetail(); mapRedrawSel(); }; el.addEventListener('click',e=>{ if(svg.dataset.drag==='1') return; e.stopPropagation(); pick(); }); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }); });
+  svg.querySelectorAll('.xsite').forEach(el=>{ const x=EXTRA[+el.dataset.j], tx=`<b>${esc(x[1])}</b><br>${esc(x[0])}<br><span class="mn">Candidate, not in the paper. Click for source</span>`; const pick=()=>{ MSEL={t:'x',j:+el.dataset.j}; mapDetail(); mapRedrawSel(); };
+    el.addEventListener('mouseenter',()=>place(el,tx)); el.addEventListener('mouseleave',()=>{ tip.style.display='none'; }); el.addEventListener('focus',()=>place(el,tx)); el.addEventListener('blur',()=>{ tip.style.display='none'; });
+    el.addEventListener('click',e=>{ if(svg.dataset.drag==='1') return; e.stopPropagation(); pick(); }); el.addEventListener('keydown',e=>{ if(e.key==='Enter') pick(); }); });
+  svg.querySelectorAll('.cl').forEach(g=>{ const pick=()=>{ MSEL={t:'c',k:+g.dataset.c}; mapDetail(); mapRedrawSel(); mapFit(SITES.map((_,i)=>i).filter(i=>clOf(i)===+g.dataset.c),1.6); }; g.addEventListener('click',e=>{ if(svg.dataset.drag==='1') return; e.stopPropagation(); pick(); }); g.addEventListener('keydown',e=>{ if(e.key==='Enter'){ pick(); } }); });
+  // list, fly buttons, go-to
+  const keys=D.sectors.map(s=>s.short), cnt=k=>SITES.filter(x=>x[0]===k).length, byK={}; D.sectors.forEach((s,i)=>byK[s.short]=run.rows[i]);
+  $('mapList').innerHTML=keys.map(k=>{ const r=byK[k], n=cnt(k); return `<label><input type="checkbox" data-k="${esc(k)}" ${n?'':'disabled '}${off.has(k)?'':'checked'}><span style="min-width:0"><i class="mapdot" style="background:${mode==='family'?famCol[famOf(D.sectors[keys.indexOf(k)].tech)]:'var(--ink-soft)'}"></i>${esc(k)} <span class="mn">${n?n+' site'+(n>1?'s':'')+', EUR '+fmt(r.inv,0)+' m, '+(isFinite(r.pbNet)?fmt(r.pbNet,1)+' yr':'no payback'):'no sites listed'}</span></span></label>`; }).join('');
+  $('mapList').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{ const k=el.dataset.k, a=new Set(ST.mapOff||[]); if(el.checked) a.delete(k); else a.add(k); ST.mapOff=[...a]; save(); render(); }));
+  $('mapFly').innerHTML='<button type="button" data-fly="all">All Greece</button>'+CLUSTERS.map((c,k)=>`<button type="button" data-fly="${k}">${esc(c[0].split(' (')[0])}</button>`).join('');
+  $('mapFly').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.fly==='all'){ MSEL=null; mapDetail(); mapRedrawSel(); mapFly(0,0,712); } else { const k=+b.dataset.fly; MSEL={t:'c',k}; mapDetail(); mapRedrawSel(); mapFit(SITES.map((_,i)=>i).filter(i=>clOf(i)===k),1.6); } }));
+  $('mapGo').innerHTML='<option value="">Choose a site ...</option>'+CLUSTERS.map((c,k)=>`<optgroup label="${esc(c[0])}">${SITES.map((_,i)=>i).filter(i=>clOf(i)===k).map(i=>`<option value="${i}">${esc(SITES[i][1])} (${esc(SITES[i][0])})</option>`).join('')}</optgroup>`).join('')+`<optgroup label="Other sites">${SITES.map((_,i)=>i).filter(i=>clOf(i)<0).map(i=>`<option value="${i}">${esc(SITES[i][1])} (${esc(SITES[i][0])})</option>`).join('')}</optgroup>`;
+  const nos=keys.filter(k=>!cnt(k)); $('mapNote').textContent=(nos.length?'No site is listed in the paper for '+nos.join(', ')+', so not shown on the map. ':'')+'Hollow markers are candidate sites found in a later web search; they carry no numbers and are outside every total. Colours and sizes follow the case chosen under Overview; sector totals are shared equally between a sector\'s listed sites.';
+  // cluster table
+  const cr=CLUSTERS.map((c,k)=>{ const m=info.filter(t=>t.cl===k); return [c[0],m.length,m.reduce((a,t)=>a+t.inv,0),m.reduce((a,t)=>a+t.heat,0),m.reduce((a,t)=>a+t.jobs,0),m.reduce((a,t)=>a+t.om,0),(()=>{ const v=m.reduce((a,t)=>a+t.inv,0), n=m.reduce((a,t)=>a+t.r.net/t.n,0); return n>0?v/n:Infinity; })()]; });
+  const oth=info.filter(t=>t.cl<0); cr.push(['Other sites',oth.length,oth.reduce((a,t)=>a+t.inv,0),oth.reduce((a,t)=>a+t.heat,0),oth.reduce((a,t)=>a+t.jobs,0),oth.reduce((a,t)=>a+t.om,0),(()=>{ const v=oth.reduce((a,t)=>a+t.inv,0), n=oth.reduce((a,t)=>a+t.r.net/t.n,0); return n>0?v/n:Infinity; })()]);
+  $('tCl').innerHTML=tbl(['Cluster','Sites','Inv. (EUR m)','Heat (GWh/yr)','Constr. FTE-yrs','O&M FTE','Payback (yr)'],cr.map(r=>[r[0],r[1],fmt(r[2],1),fmt(r[3]),fmt(r[4]),fmt(r[5],1),isFinite(r[6])?fmt(r[6],1):'none']));
+  const exT=ST.mapEx===false?'':'<p class="cs" style="margin-top:12px">Candidate sites from the deeper search (not in the paper, not in any total)</p>'+tbl(['Site','Sector','Latitude','Longitude','Source','Status'],EXTRA.map(x=>[x[1],x[0],fmt(x[2],2),fmt(x[3],2),x[4],x[5]]),99);
+  $('tMap').innerHTML=tbl(['Site','Sector','Cluster','Latitude','Longitude','Investment share (EUR m)','Heat share (GWh/yr)','Construction FTE-years','Payback incl. O&M (yr)'],info.map(t=>[SITES[t.i][1],SITES[t.i][0],t.cl<0?'Other':CLUSTERS[t.cl][0],fmt(SITES[t.i][2],2),fmt(SITES[t.i][3],2),fmt(t.inv,1),fmt(t.heat),fmt(t.jobs),isFinite(t.r.pbNet)?fmt(t.r.pbNet,1):'none']),3)+exT;
+  mapDetail();
+}
+function mapRedrawSel(){ const svg=$('mapSvg'); if(!svg||!MPTS.info) return; svg.querySelectorAll('.selring').forEach(e=>e.remove()); svg.querySelectorAll('.cl').forEach(g=>g.classList.toggle('on',!!MSEL&&MSEL.t==='c'&&MSEL.k===+g.dataset.c));
+  if(MSEL&&MSEL.t==='s'){ const el=svg.querySelector(`.site[data-i="${MSEL.i}"]`); if(el){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('class','selring'); c.dataset.r=(+el.dataset.r).toFixed(2); c.setAttribute('cx',el.getAttribute('cx')); c.setAttribute('cy',el.getAttribute('cy')); el.parentNode.insertBefore(c,el); mapViewApply(); } } }
+function mapDetail(){
+  const box=$('mapDetail'); if(!box||!MPTS.info) return; const {D,run,J,info}=MPTS, sel=ST.sel, P=pal(), C=D.const;
+  if(!MSEL){ box.innerHTML='<p class="ct">Details</p><p class="cs">Click a marker for the site, or a dashed outline (or a "Fly to" button) for the cluster. Scroll or pinch to zoom, drag to pan; with the map focused, the arrow keys pan and + and - zoom.</p><div class="mapempty">Select a site or cluster</div>'; return; }
+  if(MSEL.t==='x'){ const x=EXTRA[MSEL.j]; box.innerHTML=`<p class="ct">${esc(x[1])}</p><p class="cs">Candidate site from the deeper search, not in the paper</p><dl class="kv"><dt>Sector</dt><dd>${esc(x[0])}</dd><dt>Position</dt><dd>${fmt(x[2],2)}, ${fmt(x[3],2)} (town level)</dd><dt>Source</dt><dd>${esc(x[4])}</dd><dt>Status</dt><dd>${esc(x[5])}</dd></dl><p class="cs">No investment, heat or jobs are assigned to this site, and it is not counted in any total.</p><div class="btns"><button type="button" id="mdZoom">Zoom here</button><button type="button" id="mdClear">Clear</button></div>`; $('mdZoom').onclick=()=>mapFly(mx(x[3])-70,my(x[2])-71,140); $('mdClear').onclick=()=>{ MSEL=null; mapDetail(); mapRedrawSel(); }; return; }
+  if(MSEL.t==='s'){ const t=info[MSEL.i], r=t.r, q=t.q, rd=q<1?'costlier to run than a gas boiler':q<1.5?'thin margin over a gas boiler':'comfortable margin over a gas boiler';
+    box.innerHTML=`<p class="ct">${esc(SITES[t.i][1])}</p><p class="cs">${esc(t.s.name)}${t.cl>=0?' &middot; '+esc(CLUSTERS[t.cl][0]):''}</p>
+    <dl class="kv"><dt>Technology</dt><dd>${esc(t.s.tech)}</dd><dt>COP / break-even</dt><dd>${fmt(r.copU,1)} / ${fmt(t.be,2)} (${rd})</dd>
+    <dt>Investment (share of sector)</dt><dd>EUR ${fmt(t.inv,1)} m of ${fmt(r.inv,1)} m (${t.n} listed site${t.n>1?'s':''})</dd><dt>Heat in 2040</dt><dd>${fmt(t.heat)} GWh/yr</dd>
+    <dt>Net saving after O&amp;M</dt><dd>EUR ${fmt(r.net/t.n,1)} m/yr</dd><dt>Payback</dt><dd>${isFinite(r.pbPaper)?fmt(r.pbPaper,1):'none'} yr energy only; ${isFinite(r.pbNet)?fmt(r.pbNet,1):'none'} yr including O&amp;M</dd>
+    <dt>Cost of heat</dt><dd>${fmt(r.lcoh,3)} EUR/kWh heat pump; ${fmt(r.boiler,3)} gas boiler</dd><dt>CO2 avoided</dt><dd>${fmt(t.co2)} kt/yr</dd>
+    <dt>Construction jobs</dt><dd>${fmt(t.jobs)} FTE-years (${fmt(t.jobsDir)} direct)</dd><dt>Direct O&amp;M staff</dt><dd>${fmt(t.om,1)} FTE</dd></dl>
+    <p class="ct" style="margin-top:10px">Payback including O&amp;M of this sector, by price case</p><div class="chartbox" style="height:200px"><canvas id="cSite" role="img" aria-label="Payback of this sector under each price case"></canvas></div>
+    <div class="btns"><button type="button" id="mdZoom">Zoom to site</button><button type="button" id="mdOnly">Show only this sector</button><button type="button" id="mdClear">Clear</button></div>`;
+    const rs=D.prices.map(p=>runScenario(D,Object.assign({},sel,{price:p.name}),sel.scenario).rows[t.k].pbNet);
+    mk('cSite','bar',{labels:D.prices.map(p=>p.name),datasets:[{label:'years',data:rs.map(v=>isFinite(v)&&v<60?v:0),backgroundColor:D.prices.map(p=>p.name===sel.price?P.accent:P.ramp[0])}]},{scales:{y:{beginAtZero:true,title:{display:true,text:'years'}},x:{ticks:{maxRotation:40,font:{size:9}}}},plugins:{legend:{display:false},valLabels:{on:true,fmt:(v,di,i)=>isFinite(rs[i])&&rs[i]<60?fmt(v,1):'none'}}},[valLabels]);
+    $('mdZoom').onclick=()=>{ mapFly(mx(SITES[t.i][3])-70,my(SITES[t.i][2])-71,140); }; $('mdOnly').onclick=()=>{ ST.mapOff=D.sectors.map(s=>s.short).filter(k=>k!==SITES[t.i][0]); save(); render(); }; $('mdClear').onclick=()=>{ MSEL=null; mapDetail(); mapRedrawSel(); };
+  } else { const k=MSEL.k, m=info.filter(t=>t.cl===k), tot=f=>m.reduce((a,t)=>a+f(t),0), by={}; m.forEach(t=>{ by[t.s.short]=(by[t.s.short]||0)+t.inv; }); const so=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+    const net=tot(t=>t.r.net/t.n), inv=tot(t=>t.inv);
+    box.innerHTML=`<p class="ct">${esc(CLUSTERS[k][0])}</p><p class="cs">${m.length} listed sites, ${so.length} sectors</p>
+    <dl class="kv"><dt>Investment</dt><dd>EUR ${fmt(inv,1)} m</dd><dt>Heat in 2040</dt><dd>${fmt(tot(t=>t.heat))} GWh/yr</dd><dt>Net saving after O&amp;M</dt><dd>EUR ${fmt(net,1)} m/yr</dd><dt>Payback including O&amp;M</dt><dd>${net>0?fmt(inv/net,1)+' yr':'none'}</dd>
+    <dt>CO2 avoided</dt><dd>${fmt(tot(t=>t.co2))} kt/yr</dd><dt>Construction jobs</dt><dd>${fmt(tot(t=>t.jobs))} FTE-years (${fmt(tot(t=>t.jobsDir))} direct)</dd><dt>Direct O&amp;M staff</dt><dd>${fmt(tot(t=>t.om),1)} FTE</dd></dl>
+    <p class="ct" style="margin-top:10px">Investment by sector (EUR m)</p><div class="chartbox" style="height:${60+so.length*26}px"><canvas id="cSite" role="img" aria-label="Investment by sector in this cluster"></canvas></div><div class="btns"><button type="button" id="mdZoom">Zoom to cluster</button><button type="button" id="mdClear">Clear</button></div>`;
+    mk('cSite','bar',{labels:so,datasets:[{label:'EUR m',data:so.map(n=>by[n]),backgroundColor:P.accent}]},{indexAxis:'y',layout:{padding:{right:40}},scales:{x:{beginAtZero:true}},plugins:{legend:{display:false},valLabels:{on:true,fmt:v=>fmt(v,1)}}},[valLabels]);
+    $('mdZoom').onclick=()=>mapFit(SITES.map((_,i)=>i).filter(i=>clOf(i)===k),1.6); $('mdClear').onclick=()=>{ MSEL=null; mapDetail(); mapRedrawSel(); };
+  }
+}
+function mapInit(){
+  const svg=$('mapSvg'); if(!svg) return; const pts=new Map(); let last=null, moved=0, pinch0=null;
+  const toSvg=(cx,cy)=>{ const b=svg.getBoundingClientRect(); return [MV.x+(cx-b.left)/b.width*MV.w, MV.y+(cy-b.top)/b.height*MV.h]; };
+  const zoomAt=(f,cx,cy)=>{ cancelAnimationFrame(MANIM); const [sx,sy]=toSvg(cx,cy), w=Math.max(70,Math.min(712,MV.w*f)), k=w/MV.w; mapSet(sx-(sx-MV.x)*k, sy-(sy-MV.y)*k, w); };
+  svg.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.deltaY>0?1.18:1/1.18,e.clientX,e.clientY); },{passive:false});
+  svg.addEventListener('pointerdown',e=>{ pts.set(e.pointerId,[e.clientX,e.clientY]); svg.dataset.drag='0'; moved=0; last=[e.clientX,e.clientY]; if(pts.size===2){ const a=[...pts.values()]; pinch0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]); } });
+  svg.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; const prev=pts.get(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){ const a=[...pts.values()], d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]); if(pinch0){ zoomAt(pinch0/d,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2); } pinch0=d; svg.dataset.drag='1'; return; }
+    const dx=e.clientX-prev[0], dy=e.clientY-prev[1]; moved+=Math.abs(dx)+Math.abs(dy); if(moved>5){ if(svg.dataset.drag!=='1'){ svg.setPointerCapture(e.pointerId); } svg.dataset.drag='1'; cancelAnimationFrame(MANIM); const b=svg.getBoundingClientRect(); mapSet(MV.x-dx/b.width*MV.w, MV.y-dy/b.height*MV.h, MV.w); svg.classList.add('grab'); } });
+  const up=e=>{ pts.delete(e.pointerId); if(pts.size<2) pinch0=null; svg.classList.remove('grab'); setTimeout(()=>{ svg.dataset.drag='0'; },0); };
+  svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+  svg.addEventListener('dblclick',e=>{ zoomAt(1/1.8,e.clientX,e.clientY); });
+  svg.addEventListener('keydown',e=>{ if(e.target!==svg) return; const st=MV.w*0.12; if(e.key==='ArrowLeft') mapSet(MV.x-st,MV.y,MV.w); else if(e.key==='ArrowRight') mapSet(MV.x+st,MV.y,MV.w); else if(e.key==='ArrowUp') mapSet(MV.x,MV.y-st,MV.w); else if(e.key==='ArrowDown') mapSet(MV.x,MV.y+st,MV.w);
+    else if(e.key==='+'||e.key==='=') mapSet(MV.x+MV.w*0.1,MV.y+MV.h*0.1,MV.w*0.8); else if(e.key==='-') mapSet(MV.x-MV.w*0.125,MV.y-MV.h*0.125,MV.w*1.25); else if(e.key==='0') mapFly(0,0,712); else if(e.key==='Escape'){ MSEL=null; mapDetail(); mapRedrawSel(); } else return; e.preventDefault(); });
+  $('zIn').onclick=()=>mapFly(MV.x+MV.w*0.125,MV.y+MV.h*0.125,MV.w*0.75); $('zOut').onclick=()=>mapFly(MV.x-MV.w*0.167,MV.y-MV.h*0.167,MV.w*1.333); $('zReset').onclick=()=>{ MSEL=null; mapDetail(); mapRedrawSel(); mapFly(0,0,712); };
+  $('mapSize').addEventListener('change',e=>{ ST.mapSize=e.target.value; save(); render(); }); $('mapCl').addEventListener('change',e=>{ ST.mapCl=e.target.checked; save(); render(); }); $('mapEx').addEventListener('change',e=>{ ST.mapEx=e.target.checked; save(); render(); }); $('mapNm').addEventListener('change',e=>{ ST.mapNm=e.target.checked; save(); render(); });
+  $('mapGo').addEventListener('change',e=>{ const i=+e.target.value; if(e.target.value==='') return; MSEL={t:'s',i}; if((ST.mapOff||[]).includes(SITES[i][0])){ ST.mapOff=ST.mapOff.filter(k=>k!==SITES[i][0]); save(); render(); } else { mapDetail(); mapRedrawSel(); } mapFly(mx(SITES[i][3])-80,my(SITES[i][2])-81,160); e.target.value=''; });
+  $('mapAll').addEventListener('click',()=>{ ST.mapOff=[]; save(); render(); }); $('mapNone').addEventListener('click',()=>{ ST.mapOff=DEF.sectors.map(s=>s.short); save(); render(); });
+}
+// ---------------------------------------------------------------- render
+let LAST={};
+function render(){
+  const D=getData(); if(!D.prices.some(p=>p.name===ST.sel.price)) ST.sel.price='Paper';
+  const sel=ST.sel, run=runScenario(D,sel,sel.scenario), J=jobsOf(D,sel,run), PR=paperRun(sel.scenario), PJ=jobsOf(PR.D,PAPERSEL(sel.scenario),PR.run);
+  const runs={Low:runScenario(D,sel,'Low'),Central:runScenario(D,sel,'Central'),High:runScenario(D,sel,'High')};
+  const jobsAll={}; ['Low','Central','High'].forEach(k=>jobsAll[k]=jobsOf(D,sel,runs[k]));
+  LAST={D,sel,run,J,PR,PJ,runs,jobsAll};
+  buildControls(); chips(D,run); headline(run,J,PR,PJ); compare(run,J,PR,PJ,D);
+  mapView(D,run); econCharts(D,sel,run,runs); jobCharts(D,sel,run,J,jobsAll); secTable(D,run); sectorCharts(D); priceTable(D); scaleTable(D,run,J); audit(); sourcesTab(); inputsSync(D);
+}
+function chips(D,run){
+  const n=Object.keys(ST.ovSec).length+Object.keys(ST.ovPrice).length+Object.keys(ST.ovConst).length+(ST.customPrices||[]).length;
+  const rv=reproValues(), ok=DEF.repro.every((r,i)=>Math.abs(rv[i]-r.paper)<=Math.max(0.5,0.006*Math.abs(r.paper)));
+  $('chips').innerHTML=`<span class="chip ${ok?'ok':'warn'}">Reproduces the paper: <b>${ok?'yes':'check'}</b></span><span class="chip ${n?'warn':'ok'}">Inputs: <b>${n?n+' edited':'defaults'}</b></span><span class="chip ${ST.live?'ok':''}">Live Eurostat prices: <b>${ST.live?esc(ST.live.note.split(';')[0]):'not fetched'}</b></span><span class="chip">Price case: <b>${esc(ST.sel.price)}</b></span><span class="chip">Capex: <b>${esc(ST.sel.capex)}</b></span>`;
+}
+function stat(v,l,d){ return `<div class="stat"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||''}</div></div>`; }
+function headline(run,J,PR,PJ){
+  const T=run.T, P=PR.run.T;
+  $('headline').innerHTML=[
+   stat('EUR '+fmt(T.inv)+' m','Investment 2026-2040',`paper EUR ${fmt(P.inv)} m; ${fmt(T.cap)} MW in 2040`),
+   stat(fmt(T.heat/1000,2)+' TWh','Heat delivered in 2040',`${fmt(T.fuel/1000,2)} TWh gas avoided`),
+   stat('EUR '+fmt(T.net,1)+' m/yr','Net saving after O&M',`paper method EUR ${fmt(P.esave,1)} m/yr`),
+   stat(isFinite(T.pbNet)?fmt(T.pbNet,1)+' yr':'none','Payback including O&M',`paper definition: ${isFinite(P.pbPaper)?fmt(P.pbPaper,1):'none'} yr`),
+   stat(fmt(T.co2)+' kt/yr','CO2 avoided in 2040',`gas ${fmt(T.fuel*DEF.const.efGas)} kt less electricity ${fmt(T.elec*DEF.const.efEl)} kt`),
+   stat(fmt(J.avgDir)+' FTE/yr','Direct construction jobs, 2026-2040 average',`selected case; paper method ${fmt(PJ.paper*DEF.const.split.direct/15)}`),
+   stat(fmt(J.omDir)+' FTE','Direct O&M staff at the 2040 stock',`paper "permanent O&M jobs" ${fmt(PJ.omPaper)}`)].join('');
+}
+function compare(run,J,PR,PJ,D){
+  const T=run.T,P=PR.run.T, rows=[
+   ['Cumulative investment 2026-2040 (EUR m)',fmt(P.inv,1),fmt(T.inv,1)],['Heat in 2040 (GWh/yr)',fmt(P.heat),fmt(T.heat)],
+   ['Energy-cost saving, energy only (EUR m/yr)',fmt(P.esave,1),fmt(T.esave,1)],['Net saving after O&M (EUR m/yr)',fmt(P.net,1),fmt(T.net,1)],
+   ['Payback, energy saving only (years)',fmt(P.pbPaper,1),fmt(T.pbPaper,1)],['Payback including O&M (years)',fmt(P.pbNet,1),fmt(T.pbNet,1)],
+   ['CO2 avoided (kt/yr)',fmt(P.co2),fmt(T.co2)],['Construction FTE-years (paper: Greek I-O, 100 % domestic)',fmt(PJ.paper),fmt(J.tot)],
+   ['   of which direct',fmt(PJ.paper*DEF.const.split.direct),fmt(J.dir)],['O&M jobs (paper: construction factor x O&M spend; selected: direct labour-based)',fmt(PJ.omPaper),fmt(J.omDir)],
+   ['Manufacturing jobs/yr (30 % local equipment)',fmt(PJ.manPaper,1),fmt(J.manCorr,1)]];
+  $('cmpTable').innerHTML='<thead><tr><th>Metric</th><th class="n">Paper</th><th class="n">Selected</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')+'</tbody>';
+}
+function econCharts(D,sel,run,runs){
+  const P=pal(), gridAll=paybackGrid(D,sel), grid=chartIdx(D,sel).map(i=>gridAll[i]), cap=v=>isFinite(v)?v:null;
+  // payback grid
+  mk('cPay','bar',{labels:grid.map(g=>g.name),datasets:[{label:'Paper capex',data:grid.map(g=>cap(g.pbP)),backgroundColor:P.ramp[0]},{label:'DEA-adjusted capex',data:grid.map(g=>cap(g.pbD)),backgroundColor:P.ramp[2]}]},
+    {scales:{y:{beginAtZero:true,title:{display:true,text:'years'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:v=>v==null?'none':fmt(v,1)}}},[valLabels]);
+  $('tPay').innerHTML=tbl(['Price case','Electricity','Effective gas','Ratio','Break-even COP','Payback, paper capex','Payback, DEA capex'],gridAll.map(g=>[g.name,fmt(g.pe,3),fmt(g.pgEff,4),fmt(g.ratio,2),fmt(g.be,2),fmt(g.pbP,1),fmt(g.pbD,1)]));
+  // COP vs break-even
+  const order=run.rows.map((r,i)=>i).sort((a,b)=>run.rows[a].copU-run.rows[b].copU), cols=P.cat;
+  const adj=Math.abs(sel.copF-1)>1e-9, vl=grid.map((g,i)=>({x:g.be,color:cols[i%4],dash:i===0?[5,4]:i===2?[2,3]:[],label:g.name+': '+fmt(g.be,2)}));
+  const dsC=[{label:'Design-point COP (paper)',data:order.map(i=>run.rows[i].copRaw),showLine:false,pointRadius:6,pointHoverRadius:8,backgroundColor:P.ink,borderColor:P.ink}];
+  if(adj) dsC.push({label:'With COP factor '+fmt(sel.copF,2),data:order.map(i=>run.rows[i].copU),showLine:false,pointRadius:6,pointStyle:'rectRot',backgroundColor:'transparent',borderColor:P.warm,borderWidth:2});
+  mk('cCop','line',{labels:order.map(i=>run.rows[i].short),datasets:dsC},
+    {indexAxis:'y',layout:{padding:{top:22+12*grid.length}},scales:{x:{beginAtZero:true,max:9,title:{display:true,text:'COP'}},y:{grid:{display:true}}},plugins:{legend:{position:'bottom',labels:{usePointStyle:true}},valLabels:{on:true,fmt:(v,di)=>di===0?fmt(v,1):null},vlines:{lines:vl}}},[valLabels,vlines]);
+  $('tCop').innerHTML=tbl(['Sector','COP used (with factor)','Break-even COP (selected price case)','Ratio','Reading'],run.rows.map(r=>{ const be=r.peS*DEF.const.eta/r.pgS, q=r.copU/be; return [r.name,fmt(r.copU,2),fmt(be,2),fmt(q,2),q<1?'runs costlier than gas':q<1.5?'thin margin':'comfortable margin']; }));
+  // trajectories
+  const names=['Low','Central','High'], ds=(k)=>names.map((n,i)=>({label:n,data:runs[n].ph.share.map((s,j)=>k==='cap'?s*runs[n].T.P:runs[n].ph.cum[j]*runs[n].rows.reduce((a,r)=>a+r.P*r.cost,0)/1000),borderColor:P.ramp[i],backgroundColor:P.ramp[i],pointRadius:2,borderWidth:2,tension:0}));
+  mk('cCap','line',{labels:YEARS,datasets:ds('cap')},{scales:{y:{beginAtZero:true,title:{display:true,text:'MW heat'}}},plugins:{legend:{position:'bottom'},endLabels:{on:true}}},[endLabels]);
+  mk('cInv','line',{labels:YEARS,datasets:ds('inv')},{scales:{y:{beginAtZero:true,title:{display:true,text:'EUR million'}}},plugins:{legend:{position:'bottom'},endLabels:{on:true}}},[endLabels]);
+  $('tCap').innerHTML=tbl(['Year',...names],YEARS.map((y,j)=>[y,...names.map(n=>fmt(runs[n].ph.share[j]*runs[n].T.P,0))]));
+  $('tInv').innerHTML=tbl(['Year',...names],YEARS.map((y,j)=>[y,...names.map(n=>fmt(runs[n].ph.cum[j]*runs[n].rows.reduce((a,r)=>a+r.P*r.cost,0)/1000,0))]));
+  // sectors
+  const ord=run.rows.map((r,i)=>i).sort((a,b)=>run.rows[b].inv-run.rows[a].inv);
+  mk('cSec','bar',{labels:ord.map(i=>run.rows[i].short),datasets:[{label:'Investment 2026-2040 (EUR m)',data:ord.map(i=>run.rows[i].inv),backgroundColor:P.accent},{label:'Net saving after O&M (EUR m/yr)',data:ord.map(i=>run.rows[i].net),backgroundColor:P.warm}]},
+    {indexAxis:'y',scales:{x:{title:{display:true,text:'EUR million (investment) / EUR million per year (saving)'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:v=>fmt(v,0)}}},[valLabels]);
+  $('tSec').innerHTML=tbl(['Sector','Investment (EUR m)','Heat (GWh/yr)','Net saving (EUR m/yr)','Payback energy only (yr)','Payback incl. O&M (yr)','CO2 (kt/yr)'],run.rows.map(r=>[r.name,fmt(r.inv,1),fmt(r.heat),fmt(r.net,1),fmt(r.pbPaper,1),fmt(r.pbNet,1),fmt(r.co2)]));
+  const o2=run.rows.map((r,i)=>i).sort((a,b)=>(run.rows[b].boiler-run.rows[b].lcoh)-(run.rows[a].boiler-run.rows[a].lcoh));
+  mk('cLcoh','bar',{labels:o2.map(i=>run.rows[i].short),datasets:[{label:'Heat pump (EUR/kWh)',data:o2.map(i=>run.rows[i].lcoh),backgroundColor:P.accent},{label:'Gas boiler (EUR/kWh)',data:o2.map(i=>run.rows[i].boiler),backgroundColor:P.grey}]},
+    {indexAxis:'y',scales:{x:{beginAtZero:true,title:{display:true,text:'EUR per kWh of heat'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:v=>fmt(v,3)}}},[valLabels]);
+  $('tLcoh').innerHTML=tbl(['Sector','Heat pump LCOH','Boiler heat cost','Boiler minus heat pump'],run.rows.map(r=>[r.name,fmt(r.lcoh,3),fmt(r.boiler,3),fmt(r.boiler-r.lcoh,3)]));
+}
+function jobCharts(D,sel,run,J,jobsAll){
+  const P=pal(), N=['Low','Central','High'], j=n=>jobsAll[n];
+  mk('cJobC','bar',{labels:N,datasets:[{label:'Paper method (24.75 per EUR m, 100 % domestic)',data:N.map(n=>j(n).paper),backgroundColor:P.grey},{label:'Corrected (mid factor, 60 % domestic)',data:N.map(n=>j(n).corr),backgroundColor:P.accent},{label:'Lowest case (IEA factor, 40 % domestic)',data:N.map(n=>j(n).low),backgroundColor:P.ramp[0]}]},
+    {scales:{y:{beginAtZero:true,title:{display:true,text:'FTE-years in Greece'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:v=>fmt(v,0)}}},[valLabels]);
+  $('tJobC').innerHTML=tbl(['Scenario','Paper method','Corrected','Lowest case','Corrected: direct'],N.map(n=>[n,fmt(j(n).paper),fmt(j(n).corr),fmt(j(n).low),fmt(j(n).corrDir)]));
+  mk('cJobS','bar',{labels:N,datasets:[{label:'Direct',data:N.map(n=>j(n).dir),backgroundColor:P.ramp[2]},{label:'Indirect',data:N.map(n=>j(n).ind),backgroundColor:P.ramp[1]},{label:'Induced',data:N.map(n=>j(n).indu),backgroundColor:P.ramp[0]}]},
+    {scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,title:{display:true,text:'FTE-years in Greece'}}},plugins:{legend:{position:'bottom'}}});
+  $('tJobS').innerHTML=tbl(['Scenario','Direct','Indirect','Induced','Total'],N.map(n=>[n,fmt(j(n).dir),fmt(j(n).ind),fmt(j(n).indu),fmt(j(n).tot)]));
+  mk('cJobO','bar',{labels:N,datasets:[{label:'Paper: "permanent O&M jobs"',data:N.map(n=>j(n).omPaper),backgroundColor:P.grey},{label:'Corrected: direct O&M FTE',data:N.map(n=>j(n).omDir),backgroundColor:P.accent}]},
+    {scales:{y:{beginAtZero:true,title:{display:true,text:'jobs'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:v=>fmt(v,0),hiFor:1,hi:N.map(n=>Math.max(j(n).omLo,j(n).omHi))},whisk:{ds:1,lo:N.map(n=>j(n).omLo*0+Math.min(j(n).omLo,j(n).omHi)),hi:N.map(n=>Math.max(j(n).omLo,j(n).omHi))}}},[valLabels,whisk]);
+  $('tJobO').innerHTML=tbl(['Scenario','Paper method','Direct (central cost)','Fewer staff (EUR 55k)','More staff (EUR 27k)','Total incl. indirect and induced'],N.map(n=>[n,fmt(j(n).omPaper),fmt(j(n).omDir),fmt(j(n).omLo),fmt(j(n).omHi),fmt(j(n).omTot)]));
+  mk('cJobM','bar',{labels:N,datasets:[{label:'Paper: 8.07 jobs per EUR m',data:N.map(n=>j(n).manPaper),backgroundColor:P.grey},{label:'Corrected: 2.99 jobs per EUR m',data:N.map(n=>j(n).manCorr),backgroundColor:P.accent}]},
+    {scales:{y:{beginAtZero:true,title:{display:true,text:'jobs per year'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:v=>fmt(v,0)}}},[valLabels]);
+  $('tJobM').innerHTML=tbl(['Scenario','Paper','Corrected'],N.map(n=>[n,fmt(j(n).manPaper,1),fmt(j(n).manCorr,1)]));
+  const ord=run.rows.map((r,i)=>i).sort((a,b)=>run.rows[b].inv-run.rows[a].inv), k=J.fac*J.dom;
+  mk('cJobSec','bar',{labels:ord.map(i=>run.rows[i].short),datasets:[{label:'Total FTE-years',data:ord.map(i=>run.rows[i].inv*k),backgroundColor:P.ramp[0]},{label:'Direct FTE-years',data:ord.map(i=>run.rows[i].inv*k*D.const.split.direct),backgroundColor:P.ramp[2]}]},
+    {indexAxis:'y',scales:{x:{title:{display:true,text:'FTE-years in Greece, 2026-2040'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:(v,di)=>di===1?fmt(v,0):null}}},[valLabels]);
+  $('tJobSec').innerHTML=tbl(['Sector','Investment (EUR m)','Total FTE-years','Direct FTE-years'],run.rows.map(r=>[r.name,fmt(r.inv,1),fmt(r.inv*k),fmt(r.inv*k*D.const.split.direct)]));
+}
+function scaleTable(D,run,J){
+  const b=DEF.base, avg=J.avgTot;
+  $('scaleTable').innerHTML=tbl(['Item','Value','Share of Greek employment'],[
+   ['Average total construction FTE per year (selected case)',fmt(avg),`${fmt(avg/(b.constr*1000)*100,2)} % of construction; ${fmt(avg/(b.manuf*1000)*100,2)} % of manufacturing`],
+   ['Direct O&M FTE at the 2040 stock',fmt(J.omDir),`${fmt(J.omDir/(b.manuf*1000)*100,3)} % of manufacturing`],
+   ['Direct O&M FTE per 100 MW installed',fmt(J.omDir/run.T.cap*100,1),'about 1 FTE per 5-6 MW at the defaults; follows from the O&M rate, labour share and cost per FTE']],1);
+}
+function secTable(D,run){
+  const sel=ST.sel, rows=D.sectors.map((s,i)=>{ const o=ST.ovSec[s.name]||{}, inp=(f,v,st)=>`<input type="number" data-sec="${i}" data-f="${f}" value="${v}" step="${st}" class="${o[f]!=null?'mod':''}" aria-label="${esc(s.short)} ${f}">`; const r=run.rows[i];
+    return `<tr><td>${esc(s.name)}</td><td>${esc(s.tech)}</td><td class="n">${inp('plo',s.plo,5)}</td><td class="n">${inp('phi',s.phi,5)}</td><td class="n">${inp('cp',s.cp,50)}</td><td class="n">${inp('cd',s.cd,50)}</td><td class="n">${fmt(r.cost)}</td><td class="n">${inp('cop',s.cop,0.1)}</td><td class="n">${inp('hrs',s.hrs,250)}</td><td class="n">${inp('fe',s.fe==null?1:s.fe,0.05)}</td><td class="n">${inp('fg',s.fg==null?1:s.fg,0.05)}</td><td class="n">${fmt(r.inv,1)}</td><td class="n">${fmt(r.pbNet,1)}</td><td>${esc(s.basis)}</td><td>${esc(s.dbasis)}</td></tr>`; }).join('');
+  $('secTable').innerHTML='<thead><tr><th>Sector</th><th>Technology</th><th class="n">Potential low (MW)</th><th class="n">Potential high (MW)</th><th class="n">Cost: paper (EUR/kW)</th><th class="n">Cost: DEA-adjusted (EUR/kW)</th><th class="n">Cost used</th><th class="n">COP (paper)</th><th class="n">Hours/yr</th><th class="n">Electricity price factor</th><th class="n">Gas price factor</th><th class="n">Investment (EUR m)</th><th class="n">Payback incl. O&amp;M (yr)</th><th>Basis of the potential</th><th>Basis of the DEA-adjusted cost</th></tr></thead><tbody>'+rows+'</tbody>';
+  $('secTable').querySelectorAll('input').forEach(el=>el.addEventListener('change',e=>{ const i=+el.dataset.sec,f=el.dataset.f,nm=DEF.sectors[i].name; let v=parseFloat(el.value); const b=BOUNDS[f];
+    if(!isFinite(v)||v<b[0]||v>b[1]){ logMsg(`Rejected ${f}=${el.value} for ${DEF.sectors[i].short}: outside ${b[0]} to ${b[1]}.`,'bad'); render(); return; }
+    const cur=Object.assign({},DEF.sectors[i],ST.ovSec[nm]||{}); const test=Object.assign({},cur,{[f]:v}); if(test.phi<test.plo){ logMsg('Rejected: potential high must not be below low.','bad'); render(); return; }
+    ST.ovSec[nm]=Object.assign(ST.ovSec[nm]||{},{[f]:v}); if(DEF.sectors[i][f]===v){ delete ST.ovSec[nm][f]; if(!Object.keys(ST.ovSec[nm]).length) delete ST.ovSec[nm]; }
+    save(); logMsg(`${DEF.sectors[i].short}: ${f} set to ${v}.`,'ok'); render(); }));
+}
+function sectorCharts(D){
+  const P=pal(), S=D.sectors, ord=S.map((s,i)=>i).sort((a,b)=>S[b].phi-S[a].phi);
+  mk('cPot','bar',{labels:ord.map(i=>S[i].short),datasets:[{label:'Potential, low to high (MW)',data:ord.map(i=>[S[i].plo,S[i].phi]),backgroundColor:P.accent,borderSkipped:false,barThickness:12}]},
+    {indexAxis:'y',layout:{padding:{right:84}},scales:{x:{beginAtZero:true,title:{display:true,text:'MW of heat'}}},plugins:{legend:{display:false},valLabels:{on:true,fmt:v=>fmt(v[0])+' to '+fmt(v[1])}}},[valLabels]);
+  $('tPot').innerHTML=tbl(['Sector','Low (MW)','Mid (MW)','High (MW)'],ord.map(i=>[S[i].name,fmt(S[i].plo),fmt((S[i].plo+S[i].phi)/2,1),fmt(S[i].phi)]));
+  mk('cCost','bar',{labels:ord.map(i=>S[i].short),datasets:[{label:'Paper (EUR/kW)',data:ord.map(i=>S[i].cp),backgroundColor:P.grey},{label:'DEA-adjusted (EUR/kW)',data:ord.map(i=>S[i].cd),backgroundColor:P.warm}]},
+    {indexAxis:'y',layout:{padding:{right:40}},scales:{x:{beginAtZero:true,title:{display:true,text:'EUR per kW of heat'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:(v,di,i)=>di===0?fmt(v):(S[ord[i]].cd!==S[ord[i]].cp?fmt(v):null)}}},[valLabels]);
+  $('tCost').innerHTML=tbl(['Sector','Paper (EUR/kW)','DEA-adjusted (EUR/kW)','Difference'],ord.map(i=>[S[i].name,fmt(S[i].cp),fmt(S[i].cd),fmt(S[i].cd-S[i].cp)]));
+}
+function payAt(D,sel,pe,pgEff){ const B=gridBase(D,sel), C=D.const, inv=sel.capex==='Paper'?B.invP:B.invD, es=B.fuelF*pgEff-B.elecF/sel.copF*pe, net=es-C.om*inv; return net>0?inv/net:Infinity; }
+function priceTable(D){
+  const C=D.const, sel=ST.sel, P=pal();
+  const res=D.prices.map(p=>runScenario(D,Object.assign({},sel,{price:p.name}),sel.scenario));
+  const rows=D.prices.map((p,i)=>{ const live=(p.name==='Live Eurostat'), o=ST.ovPrice[p.name]||{}, ge=p.pg+p.ets*C.efGas/1000*p.share, r=res[i].T, on=p.name===sel.price;
+    const inp=(f,st)=>live?`<span class="mono">${p[f]}</span>`:`<input type="number" data-pr="${esc(p.name)}" data-f="${f}" value="${p[f]}" step="${st}" class="${o[f]!=null?'mod':''}" aria-label="${esc(p.name)} ${f}">`;
+    return `<tr${on?' class="seltr"':''}><td><button type="button" data-use="${esc(p.name)}" ${on?'disabled':''}>${on?'In use':'Use'}</button>${p.custom?` <button type="button" data-del="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">Remove</button>`:''}</td><td>${esc(p.name)}${p.custom?' <span class="mn">(yours)</span>':''}</td><td class="n">${inp('pe',0.005)}</td><td class="n">${inp('pg',0.001)}</td><td class="n">${inp('ets',5)}</td><td class="n">${inp('share',0.1)}</td><td class="n">${fmt(ge,4)}</td><td class="n">${fmt(p.pe/ge,2)}</td><td class="n">${fmt(p.pe*C.eta/ge,2)}</td><td class="n">${fmt(r.net,1)}</td><td class="n">${isFinite(r.pbNet)?fmt(r.pbNet,1):'none'}</td><td>${esc(p.note||'')}</td></tr>`; }).join('');
+  $('priceTable').innerHTML='<thead><tr><th></th><th>Case</th><th class="n">Electricity (EUR/kWh)</th><th class="n">Gas (EUR/kWh fuel)</th><th class="n">ETS (EUR/t)</th><th class="n">Share borne</th><th class="n">Effective gas</th><th class="n">Ratio</th><th class="n">Break-even COP</th><th class="n">Net saving after O&amp;M (EUR m/yr)</th><th class="n">Payback incl. O&amp;M (yr)</th><th>Source</th></tr></thead><tbody>'+rows+'</tbody>';
+  $('priceTable').querySelectorAll('[data-use]').forEach(el=>el.addEventListener('click',()=>{ ST.sel.price=el.dataset.use; save(); logMsg(`Price case "${el.dataset.use}" is now in use.`,'ok'); render(); }));
+  $('priceTable').querySelectorAll('[data-del]').forEach(el=>el.addEventListener('click',()=>{ const nm=el.dataset.del; ST.customPrices=(ST.customPrices||[]).filter(c=>c.name!==nm); if(ST.sel.price===nm) ST.sel.price='Paper'; save(); logMsg(`Removed price case "${nm}".`,'ok'); render(); }));
+  $('priceTable').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{ const nm=el.dataset.pr,f=el.dataset.f; let v=parseFloat(el.value); const b=BOUNDS[f];
+    if(!isFinite(v)||v<b[0]||v>b[1]){ logMsg(`Rejected ${f}=${el.value} for "${nm}": outside ${b[0]} to ${b[1]}.`,'bad'); render(); return; }
+    const cu=(ST.customPrices||[]).find(c=>c.name===nm);
+    if(cu) cu[f]=v; else { const def=DEF.prices.find(p=>p.name===nm); ST.ovPrice[nm]=Object.assign(ST.ovPrice[nm]||{},{[f]:v}); if(def&&def[f]===v){ delete ST.ovPrice[nm][f]; if(!Object.keys(ST.ovPrice[nm]).length) delete ST.ovPrice[nm]; } }
+    ST.sel.price=nm; save(); logMsg(`Price case "${nm}": ${f} set to ${v}; this case is now in use.`,'ok'); render(); }));
+  const gE=D.prices.map(p=>p.pg+p.ets*C.efGas/1000*p.share);
+  mk('cPrice','bar',{labels:D.prices.map(p=>p.name),datasets:[{label:'Electricity',data:D.prices.map(p=>p.pe),backgroundColor:P.accent},{label:'Gas',data:D.prices.map(p=>p.pg),backgroundColor:P.grey},{label:'Effective gas (with carbon cost)',data:gE,backgroundColor:P.warm}]},
+    {scales:{y:{beginAtZero:true,title:{display:true,text:'EUR per kWh'}}},plugins:{legend:{position:'bottom'},valLabels:{on:true,fmt:(v,di,i)=>di===0||di===2?fmt(v,3):(Math.abs(gE[i]-v)>1e-9?fmt(v,3):null)}}},[valLabels]);
+  $('tPrice').innerHTML=tbl(['Case','Electricity','Gas','Effective gas','Ratio','Break-even COP'],D.prices.map((p,i)=>[p.name,fmt(p.pe,3),fmt(p.pg,4),fmt(gE[i],4),fmt(p.pe/gE[i],2),fmt(p.pe*C.eta/gE[i],2)]));
+  const xs=[]; for(let x=0.06;x<=0.2401;x+=0.005) xs.push(+x.toFixed(3));
+  const cl=[P.accent,P.warm,P.violet,P.grey], ci=chartIdx(D,sel), ds=[];
+  ci.forEach((i,k)=>{ const p=D.prices[i], g=gE[i]; ds.push({label:`${p.name} (gas ${fmt(g,3)})`,data:xs.map(x=>{ const v=payAt(D,sel,x,g); return {x,y:(isFinite(v)&&v<=40)?v:null}; }),showLine:true,pointRadius:0,borderColor:cl[k],backgroundColor:cl[k],borderWidth:2,spanGaps:false}); });
+  ci.forEach((i,k)=>{ const p=D.prices[i], v=payAt(D,sel,p.pe,gE[i]); if(isFinite(v)&&v<=40) ds.push({label:'',data:[{x:p.pe,y:v}],showLine:false,pointRadius:7,pointStyle:'circle',borderColor:P.ink,borderWidth:2,backgroundColor:cl[k]}); });
+  mk('cPbEl','scatter',{datasets:ds},{scales:{x:{type:'linear',min:0.06,max:0.24,title:{display:true,text:'Electricity price, EUR/kWh'}},y:{beginAtZero:true,max:40,title:{display:true,text:'years'}}},plugins:{legend:{position:'bottom',labels:{filter:it=>it.text!==''}}}});
+  const pts=[0.08,0.10,0.12,0.15,0.18,0.20,0.24];
+  $('tPbEl').innerHTML=tbl(['Electricity (EUR/kWh)',...ci.map(i=>D.prices[i].name+' (yr)')],pts.map(x=>[fmt(x,3),...ci.map(i=>{ const v=payAt(D,sel,x,gE[i]); return isFinite(v)?fmt(v,1):'none'; })]));
+}
+function addCase(){
+  const nm=$('pcName').value.trim().slice(0,30), v=id=>parseFloat($(id).value), pe=v('pcPe'), pg=v('pcPg'), ets=isFinite(v('pcEts'))?v('pcEts'):0, sh=isFinite(v('pcShare'))?v('pcShare'):0;
+  const ok=(k,x)=>isFinite(x)&&x>=BOUNDS[k][0]&&x<=BOUNDS[k][1];
+  if(!nm){ logMsg('Give the new case a name.','bad'); return; }
+  if(getData().prices.some(p=>p.name===nm)){ logMsg(`A case called "${nm}" already exists.`,'bad'); return; }
+  if(!ok('pe',pe)||!ok('pg',pg)||!ok('ets',ets)||!ok('share',sh)){ logMsg('Rejected: electricity 0.02-0.6, gas 0.005-0.3 EUR/kWh, ETS 0-500 EUR/t, share 0-1.','bad'); return; }
+  ST.customPrices=(ST.customPrices||[]).concat([{name:nm,pe,pg,ets,share:sh,note:'Your own case.'}]); ST.sel.price=nm; save(); logMsg(`Added price case "${nm}" and selected it.`,'ok'); ['pcName','pcPe','pcPg','pcEts','pcShare'].forEach(id=>$(id).value=''); render();
+}
+function sizeFactors(){
+  const r=LAST.runs.Central.rows, set=new Set(); let n=0;
+  DEF.sectors.forEach((s,i)=>{ const sites=Math.max(1,SITES.filter(x=>x[0]===s.short).length), eGWh=r[i].elec/sites, fGWh=r[i].fuel/sites;
+    const fe=eGWh<20?1.05:eGWh>70?0.95:1, fg=fGWh<2.8?1.05:fGWh>28?0.95:1;
+    [['fe',fe],['fg',fg]].forEach(([f,v])=>{ const cur=(ST.ovSec[s.name]||{})[f]; if(v!==1){ ST.ovSec[s.name]=Object.assign(ST.ovSec[s.name]||{},{[f]:v}); n++; } else if(cur!=null){ delete ST.ovSec[s.name][f]; if(!Object.keys(ST.ovSec[s.name]).length) delete ST.ovSec[s.name]; } }); });
+  save(); logMsg(`Size-based price factors applied to ${n} sector value(s) (illustrative assumption).`,'ok'); render();
+}
+function resetFactors(){ DEF.sectors.forEach(s=>{ const o=ST.ovSec[s.name]; if(!o) return; delete o.fe; delete o.fg; if(!Object.keys(o).length) delete ST.ovSec[s.name]; }); save(); logMsg('Sector price factors reset to 1.','ok'); render(); }
+function audit(){
+  const rv=reproValues();
+  $('reproTable').innerHTML=tbl(['Quantity','Paper (printed)','Explorer','Difference','Within rounding'],DEF.repro.map((r,i)=>{ const d=rv[i]-r.paper, ok=Math.abs(d)<=Math.max(0.5,0.006*Math.abs(r.paper)); const dd=Math.abs(r.paper)<20?2:1; return [r.q,fmt(r.paper,dd),fmt(rv[i],dd),fmt(d,2),ok?'yes':'CHECK']; }));
+  $('reproTable').querySelectorAll('tbody tr').forEach(tr=>{ const c=tr.lastChild; c.className=(c.textContent==='yes'?'flag-ok':'flag-bad'); });
+  $('findings').innerHTML=DEF.findings.map(f=>`<div class="finding"><div class="no">${esc(f.n)}</div><dl><dt>Paper</dt><dd>${esc(f.does)}</dd><dt>Found</dt><dd>${esc(f.found)}</dd><dt>Effect</dt><dd>${esc(f.effect)}</dd><dt>Where</dt><dd>${esc(f.where)}</dd><dt>Status</dt><dd>${esc(f.status)}</dd></dl></div>`).join('');
+}
+function sourcesTab(){
+  $('benchTable').innerHTML='<thead><tr><th>Source</th><th>Measures</th><th>Figure</th><th>Vintage</th><th>Caveat</th></tr></thead><tbody>'+DEF.bench.map(b=>`<tr><td>${/^https?:/.test(b.url)?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.src)}</a>`:esc(b.src)}</td><td>${esc(b.what)}</td><td>${esc(b.fig)} (${esc(b.unit)})</td><td>${esc(b.year)}</td><td>${esc(b.cav)}</td></tr>`).join('')+'</tbody>';
+  $('gapTable').innerHTML='<thead><tr><th>Gap</th><th>Why it matters</th><th>Who could supply it</th></tr></thead><tbody>'+DEF.gaps.map(g=>`<tr><td>${esc(g.gap)}</td><td>${esc(g.why)}</td><td>${esc(g.who)}</td></tr>`).join('')+'</tbody>';
+}
+function inputsSync(D){ const C=D.const; $('inRate').value=C.rate; $('inLife').value=C.life; $('inOm').value=C.om; $('inCost').value=C.costFTE.central; $('inLab').value=C.labShare; }
+
+// ---------------------------------------------------------------- data tools
+function setConst(key,v,label){ const b=BOUNDS[key]; if(!isFinite(v)||v<b[0]||v>b[1]){ logMsg(`Rejected ${label}=${v}: outside ${b[0]} to ${b[1]}.`,'bad'); render(); return; }
+  const def=key==='costCentral'?DEF.const.costFTE.central:DEF.const[key]; if(def===v) delete ST.ovConst[key]; else ST.ovConst[key]=v; save(); logMsg(`${label} set to ${v}.`,'ok'); render(); }
+function jsonstatLatest(js){
+  const ids=js.id, size=js.size, ti=ids.indexOf('time'); if(ti<0) throw new Error('no time dimension');
+  const stride=[]; let s=1; for(let i=ids.length-1;i>=0;i--){ stride[i]=s; s*=size[i]; }
+  const idx=js.dimension.time.category.index, times=Array.isArray(idx)?idx.map((t,i)=>[t,i]):Object.keys(idx).map(t=>[t,idx[t]]); times.sort((a,b)=>b[1]-a[1]);
+  for(const [t,i] of times){ const v=Array.isArray(js.value)?js.value[i*stride[ti]]:js.value[String(i*stride[ti])]; if(v!=null) return {period:t,value:v}; }
+  throw new Error('no value returned');
+}
+const EU='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
+async function fetchEurostat(){
+  const g=$('btnEuro'); g.disabled=true; logMsg('Fetching Eurostat gas and electricity prices ...');
+  try{
+    const gasU=EU+'nrg_pc_203?format=JSON&lang=en&geo=EL&nrg_cons=GJ10000-99999&tax=I_TAX&currency=EUR&unit=KWH';
+    const elU=EU+'nrg_pc_205?format=JSON&lang=en&geo=EL&nrg_cons=MWH20000-69999&tax=I_TAX&currency=EUR&unit=KWH';
+    const [a,b]=await Promise.all([fetch(gasU),fetch(elU)]); if(!a.ok||!b.ok) throw new Error('HTTP '+a.status+' / '+b.status);
+    const gas=jsonstatLatest(await a.json()), el=jsonstatLatest(await b.json());
+    if(!(gas.value>=BOUNDS.pg[0]&&gas.value<=BOUNDS.pg[1])||!(el.value>=BOUNDS.pe[0]&&el.value<=BOUNDS.pe[1])) throw new Error(`implausible values (gas ${gas.value}, electricity ${el.value})`);
+    const ets=parseFloat($('liveEts').value)||0, sh=Math.min(1,Math.max(0,parseFloat($('liveShare').value)||0));
+    ST.live={name:'Live Eurostat',pe:+el.value.toFixed(4),pg:+gas.value.toFixed(4),ets,share:sh,note:`Eurostat ${gas.period} gas, ${el.period} electricity; excluding VAT and recoverable taxes; gas 10,000-100,000 GJ, electricity 20-70 GWh/yr; fetched ${new Date().toLocaleDateString()}`};
+    ST.sel.price='Live Eurostat'; save(); logMsg(`Eurostat: gas ${gas.value} EUR/kWh (${gas.period}), electricity ${el.value} EUR/kWh (${el.period}). Price case "Live Eurostat" selected.`,'ok'); render();
+  }catch(e){ logMsg('Eurostat fetch failed: '+e.message+'. Nothing was changed (your browser or network may block cross-origin requests).','bad'); }
+  g.disabled=false;
+}
+function applyPatch(o,source){
+  const changes=[]; const bad=[];
+  const chk=(k,v)=>{ const b=BOUNDS[k]; return typeof v==='number'&&isFinite(v)&&v>=b[0]&&v<=b[1]; };
+  (o.prices||[]).forEach(p=>{ const def=DEF.prices.find(d=>d.name===p.name); if(!def){ bad.push('unknown price case '+p.name); return; }
+    ['pe','pg','ets','share'].forEach(f=>{ if(p[f]==null) return; if(!chk(f,p[f])){ bad.push(`${p.name}.${f}=${p[f]}`); return; } if(p[f]!==def[f]){ const old=(ST.ovPrice[p.name]||{})[f]??def[f]; ST.ovPrice[p.name]=Object.assign(ST.ovPrice[p.name]||{},{[f]:p[f]}); changes.push(`${p.name}.${f}: ${old} -> ${p[f]}`);} }); });
+  (o.customPrices||[]).forEach(c=>{ if(!c||!c.name||getData().prices.some(p=>p.name===c.name)) return; if(['pe','pg','ets','share'].every(f=>chk(f,c[f]))){ ST.customPrices=(ST.customPrices||[]).concat([{name:String(c.name).slice(0,30),pe:c.pe,pg:c.pg,ets:c.ets,share:c.share,note:'Imported case.'}]); changes.push('added case '+c.name); } else bad.push('custom case '+c.name); });
+  Object.entries(o.sectors||{}).forEach(([nm,v])=>{ const def=DEF.sectors.find(d=>d.name===nm); if(!def){ bad.push('unknown sector '+nm); return; }
+    const cur=Object.assign({},def,ST.ovSec[nm]||{}), nxt=Object.assign({},cur);
+    SECFIELDS.forEach(f=>{ if(v[f]==null) return; if(!chk(f,v[f])){ bad.push(`${nm}.${f}=${v[f]}`); return; } nxt[f]=v[f]; });
+    if(nxt.phi<nxt.plo){ bad.push(nm+': high below low'); return; }
+    SECFIELDS.forEach(f=>{ if(nxt[f]!==cur[f]){ ST.ovSec[nm]=Object.assign(ST.ovSec[nm]||{},{[f]:nxt[f]}); changes.push(`${def.short}.${f}: ${cur[f]} -> ${nxt[f]}`);} if(nxt[f]===def[f]&&ST.ovSec[nm]){ delete ST.ovSec[nm][f]; } }); if(ST.ovSec[nm]&&!Object.keys(ST.ovSec[nm]).length) delete ST.ovSec[nm]; });
+  Object.entries(o.const||{}).forEach(([k,v])=>{ if(!['om','rate','life','labShare','costCentral'].includes(k)){ bad.push('unknown constant '+k); return; } if(!chk(k,v)){ bad.push(`${k}=${v}`); return; } ST.ovConst[k]=v; changes.push(`${k} -> ${v}`); });
+  if(o.sel){ Object.keys(DEFSEL).forEach(k=>{ if(o.sel[k]!=null) ST.sel[k]=o.sel[k]; }); }
+  save(); render();
+  logMsg(`${source}: ${changes.length} change(s) applied${changes.length?': '+changes.slice(0,6).join('; ')+(changes.length>6?' ...':''):''}.`,changes.length?'ok':'');
+  if(bad.length) logMsg(`${source}: rejected ${bad.length} value(s): ${bad.slice(0,5).join('; ')}.`,'bad');
+}
+async function loadFeed(){ const u=$('feedUrl').value.trim(); if(!/^https:\/\//.test(u)){ logMsg('Enter an https:// URL.','bad'); return; }
+  try{ const r=await fetch(u); if(!r.ok) throw new Error('HTTP '+r.status); applyPatch(await r.json(),'Feed'); }catch(e){ logMsg('Feed failed: '+e.message,'bad'); } }
+function exportJson(){ const D=getData(); const o={version:1,sel:ST.sel,prices:D.prices.filter(p=>p.name!=='Live Eurostat').map(p=>({name:p.name,pe:p.pe,pg:p.pg,ets:p.ets,share:p.share})),customPrices:ST.customPrices||[],sectors:Object.fromEntries(D.sectors.map(s=>[s.name,{plo:s.plo,phi:s.phi,cp:s.cp,cd:s.cd,cop:s.cop,hrs:s.hrs,fe:s.fe,fg:s.fg}])),const:{om:D.const.om,rate:D.const.rate,life:D.const.life,labShare:D.const.labShare,costCentral:D.const.costFTE.central}};
+  dl(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),'hthp-inputs.json'); logMsg('Inputs exported.','ok'); }
+function dl(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function loadScript(src){ return new Promise(r=>{ const s=document.createElement('script'); s.src=src; s.onload=()=>r(true); s.onerror=()=>r(false); document.head.appendChild(s); }); }
+async function needXlsx(){ if(window.XLSX) return true; return loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'); }
+async function exportXlsx(){ if(!(await needXlsx())){ logMsg('Could not load the spreadsheet library.','bad'); return; }
+  const {D,sel,run,J}=LAST, wb=XLSX.utils.book_new();
+  const sheet=(name,aoa)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),name);
+  sheet('Summary',[['Case',''],['Scenario',sel.scenario],['Capex',sel.capex],['Price case',sel.price],['Employment factor',sel.jobs],['Domestic share',sel.dom],['COP factor',sel.copF],[],['Investment 2026-2040 (EUR m)',run.T.inv],['Heat 2040 (GWh/yr)',run.T.heat],['Net saving after O&M (EUR m/yr)',run.T.net],['Payback incl. O&M (yr)',isFinite(run.T.pbNet)?run.T.pbNet:'none'],['Construction FTE-years in Greece',J.tot],['Direct O&M FTE',J.omDir]]);
+  sheet('Sectors',[['Sector','Potential low (MW)','Potential high (MW)','Cost: paper (EUR/kW)','Cost: DEA-adjusted (EUR/kW)','COP','Hours','Investment (EUR m)','Heat (GWh/yr)','Net saving (EUR m/yr)','Payback incl. O&M (yr)'],...D.sectors.map((s,i)=>[s.name,s.plo,s.phi,s.cp,s.cd,s.cop,s.hrs,run.rows[i].inv,run.rows[i].heat,run.rows[i].net,isFinite(run.rows[i].pbNet)?run.rows[i].pbNet:'none'])]);
+  sheet('Prices',[['Case','Electricity','Gas','ETS','Share'],...D.prices.map(p=>[p.name,p.pe,p.pg,p.ets,p.share])]);
+  XLSX.writeFile(wb,'hthp-explorer-results.xlsx'); logMsg('Results exported.','ok'); }
+async function importFile(f){ if(!f) return; try{
+  if(/\.json$/i.test(f.name)){ applyPatch(JSON.parse(await f.text()),'Import'); return; }
+  if(!(await needXlsx())) throw new Error('spreadsheet library unavailable');
+  const wb=XLSX.read(await f.arrayBuffer()), ws=wb.Sheets['Sectors']||wb.Sheets[wb.SheetNames.find(n=>/sector/i.test(n))]; if(!ws) throw new Error('no Sectors sheet');
+  const aoa=XLSX.utils.sheet_to_json(ws,{header:1}); const hi=aoa.findIndex(r=>r&&r.some(c=>/potential low/i.test(String(c)))); if(hi<0) throw new Error('header row not found');
+  const H=aoa[hi].map(c=>String(c||'')), col=re=>H.findIndex(h=>re.test(h)); const m={plo:col(/potential low/i),phi:col(/potential high/i),cp:col(/cost: paper/i),cd:col(/cost: dea/i),cop:col(/^cop/i),hrs:col(/hours/i)};
+  const sectors={}; aoa.slice(hi+1).forEach(r=>{ if(!r||!r[0]) return; const o={}; Object.entries(m).forEach(([k,i])=>{ if(i>=0&&typeof r[i]==='number') o[k]=r[i]; }); if(Object.keys(o).length) sectors[String(r[0])]=o; });
+  applyPatch({sectors},'xlsx import'); }catch(e){ logMsg('Import failed: '+e.message,'bad'); } finally { $('fileIn').value=''; } }
+const WATCH=[['Eurostat news: gas prices','https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260508-3'],['Danish Energy Agency process-heat brief','https://ens.dk/media/7778/download'],['EHPA annual report 2025','https://ehpa.org/news-and-resources/publications/annual-report-2025-keeping-competitive-and-qualified'],['GMK Center: EU carbon price','https://gmk.center/en/news/european-carbon-prices-rose-to-e88-t-in-october/amp/'],['IEA Sustainable Recovery: industry','https://www.iea.org/reports/sustainable-recovery/industry'],['MPRA 74488 (Greek employment study)','https://mpra.ub.uni-muenchen.de/74488']];
+function hash(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return String(h>>>0); }
+async function watch(){ const out=$('watchOut'); out.innerHTML=''; for(const [n,u] of WATCH){ const d=document.createElement('div'); d.textContent=n+': checking ...'; out.appendChild(d);
+  try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),8000); const r=await fetch(u,{signal:ctl.signal}); clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); const h=hash((await r.text()).replace(/\s+/g,' ')); const old=ST.watch[u]; ST.watch[u]=h; d.textContent=n+': '+(old==null?'first fingerprint saved':old===h?'unchanged':'CHANGED since your last check'); d.className=old&&old!==h?'bad':'ok'; }
+  catch(e){ d.textContent=n+': unreachable from this page ('+(e.name==='AbortError'?'timed out':'blocked or failed')+')'; } } save(); }
+function resetAll(){ if(!confirm('Reset all edits, live prices and selections to the defaults?')) return; const th=ST.theme; ST={customPrices:[],mapMode:'family',mapOff:[],sel:clone(DEFSEL),ovSec:{},ovPrice:{},ovConst:{},live:null,theme:th,watch:{}}; save(); logMsg('Reset to defaults.','ok'); render(); }
+
+// ---------------------------------------------------------------- theme and boot
+function applyTheme(){ const r=document.documentElement; if(ST.theme==='auto') r.removeAttribute('data-theme'); else r.dataset.theme=ST.theme; $('themeBtn').textContent='Theme: '+ST.theme; }
+function boot(){
+  load(); applyTheme();
+  $('themeBtn').addEventListener('click',()=>{ ST.theme=ST.theme==='auto'?'dark':ST.theme==='dark'?'light':'auto'; save(); applyTheme(); render(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(ST.theme==='auto') render(); });
+  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{ const p=PRESETS[b.dataset.preset]; Object.assign(ST.sel,p); if(p.price==='Eurostat 2025'&&!DEF.prices.some(x=>x.name===p.price)) ST.sel.price='Paper'; save(); render(); logMsg('Preset applied: '+b.textContent.trim()+'.'); }));
+  $('mapMode').addEventListener('change',e=>{ ST.mapMode=e.target.value; save(); render(); }); mapInit();
+  $('btnAddCase').addEventListener('click',addCase); $('btnSize').addEventListener('click',sizeFactors); $('btnSizeReset').addEventListener('click',resetFactors);
+  $('btnEuro').addEventListener('click',fetchEurostat); $('btnFeed').addEventListener('click',loadFeed); $('btnExpJson').addEventListener('click',exportJson); $('btnExpXlsx').addEventListener('click',exportXlsx);
+  $('fileIn').addEventListener('change',e=>importFile(e.target.files[0])); $('btnReset').addEventListener('click',resetAll); $('btnWatch').addEventListener('click',watch);
+  $('inRate').addEventListener('change',e=>setConst('rate',parseFloat(e.target.value),'Discount rate')); $('inLife').addEventListener('change',e=>setConst('life',parseFloat(e.target.value),'Life'));
+  $('inOm').addEventListener('change',e=>setConst('om',parseFloat(e.target.value),'O&M share')); $('inCost').addEventListener('change',e=>setConst('costCentral',parseFloat(e.target.value),'Cost per O&M FTE')); $('inLab').addEventListener('change',e=>setConst('labShare',parseFloat(e.target.value),'Labour share'));
+  render();
+  window.__hthp={DEF,compute:()=>LAST,reproValues,paybackGrid,getData,ST:()=>ST};
+}
+function showErr(m){ const b=$('errBanner'); b.style.display='block'; b.textContent=m; }
+window.addEventListener('error',e=>showErr('Script error: '+e.message));
+(async function(){ if(typeof Chart==='undefined'){ const ok=await loadScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js'); if(!ok) showErr('The chart library could not be loaded; tables and numbers still work.'); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot(); })();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 168" width="320" height="168" role="img" aria-label="Industrial high-temperature heat pump taking waste heat and delivering steam to a factory">
+<title>High-temperature heat pumps in Greece</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#14325C"/>
+    <stop offset="1" stop-color="#1f4677"/>
+  </linearGradient>
+  <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E0712C" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#E0712C"/>
+  </linearGradient>
+</defs>
+<rect width="320" height="168" fill="url(#bg)"/>
+
+<!-- floor -->
+<rect x="0" y="140" width="320" height="28" fill="#0e2a4a" opacity="0.7"/>
+<line x1="0" y1="140" x2="320" y2="140" stroke="#2c5178" stroke-width="1.4"/>
+
+<!-- waste-heat source, left -->
+<rect x="12" y="98" width="52" height="42" rx="4" fill="#2c5178" stroke="#6f9cc8" stroke-width="1.3"/>
+<path d="M22 98 v-9 M38 98 v-13 M54 98 v-7" stroke="#8fb6dd" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+<path d="M22 89 q4 -5 0 -9 M38 85 q4 -5 0 -9 M54 91 q4 -5 0 -9" stroke="#8fb6dd" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.5"/>
+<rect x="18" y="112" width="40" height="6" rx="3" fill="#6f9cc8" opacity="0.55"/>
+<rect x="18" y="124" width="26" height="6" rx="3" fill="#6f9cc8" opacity="0.35"/>
+
+<!-- cool arrow into the heat pump -->
+<path d="M70 120 h40" stroke="#2471a3" stroke-width="6" stroke-linecap="round"/>
+<path d="M118 120 l-12 -7 v14 z" fill="#2471a3"/>
+
+<!-- heat pump unit -->
+<rect x="124" y="58" width="80" height="82" rx="7" fill="#f2f6fb"/>
+<rect x="124" y="58" width="80" height="10" rx="5" fill="#cfe0f5"/>
+<circle cx="164" cy="104" r="25" fill="none" stroke="#14325C" stroke-width="4" opacity="0.85"/>
+<path d="M164 79 a25 25 0 0 1 24 18" fill="none" stroke="#E0712C" stroke-width="5" stroke-linecap="round"/>
+<circle cx="164" cy="104" r="9" fill="#E0712C"/>
+<circle cx="164" cy="104" r="3.4" fill="#f2f6fb"/>
+<path d="M134 74 v58 M142 74 v58 M186 74 v58 M194 74 v58" stroke="#cfe0f5" stroke-width="2" opacity="0.75"/>
+<rect x="132" y="128" width="64" height="6" rx="3" fill="#14325C" opacity="0.18"/>
+
+<!-- hot arrow out to the factory -->
+<path d="M208 96 h40" stroke="url(#hot)" stroke-width="6" stroke-linecap="round"/>
+<path d="M256 96 l-12 -7 v14 z" fill="#E0712C"/>
+
+<!-- factory, right -->
+<rect x="250" y="88" width="58" height="52" fill="#1f4677" stroke="#cfe0f5" stroke-width="1.3"/>
+<path d="M250 88 l14 -12 v12 l14 -12 v12 l14 -12 v12" fill="#1f4677" stroke="#cfe0f5" stroke-width="1.3"/>
+<rect x="288" y="48" width="10" height="30" fill="#cfe0f5" opacity="0.9"/>
+<path d="M284 46 h18" stroke="#cfe0f5" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#E0712C" opacity="0.85">
+  <circle cx="293" cy="34" r="5"/>
+  <circle cx="286" cy="24" r="3.6" opacity="0.75"/>
+  <circle cx="299" cy="21" r="3" opacity="0.6"/>
+</g>
+<g fill="#cfe0f5" opacity="0.85">
+  <rect x="258" y="98" width="9" height="9"/>
+  <rect x="272" y="98" width="9" height="9"/>
+  <rect x="258" y="114" width="9" height="9"/>
+  <rect x="272" y="114" width="9" height="9"/>
+</g>
+<rect x="290" y="112" width="14" height="28" rx="2" fill="#cfe0f5" opacity="0.5"/>
+</svg>
