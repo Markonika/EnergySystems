@@ -50,9 +50,11 @@ main{max-width:960px;margin:0 auto;padding:26px 20px 50px}
 .plant figure.diagram img{display:block;width:100%;height:auto}
 .plant.pid figure.diagram{background:#fff;padding:6px}
 .plant.pid figure.diagram img{cursor:zoom-in}
+.plant figure.diagram.zoom{background:#fff;padding:6px;cursor:zoom-in}
+.plant figure.diagram.zoom:hover,.plant.pid:hover figure.diagram{border-color:var(--accent)}
 .lightbox{position:fixed;inset:0;z-index:200;display:none;background:rgba(8,18,32,.94);overflow:auto;padding:56px 20px 24px}
 .lightbox.open{display:block}
-.lightbox img{display:block;margin:0 auto;width:min(1800px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.lightbox img{display:block;margin:0 auto;width:min(2200px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .lightbox .close{position:fixed;top:10px;right:14px;z-index:2;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;line-height:1;background:#fff;color:var(--navy);cursor:pointer}
 .lightbox .hint{margin:0 auto 10px;max-width:900px;color:#dce9f8;font-size:13px;text-align:center}
 .plants .note{margin:34px 0 12px;color:#5a6577;font-size:15px;max-width:760px}
@@ -202,7 +204,10 @@ footer a{color:var(--navy)}
       </a>
       <a class="plant" href="https://markonika.github.io/EnergySystems/a1_plant_3d.html">
         <span class="code">A1</span>
-        <p>Αντλία θερμότητας 1 MW με μυρμηκικό ή οξικό οξύ για το γαλακτοκομείο αναφοράς A1: αίθουσα, συμπιεστικά συγκροτήματα, διαχωριστές και σωληνώσεις, με καταβόθρα ατμού 4 barg ή ζεστού νερού 90/150 °C. Δοκιμαστική διάταξη, όχι για κατασκευή.</p>
+        <p>Αντλία θερμότητας 1 MW με μυρμηκικό ή οξικό οξύ για το γαλακτοκομείο αναφοράς A1: αίθουσα, συμπιεστικά συγκροτήματα, διαχωριστές και σωληνώσεις, με καταβόθρα ατμού 4 barg ή ζεστού νερού 90/150 °C. Δοκιμαστική διάταξη, όχι για κατασκευή. Πατήστε την εικόνα για μεγέθυνση του P&amp;ID.</p>
+        <figure class="diagram zoom" data-zoom="a1_dairy_PID.svg" data-zoom-label="A1 · Διάγραμμα σωληνώσεων και οργάνων" title="Μεγέθυνση του διαγράμματος P&amp;ID του A1">
+          <img src="a1_dairy_PID.svg" alt="Διάγραμμα σωληνώσεων και οργάνων (P&amp;ID) της αντλίας θερμότητας A1: πηγή αποβλήτων 80 °C, αντλία θερμότητας δύο βαθμίδων με μυρμηκικό ή οξικό οξύ, συμπιεστής, διαχωριστές και συλλέκτης ατμού." loading="lazy">
+        </figure>
         <span class="go">Άνοιγμα του 3D μοντέλου →</span>
       </a>
     </div>
@@ -245,20 +250,31 @@ footer a{color:var(--navy)}
   </section>
 </main>
 <footer>By Nika Marko · <a href="https://github.com/Markonika/EnergySystems">Source on GitHub</a></footer>
-<div class="lightbox" id="pidLightbox" role="dialog" aria-modal="true" aria-label="Διάγραμμα σωληνώσεων και οργάνων P7">
+<div class="lightbox" id="pidLightbox" role="dialog" aria-modal="true" aria-label="Μεγέθυνση διαγράμματος">
   <button class="close" type="button" aria-label="Κλείσιμο">×</button>
-  <p class="hint">P7 · Διάγραμμα σωληνώσεων και οργάνων · κλείσιμο με Esc ή κλικ στο φόντο · <a href="plant7-pid.svg" target="_blank" rel="noopener" style="color:#9cc4ee">άνοιγμα σε νέα καρτέλα</a></p>
-  <img src="plant7-pid.svg" alt="Διάγραμμα σωληνώσεων και οργάνων (P&amp;ID) του συστήματος θέρμανσης P7 σε πλήρες μέγεθος.">
+  <p class="hint"><span id="lbLabel">P7 · Διάγραμμα σωληνώσεων και οργάνων</span> · κλείσιμο με Esc ή κλικ στο φόντο · <a id="lbLink" href="plant7-pid.svg" target="_blank" rel="noopener" style="color:#9cc4ee">άνοιγμα σε νέα καρτέλα</a></p>
+  <img src="plant7-pid.svg" alt="Διάγραμμα σωληνώσεων και οργάνων σε πλήρες μέγεθος.">
 </div>
 <script>
 (function(){
   var lb=document.getElementById('pidLightbox');
   if(!lb)return;
-  var pic=lb.querySelector('img'),btn=lb.querySelector('.close');
+  var pic=lb.querySelector('img'),btn=lb.querySelector('.close'),
+      label=document.getElementById('lbLabel'),link=document.getElementById('lbLink');
   function close(){lb.classList.remove('open');document.body.style.overflow='';}
-  function open(){lb.classList.add('open');document.body.style.overflow='hidden';btn.focus();}
+  function open(src,text){
+    if(src&&pic.getAttribute('src')!==src){pic.src=src;link.href=src;}
+    if(text)label.textContent=text;
+    lb.classList.add('open');document.body.style.overflow='hidden';btn.focus();
+  }
   document.querySelectorAll('[data-pid]').forEach(function(el){
-    el.addEventListener('click',function(e){e.preventDefault();open();});
+    el.addEventListener('click',function(e){e.preventDefault();open('plant7-pid.svg','P7 · Διάγραμμα σωληνώσεων και οργάνων');});
+  });
+  document.querySelectorAll('[data-zoom]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      open(el.getAttribute('data-zoom'),el.getAttribute('data-zoom-label'));
+    });
   });
   btn.addEventListener('click',close);
   lb.addEventListener('click',function(e){if(e.target!==pic)close();});
