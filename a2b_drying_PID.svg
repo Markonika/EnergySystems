@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1450" width="2200" height="1450" font-family="Helvetica, Arial, sans-serif"><rect width="2200" height="1450" fill="#fff"/>
+<text x="20" y="28" font-size="18" fill="#2c3e50" text-anchor="start" font-weight="bold">Industrial A2 - tissue / paper machine steam 165 C (also 150 C steam and textile / chemical hot air), 3 MW single multi-stage turbo acid heat pump - concept P&amp;ID rev. B</text>
+<text x="20" y="48" font-size="12" fill="#566573" text-anchor="start" font-weight="normal">Rev. B follows your decisions: one turbo machine; source 80 C hood-exhaust loop (base), 65 and 55 C as sensitivities, G2 option 85 C vapour; main sink steam 165 C (6 barg), variants steam 4 barg (152 C) and hot air 40 -> 150 C. Source, loads and sizes are [ASM]. Not for construction.</text>
+<rect x="20" y="70" width="560" height="760" rx="8" fill="#fef5e7" stroke="#d68910" stroke-dasharray="8 5"/>
+<text x="32" y="90" font-size="13" fill="#7e5109" text-anchor="start" font-weight="bold">HEAT SOURCE - tissue machine hood exhaust [ASM]</text>
+<rect x="600" y="70" width="1000" height="760" rx="8" fill="#f5eef8" stroke="#8e44ad" stroke-dasharray="8 5"/>
+<text x="612" y="90" font-size="13" fill="#512e5f" text-anchor="start" font-weight="bold">HEAT PUMP HALL - one multi-stage oil-free turbo machine, acid-compatible [ASM]</text>
+<rect x="1620" y="70" width="560" height="760" rx="8" fill="#eaf2f8" stroke="#5499c7" stroke-dasharray="8 5"/>
+<text x="1632" y="90" font-size="13" fill="#1a5276" text-anchor="start" font-weight="bold">SINK - tissue machine steam system (Yankee hood)</text>
+<rect x="40" y="110" width="230" height="90" rx="5" fill="#fdebd0" stroke="#2c3e50" stroke-width="2"/>
+<text x="155.0" y="145.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">Tissue machine hood exhaust</text>
+<text x="155.0" y="161.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">wet exhaust, hot [ASM]</text>
+<text x="155.0" y="175.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">flow and dew point to be measured</text>
+<rect x="310" y="110" width="230" height="90" rx="5" fill="#fdf2e3" stroke="#d68910" stroke-width="2"/>
+<text x="425.0" y="138.0" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">H1  exhaust heat recovery</text>
+<text x="425.0" y="154.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">air-to-water, condensing</text>
+<text x="425.0" y="168.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">lint filter, wash-down [ASM]</text>
+<text x="425.0" y="182.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">stack to atmosphere</text>
+<polyline points="270,155 310,155" fill="none" stroke="#707b7c" stroke-width="4" stroke-linejoin="round"/>
+<rect x="40" y="270" width="220" height="70" rx="5" fill="#fdf2e3" stroke="#d68910" stroke-width="2"/>
+<text x="150.0" y="302.0" font-size="11.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">P0  source pump</text>
+<text x="150.0" y="318.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">speed-controlled</text>
+<polyline points="480,200 480,260 560,260 560,150 620,150" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="260,305 350,305 350,200" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="150,340 150,380 520,380 600,380 600,170 620,170" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<text x="400" y="252" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="normal">85 C to E1 [ASM]</text>
+<text x="160" y="372" font-size="10.5" fill="#2471a3" text-anchor="start" font-weight="normal">80 C return [ASM]</text>
+<circle cx="520" cy="260" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="520" y="264" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">Ts</text>
+<circle cx="350" cy="255" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="350" y="259" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">Fs</text>
+<circle cx="300" cy="380" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="300" y="384" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">To</text>
+<rect x="40" y="400" width="520" height="150" rx="6" fill="#fdfefe" stroke="#2c3e50" stroke-width="2"/>
+<text x="52" y="420" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Source cases (evaporation temperature)</text>
+<text x="52" y="440" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">Base: 80 C loop, evaporation 75 C. Sensitivities 65 and 55 C (60 C</text>
+<text x="52" y="453" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">hood dew point). G2: 85 C hood vapour condenses on E1 directly</text>
+<text x="52" y="466" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">(evaporation 85 C, loop and H1 not needed) [ASM]. Source heat to</text>
+<text x="52" y="479" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">E1 at 75 C: 2.13 MW (formic) / 2.20 MW (acetic) for 3 MW of steam</text>
+<text x="52" y="492" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">[model].</text>
+<rect x="40" y="570" width="520" height="90" rx="5" fill="#fff" stroke="#d68910" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="300.0" y="605.0" font-size="12" fill="#2c3e50" text-anchor="middle" font-weight="bold">G2 option - 85 C vapour direct</text>
+<text x="300.0" y="621.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">hood-exhaust vapour (85-90 C) condenses on E1 tubes;</text>
+<text x="300.0" y="635.0" font-size="9" fill="#34495e" text-anchor="middle" font-weight="normal">skips H1 and the water loop; fouling and condensate quality to be checked [ASM]</text>
+<rect x="620" y="110" width="250" height="110" rx="22" fill="#fdfefe" stroke="#2c3e50" stroke-width="2"/>
+<text x="745.0" y="161.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">E1  evaporator</text>
+<text x="745.0" y="176.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">3 MW class; flooded / falling film [ASM]</text>
+<text x="745.0" y="189.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">acid sat. 75 C: 0.44 bar abs formic / 0.22 acetic</text>
+<rect x="660" y="260" width="170" height="90" rx="22" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="745.0" y="301.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">SG1  suction</text>
+<text x="745.0" y="316.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">separator, large (4.4 / 7.4 m3/s)</text>
+<polyline points="745,220 745,260" fill="none" stroke="#b9770e" stroke-width="4" stroke-linejoin="round"/>
+<rect x="880" y="110" width="150" height="70" rx="22" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="955.0" y="141.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">IHX1</text>
+<text x="955.0" y="156.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">suction / liquid HX</text>
+<polyline points="830,300 850,300 850,145 880,145" fill="none" stroke="#b9770e" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="905,180 905,255 860,255 860,335 870,335" fill="none" stroke="#b9770e" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="870,300 940,314 940,386 870,400" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="905" y="348" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">S1</text>
+<text x="905" y="364" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">stage</text>
+<polygon points="945,300 1015,314 1015,386 945,400" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="980" y="348" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">S2</text>
+<text x="980" y="364" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">stage</text>
+<polygon points="1020,300 1090,314 1090,386 1020,400" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="1055" y="348" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">S3</text>
+<text x="1055" y="364" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">stage</text>
+<polygon points="1095,300 1165,314 1165,386 1095,400" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="1130" y="348" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">S4</text>
+<text x="1130" y="364" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">stage</text>
+<polygon points="1170,300 1240,314 1240,386 1170,400" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="1205" y="348" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">S5</text>
+<text x="1205" y="364" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">stage</text>
+<polygon points="1245,300 1315,314 1315,386 1245,400" fill="#f4ecf7" stroke="#2c3e50" stroke-width="2"/>
+<text x="1280" y="348" font-size="13" fill="#2c3e50" text-anchor="middle" font-weight="bold">S6</text>
+<text x="1280" y="364" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">stage</text>
+<polyline points="940,335 945,335" fill="none" stroke="#b9770e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1015,335 1020,335" fill="none" stroke="#b9770e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1090,335 1095,335" fill="none" stroke="#b9770e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1165,335 1170,335" fill="none" stroke="#b9770e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1240,335 1245,335" fill="none" stroke="#b9770e" stroke-width="3" stroke-linejoin="round"/>
+<rect x="880" y="440" width="125" height="40" rx="5" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+<text x="942.5" y="457.0" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">M1  motor</text>
+<text x="942.5" y="473.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">DD2: stages 1 + 2 [ASM]</text>
+<line x1="905" y1="402" x2="905" y2="440" stroke="#2c3e50" stroke-width="2.5"/>
+<line x1="980" y1="402" x2="980" y2="440" stroke="#2c3e50" stroke-width="2.5"/>
+<rect x="1030" y="440" width="125" height="40" rx="5" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1092.5" y="457.0" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">M2  motor</text>
+<text x="1092.5" y="473.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">DD2: stages 3 + 4 [ASM]</text>
+<line x1="1055" y1="402" x2="1055" y2="440" stroke="#2c3e50" stroke-width="2.5"/>
+<line x1="1130" y1="402" x2="1130" y2="440" stroke="#2c3e50" stroke-width="2.5"/>
+<rect x="1180" y="440" width="125" height="40" rx="5" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1242.5" y="457.0" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">M3  motor</text>
+<text x="1242.5" y="473.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">DD2: stages 5 + 6 [ASM]</text>
+<line x1="1205" y1="402" x2="1205" y2="440" stroke="#2c3e50" stroke-width="2.5"/>
+<line x1="1280" y1="402" x2="1280" y2="440" stroke="#2c3e50" stroke-width="2.5"/>
+<text x="870" y="296" font-size="9.5" fill="#34495e" text-anchor="start" font-weight="normal">formic: 6 turbo stages / 3 motors (acetic 7 stages / 4 motors) at 75 C evaporation, steam 165 C</text>
+<rect x="1050" y="110" width="240" height="70" rx="5" fill="#fdfefe" stroke="#2c3e50" stroke-width="2"/>
+<text x="1170.0" y="135.0" font-size="11.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">FV1 ... FV5  flash economisers</text>
+<text x="1170.0" y="151.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">one per intermediate pressure [model]</text>
+<text x="1170.0" y="165.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">liquid acid cools the gas between stages</text>
+<line x1="937" y1="180" x2="937" y2="335" stroke="#b9770e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="1012" y1="180" x2="1012" y2="335" stroke="#b9770e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="1087" y1="180" x2="1087" y2="335" stroke="#b9770e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="1162" y1="180" x2="1162" y2="335" stroke="#b9770e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="1237" y1="180" x2="1237" y2="335" stroke="#b9770e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="1390" y="190" width="200" height="190" rx="22" fill="#fdf2e3" stroke="#2c3e50" stroke-width="2"/>
+<text x="1490.0" y="281.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">K1  steam generator</text>
+<text x="1490.0" y="296.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">kettle; acid condenses 170 C</text>
+<text x="1490.0" y="309.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">6.7 bar abs formic / 4.0 acetic</text>
+<text x="1490.0" y="322.0" font-size="9.3" fill="#34495e" text-anchor="middle" font-weight="normal">steam 165 C, 6 barg; drum D1 above [ASM]</text>
+<polyline points="1315,350 1390,350 1390,330" fill="none" stroke="#b9770e" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1390,230 1340,230 1340,170 1290,170" fill="none" stroke="#8e44ad" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1357,223 1373,237 1373,223 1357,237" fill="#fff" stroke="#8e44ad" stroke-width="1.8"/>
+<text x="1365" y="252" font-size="9.5" fill="#8e44ad" text-anchor="middle" font-weight="normal">EV1</text>
+<polyline points="1050,165 1000,165 1000,240 800,240 800,220 870,220" fill="none" stroke="#8e44ad" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="922,233 938,247 938,233 922,247" fill="#fff" stroke="#8e44ad" stroke-width="1.8"/>
+<text x="930" y="262" font-size="9.5" fill="#8e44ad" text-anchor="middle" font-weight="normal">EV2 (to E1)</text>
+<text x="1000" y="282" font-size="9.5" fill="#8e44ad" text-anchor="start" font-weight="normal">acid liquid to the flash economisers</text>
+<circle cx="1000" cy="420" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="1000" y="424" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">VT</text>
+<circle cx="1340" cy="395" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="1340" y="399" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">TT</text>
+<circle cx="845" cy="395" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="845" y="399" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">PT</text>
+<rect x="620" y="520" width="520" height="130" rx="6" fill="#fdf2f2" stroke="#c0392b" stroke-width="2"/>
+<text x="632" y="540" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Machine design points [ASM] and acid safety</text>
+<text x="632" y="556.0" font-size="9.6" fill="#641e16" text-anchor="start" font-weight="normal">Direct-drive high-speed motors (Paper 1 finds only DD1/DD2 feasible for</text>
+<text x="632" y="568.3" font-size="9.6" fill="#641e16" text-anchor="start" font-weight="normal">R718); sealed or externally mounted motors with dry-gas seals, because acid</text>
+<text x="632" y="580.6" font-size="9.6" fill="#641e16" text-anchor="start" font-weight="normal">vapour attacks windings and NdFeB magnets (not studied). Vacuum, purge,</text>
+<text x="632" y="592.9" font-size="9.6" fill="#641e16" text-anchor="start" font-weight="normal">scrubber N1, PSVs, trace heating (formic 8 C, acetic 17 C) as in A1. Thermal</text>
+<text x="632" y="605.2" font-size="9.6" fill="#641e16" text-anchor="start" font-weight="normal">stability of the acids above about 150 C is not checked.</text>
+<rect x="1640" y="110" width="170" height="60" rx="5" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1725.0" y="137.0" font-size="11.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">D1  steam drum</text>
+<text x="1725.0" y="153.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">level, PSV, blow-down</text>
+<polyline points="1590,230 1610,230 1610,140 1640,140" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1810,140 1900,140 1900,300" fill="none" stroke="#c0392b" stroke-width="5" stroke-linejoin="round"/>
+<text x="1830" y="125" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="normal">steam 4.6 t/h at 165 C, 6 barg [model]</text>
+<rect x="1830" y="300" width="330" height="110" rx="5" fill="#fdebd0" stroke="#2c3e50" stroke-width="2"/>
+<text x="1995.0" y="345.0" font-size="12.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">Tissue machine: Yankee cylinder and hood</text>
+<text x="1995.0" y="361.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">steam 165 C class (Softex Oinofyta type)</text>
+<text x="1995.0" y="375.0" font-size="9.5" fill="#34495e" text-anchor="middle" font-weight="normal">condensate returns hot [ASM]</text>
+<rect x="1640" y="450" width="200" height="60" rx="5" fill="#eaf2f8" stroke="#2471a3" stroke-width="2"/>
+<text x="1740.0" y="470.0" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">T2c  condensate / feed</text>
+<text x="1740.0" y="486.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">deaerated, 100 C feed [ASM]</text>
+<text x="1740.0" y="500.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">FP1 feed pump</text>
+<polyline points="2000,410 2000,480 1840,480" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<rect x="1830" y="560" width="210" height="70" rx="5" fill="#fdebd0" stroke="#2c3e50" stroke-width="2"/>
+<text x="1935.0" y="592.0" font-size="11.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">B2  gas boiler (back-up)</text>
+<text x="1935.0" y="608.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">existing, sized to full load [ASM]</text>
+<polyline points="2040,595 2120,595 2120,410" fill="none" stroke="#c0392b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1870" cy="200" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="1870" y="204" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">PT</text>
+<circle cx="1870" cy="250" r="11" fill="#fff" stroke="#1e8449" stroke-width="1.8"/><text x="1870" y="254" text-anchor="middle" font-size="9" fill="#1e8449" font-weight="bold">FT</text>
+<circle cx="1660" cy="170" r="11" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="1660" y="174" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">LT</text>
+<rect x="620" y="670" width="960" height="150" rx="6" fill="#fffdf5" stroke="#b7950b" stroke-dasharray="5 4"/>
+<text x="632" y="690" font-size="12" fill="#7d6608" text-anchor="start" font-weight="bold">Variants: steam 4 barg (152 C): same K1 at 157 C, COP up; hot air 40 -> 150 C: K1 replaced by finned air heater AH1 and fan FN1 (textile stenter, chemical dryer)</text>
+<rect x="660" y="710" width="170" height="80" rx="5" fill="#fdf2e3" stroke="#2c3e50" stroke-width="2"/>
+<text x="745.0" y="740.0" font-size="11.5" fill="#2c3e50" text-anchor="middle" font-weight="bold">AH1  air heater</text>
+<text x="745.0" y="756.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">acid cond. 157 C [ASM]</text>
+<text x="745.0" y="770.0" font-size="8.5" fill="#34495e" text-anchor="middle" font-weight="normal">air 40 -> 150 C, 9.0 kg/s per MW</text>
+<polyline points="830,735 1000,735" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1000,775 830,775" fill="none" stroke="#2471a3" stroke-width="4" stroke-linejoin="round"/>
+<rect x="1000" y="710" width="150" height="80" rx="5" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+<text x="1075.0" y="740.0" font-size="11" fill="#2c3e50" text-anchor="middle" font-weight="bold">FN1 + dryer / stenter</text>
+<text x="1075.0" y="756.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">return air 40 C [ASM]</text>
+<text x="1075.0" y="770.0" font-size="8" fill="#34495e" text-anchor="middle" font-weight="normal">38,800 m3/h per MW</text>
+<text x="1170" y="732.0" font-size="9.8" fill="#34495e" text-anchor="start" font-weight="normal">Steam needs UA about 200 kW/K per MW (5 K approach);</text>
+<text x="1170" y="744.5" font-size="9.8" fill="#34495e" text-anchor="start" font-weight="normal">hot air about 26 kW/K per MW (LMTD 39 K, finned</text>
+<text x="1170" y="757.0" font-size="9.8" fill="#34495e" text-anchor="start" font-weight="normal">coil, U about 0.05 kW/m2K [ASM]). Stenters above 150</text>
+<text x="1170" y="769.5" font-size="9.8" fill="#34495e" text-anchor="start" font-weight="normal">C need a gas or electric top-up.</text>
+<rect x="20" y="850" width="1100" height="150" rx="6" fill="#f4ecf7" stroke="#7d3c98" stroke-width="2"/>
+<text x="32" y="870" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Controls and instrumentation (draft)</text>
+<text x="32" y="892.0" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">One machine: capacity by common speed of the motors (VSD) with inlet guide vanes or suction throttling on stage 1 [ASM]; surge protection by hot-gas</text>
+<text x="32" y="905.5" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">bypass to E1; anti-surge margin is the limit on turndown, so a gas boiler B2 and the steam accumulator take the rest. Header steam pressure sets</text>
+<text x="32" y="919.0" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">speed. Evaporator level by LT; superheat by TT on SG1; each FV level by LT. P0 follows evaporation duty; H1 wash by filter pressure drop. Interlocks:</text>
+<text x="32" y="932.5" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">low suction pressure (air ingress), high stage discharge T, vibration on every rotor, motor-cavity temperature, acid leak, freezing, low feed-tank</text>
+<text x="32" y="946.0" font-size="10" fill="#34495e" text-anchor="start" font-weight="normal">level.</text>
+<rect x="20" y="1020" width="1100" height="215" rx="6" fill="#fdfefe" stroke="#2c3e50" stroke-width="2"/>
+<text x="32" y="1040" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Key design values, 3 MW to the sink (turbo eta 0.78 per stage [ASM], Mach &lt;= 0.9, flash economiser at each stage)</text>
+<text x="34" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">COP at evaporation temperature, C</text>
+<text x="310" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">stages / motors</text>
+<text x="420" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">85</text>
+<text x="480" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">75</text>
+<text x="540" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">65</text>
+<text x="600" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">55</text>
+<text x="660" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">P_el kW (75)</text>
+<text x="760" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">V1 m3/s (75)</text>
+<text x="860" y="1056" font-size="10" fill="#2c3e50" text-anchor="start" font-weight="bold">T_out C</text>
+<text x="34" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">formic, steam 165 C</text>
+<text x="310" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">6 / 3</text>
+<text x="420" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.83</text>
+<text x="480" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.47</text>
+<text x="540" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.17</text>
+<text x="600" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">2.92</text>
+<text x="660" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">865</text>
+<text x="760" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">4.4</text>
+<text x="860" y="1076" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">182</text>
+<text x="34" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">formic, steam 4 barg</text>
+<text x="310" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">5 / 3</text>
+<text x="420" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">4.42</text>
+<text x="480" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.90</text>
+<text x="540" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.51</text>
+<text x="600" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.19</text>
+<text x="660" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">770</text>
+<text x="760" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">4.6</text>
+<text x="860" y="1095" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">169</text>
+<text x="34" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">acetic, steam 165 C</text>
+<text x="310" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">7 / 4</text>
+<text x="420" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">4.16</text>
+<text x="480" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.74</text>
+<text x="540" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.39</text>
+<text x="600" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.11</text>
+<text x="660" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">801</text>
+<text x="760" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">7.4</text>
+<text x="860" y="1114" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">181</text>
+<text x="34" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">acetic, steam 4 barg</text>
+<text x="310" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">6 / 3</text>
+<text x="420" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">4.75</text>
+<text x="480" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">4.19</text>
+<text x="540" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.75</text>
+<text x="600" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">3.40</text>
+<text x="660" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">716</text>
+<text x="760" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">7.7</text>
+<text x="860" y="1133" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">168</text>
+<text x="34" y="1176" font-size="10" fill="#922b21" text-anchor="start" font-weight="normal">Model results; no operating plant uses either acid. Hot air has the same COP as steam 4 barg (same Tc), different exergy.</text>
+<text x="34" y="1192" font-size="10" fill="#922b21" text-anchor="start" font-weight="normal">Inert-fluid anchors: Felix Schoeller COP 2.3 at 123 C; Delfort about 2 at 12.5 MW; R718 Paper-1 design 3.9-4.0 at 70/150 C, none at 165 C with 6 stages or fewer.</text>
+<rect x="1140" y="850" width="1040" height="330" rx="6" fill="#fdf2f2" stroke="#c0392b" stroke-width="2"/>
+<text x="1152" y="870" font-size="12.5" fill="#2c3e50" text-anchor="start" font-weight="bold">Open points for review (remove before external use)</text>
+<text x="1152" y="892.0" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">1. Stage count at the base point is 6 (formic) and 7 (acetic); Paper 1 limits designs to 6 stages, so acetic at 165 C and any source below 65 C (7-8</text>
+<text x="1152" y="904.8" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">stages) are outside the demonstrated range. Not run through the Paper 1 rotor model [ASM].</text>
+<text x="1152" y="920.6" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">2. Single machine at 3 MW: turndown is limited by surge; no part-load map exists for acids; steam accumulator and boiler assumed for peaks.</text>
+<text x="1152" y="936.4" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">3. Motor and bearings in acid vapour (corrosion, winding and magnet limits, gas-foil bearings in 0.2-0.4 bar vapour) are untested [ASM]; thermal</text>
+<text x="1152" y="949.1999999999999" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">stability of the acids above 150 C unchecked.</text>
+<text x="1152" y="965.0" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">4. Source: 80 C hood loop is an assumption (hood dew point about 60 C today); G2 85 C vapour option removes H1; evaporation 55 C costs about 0.5 COP</text>
+<text x="1152" y="977.8" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">and doubles volume flow.</text>
+<text x="1152" y="993.6" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">5. Economics: capex about EUR 1,950/kW on the Danish catalogue basis (1,550 + steam 200 + lift 200); Greek prices give a gas/electricity ratio near</text>
+<text x="1152" y="1006.4" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">3.7, above the break-even; to be tested in the annual model.</text>
+<text x="1152" y="1022.2" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">6. Hazard classification, scrubber, leak detection, exposure limits not read. 7. Formic vs acetic settled after Case 3. 8. Not drawn: electrical</text>
+<text x="1152" y="1035.0" font-size="9.8" fill="#641e16" text-anchor="start" font-weight="normal">supply, insulation, platforms, tag numbering, Yankee steam cascade.</text>
+<rect x="1630" y="1195" width="540" height="150" fill="#fff" stroke="#bbb"/>
+<text x="1642" y="1213" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">Legend</text>
+<line x1="1642" y1="1231" x2="1680" y2="1231" stroke="#c0392b" stroke-width="3"/>
+<text x="1686" y="1235" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">steam / source in</text>
+<line x1="1840" y1="1231" x2="1878" y2="1231" stroke="#2471a3" stroke-width="3"/>
+<text x="1884" y="1235" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">return / source out</text>
+<line x1="1642" y1="1251" x2="1680" y2="1251" stroke="#b9770e" stroke-width="3"/>
+<text x="1686" y="1255" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">acid vapour</text>
+<line x1="1840" y1="1251" x2="1878" y2="1251" stroke="#8e44ad" stroke-width="3"/>
+<text x="1884" y="1255" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">acid liquid</text>
+<circle cx="1655" cy="1275" r="10" fill="#fff" stroke="#7d3c98" stroke-width="1.8"/><text x="1655" y="1279" text-anchor="middle" font-size="9" fill="#7d3c98" font-weight="bold">T</text>
+<text x="1672" y="1279" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">sensor (P,T,F,L,V)</text>
+<line x1="1840" y1="1275" x2="1878" y2="1275" stroke="#2c3e50" stroke-width="2.5"/>
+<text x="1884" y="1279" font-size="10.5" fill="#2c3e50" text-anchor="start" font-weight="normal">shaft</text>
+<text x="1642" y="1303" font-size="10.5" fill="#566573" text-anchor="start" font-weight="normal">[ASM] assumption; model values from a2b_turbo.json</text>
+<rect x="20" y="1370" width="2160" height="66" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+<line x1="620" y1="1370" x2="620" y2="1436" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1250" y1="1370" x2="1250" y2="1436" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1600" y1="1370" x2="1600" y2="1436" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="1860" y1="1370" x2="1860" y2="1436" stroke="#2c3e50" stroke-width="1.2"/>
+<line x1="20" y1="1403" x2="2180" y2="1403" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="32" y="1385" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Prepared by</text>
+<text x="32" y="1422" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">M. Nikas, MSc Thermal Power &amp; Fluid Engineering</text>
+<text x="632" y="1385" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Drawing</text>
+<text x="632" y="1422" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">A2 - 3 MW tissue/paper/textile drying, single turbo acid heat pump, concept P&amp;ID</text>
+<text x="1262" y="1385" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Revision</text>
+<text x="1262" y="1422" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">B (turbo, 165 C)</text>
+<text x="1612" y="1385" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Date</text>
+<text x="1612" y="1422" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">2026-12-02</text>
+<text x="1872" y="1385" font-size="9.5" fill="#566573" text-anchor="start" font-weight="normal">Status</text>
+<text x="1872" y="1422" font-size="12" fill="#2c3e50" text-anchor="start" font-weight="bold">Concept, not for construction</text>
+</svg>

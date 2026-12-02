@@ -10,6 +10,15 @@ h1{font-size:16px;margin:0 0 4px}h2{font-size:12px;text-transform:uppercase;lett
 button{font:inherit;padding:5px 10px;margin:0 4px 4px 0;border:1px solid #aab7c0;background:#fff;border-radius:6px;cursor:pointer}button:hover{background:#eef2f5}
 label{display:block;padding:2px 0}#info{border:1px solid #d5dbdf;border-radius:8px;padding:10px;background:#fbfcfc;min-height:90px;font-size:13px}
 .k{font-size:12px;color:#566573}.sw{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+figure.pidthumb{margin:0 0 6px;padding:6px;border:1px solid #d5dbdf;border-radius:8px;background:#fff;cursor:zoom-in}
+figure.pidthumb:hover{border-color:#2e86c1}
+figure.pidthumb img{display:block;width:100%;height:auto}
+figure.pidthumb figcaption{font-size:12px;color:#566573;margin-top:5px}
+#pidbox{position:fixed;inset:0;z-index:100;display:none;background:rgba(8,18,32,.94);overflow:auto;padding:56px 20px 24px}
+#pidbox.open{display:block}
+#pidbox img{display:block;margin:0 auto;width:min(2200px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 20px 60px #0008}
+#pidbox .x{position:fixed;top:10px;right:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#1b4f72;font-size:22px;line-height:1;cursor:pointer}
+#pidbox .h{margin:0 auto 10px;max-width:900px;text-align:center;color:#dce9f8;font-size:13px}
 </style></head><body>
 <aside>
 <h1>A2 drying plant: 3 MW turbo acid heat pump</h1>
@@ -19,6 +28,11 @@ label{display:block;padding:2px 0}#info{border:1px solid #d5dbdf;border-radius:8
 <h2>Source / evaporation</h2><button data-te="85">85 &deg;C (G2)</button><button data-te="75">75 &deg;C (80 &deg;C loop)</button><button data-te="65">65 &deg;C</button><button data-te="55">55 &deg;C</button>
 <div id="kpi" class="k" style="margin-top:6px"></div>
 <h2>Views</h2><button data-v="iso">Overview</button><button data-v="plan">Plan</button><button data-v="front">Front</button><button data-v="comp">Turbo train</button>
+<h2>Drawing</h2>
+<figure class="pidthumb" id="pidOpen" role="button" tabindex="0" aria-label="Open the P&amp;ID drawing of the A2 drying plant in full size">
+<img src="a2b_drying_PID.svg" alt="P&amp;ID of the A2 drying plant: tissue-machine hood exhaust heat source, one multi-stage acid turbo heat pump, separators and steam sink" loading="lazy">
+<figcaption>P&amp;ID, A2 drying plant — click to enlarge.</figcaption>
+</figure>
 <h2>Layers</h2>
 <label><input type="checkbox" data-layer="shell" checked> Hall walls and roof</label>
 <label><input type="checkbox" data-layer="labels" checked> Tags</label>
@@ -30083,5 +30097,24 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
+</script>
+<div id="pidbox" role="dialog" aria-modal="true" aria-label="P&amp;ID of the A2 drying plant">
+<button class="x" type="button" aria-label="Close">×</button>
+<p class="h">A2 drying plant · P&amp;ID · close with Esc or a click on the background · <a href="a2b_drying_PID.svg" target="_blank" rel="noopener" style="color:#9cc4ee">open in a new tab</a></p>
+<img src="a2b_drying_PID.svg" alt="P&amp;ID of the A2 drying plant in full size: hood exhaust heat source, multi-stage acid turbo heat pump, separators and steam sink.">
+</div>
+<script>
+(function(){
+  var box=document.getElementById('pidbox'),thumb=document.getElementById('pidOpen');
+  if(!box||!thumb)return;
+  var pic=box.querySelector('img'),x=box.querySelector('.x');
+  function close(){box.classList.remove('open');document.body.style.overflow='';}
+  function open(){box.classList.add('open');document.body.style.overflow='hidden';x.focus();}
+  thumb.addEventListener('click',open);
+  thumb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  x.addEventListener('click',close);
+  box.addEventListener('click',function(e){if(e.target!==pic)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))close();});
+})();
 </script>
 </body></html>
