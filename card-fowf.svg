@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 168" width="320" height="168" role="img" aria-label="Floating offshore wind turbine on a platform at sea">
+<title>Floating offshore wind</title>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#173a63"/>
+    <stop offset="100%" stop-color="#6aa7c8"/>
+  </linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2f7ea0"/>
+    <stop offset="100%" stop-color="#0f4f6f"/>
+  </linearGradient>
+</defs>
+<rect width="320" height="96" fill="url(#sky)"/>
+<rect x="0" y="96" width="320" height="72" fill="url(#sea)"/>
+<!-- distant wind turbines -->
+<g fill="none" stroke="#d7e6f0" stroke-width="2" stroke-linecap="round">
+  <line x1="48" y1="96" x2="48" y2="60"/><line x1="48" y1="60" x2="36" y2="48"/><line x1="48" y1="60" x2="63" y2="54"/><line x1="48" y1="60" x2="46" y2="76"/>
+  <line x1="272" y1="96" x2="272" y2="66"/><line x1="272" y1="66" x2="260" y2="58"/><line x1="272" y1="66" x2="286" y2="57"/><line x1="272" y1="66" x2="272" y2="82"/>
+</g>
+<!-- waves -->
+<g fill="none" stroke="#a9d4e6" stroke-width="1.6" stroke-linecap="round">
+  <path d="M0 118c20 0 20-8 40-8s20 8 40 8 20-8 40-8 20 8 40 8 20-8 40-8 20 8 40 8 20-8 40-8 20 8 40 8"/>
+  <path d="M0 136c20 0 20-6 40-6s20 6 40 6 20-6 40-6 20 6 40 6 20-6 40-6 20 6 40 6 20-6 40-6 20 6 40 6" opacity=".7"/>
+</g>
+<!-- floating platform -->
+<path d="M124 112 L160 104 L196 112 L188 126 L132 126 Z" fill="#d8dde2" stroke="#8a96a1" stroke-width="1.5"/>
+<rect x="150" y="120" width="20" height="10" rx="2" fill="#b8c3cc" stroke="#8a96a1" stroke-width="1"/>
+<!-- mooring lines -->
+<g fill="none" stroke="#cfd8de" stroke-width="1.2">
+  <path d="M136 124 C110 136, 90 148, 72 160"/>
+  <path d="M160 126 C160 140, 158 150, 156 160"/>
+  <path d="M184 124 C210 136, 232 148, 250 160"/>
+</g>
+<!-- turbine tower -->
+<line x1="160" y1="104" x2="160" y2="38" stroke="#eef3f6" stroke-width="4" stroke-linecap="round"/>
+<!-- nacelle -->
+<rect x="152" y="33" width="22" height="8" rx="2" fill="#f3f6f8"/>
+<circle cx="160" cy="38" r="3.2" fill="#f3f6f8" stroke="#d5dde3" stroke-width="1"/>
+<!-- blades -->
+<g stroke="#f4f7f9" stroke-width="2.6" stroke-linecap="round">
+  <line x1="160" y1="38" x2="160" y2="10"/>
+  <line x1="160" y1="38" x2="136" y2="54"/>
+  <line x1="160" y1="38" x2="184" y2="54"/>
+</g>
+<!-- hub -->
+<circle cx="160" cy="38" r="2.2" fill="#ffffff"/>
+<!-- label hint -->
+<text x="160" y="158" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#d7edf5" text-anchor="middle" opacity="0.9">FLOATING OFFSHORE WIND</text>
+</svg>
