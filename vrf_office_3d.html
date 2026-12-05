@@ -144,7 +144,12 @@ footer.site .fine{grid-column:1/-1;opacity:.72;font-size:12px;border-top:1px sol
 <div class="explorer" aria-label="Interactive 3D model of the VRF system">
   <aside id="panel">
     <p class="title">Office O3000: VRF layout</p>
-    <p class="note">6 floors × 500 m² · 25 × 20 m · 3.3 m storey · 30 zones. Drag to orbit, pinch or scroll to zoom, click a part for its role.</p>
+    <p class="note">6 floors × 500 m² · 25 × 20 m · 3.3 m storey · 30 zones. Drag to orbit, pinch or scroll to zoom, click a part for its role.
+      <select id="buildingSelect" style="margin-left:12px;width:120px;padding:4px;font-size:12px">
+        <option value="O3000">O3000</option>
+        <option value="O500">O500</option>
+      </select>
+    </p>
 
     <h2>System</h2>
     <div class="btnrow" id="sysBtns">
@@ -362,13 +367,13 @@ footer.site .fine{grid-column:1/-1;opacity:.72;font-size:12px;border-top:1px sol
 
         <rect x="470" y="92" width="168" height="172" rx="6" fill="#fff3e0" stroke="#a4762e"/>
         <text x="482" y="112" font-weight="700" fill="#6b4a12">BRANCH-SELECTOR BOX</text>
-        <text x="482" y="129">one per floor, in the ceiling void</text>
-        <text x="482" y="146">solenoid / EEV pair per port</text>
-        <text x="482" y="163">PT and TT on each line</text>
-        <text x="482" y="180">sets heating or cooling</text>
-        <text x="482" y="197">independently per indoor unit</text>
-        <text x="482" y="214">subcooling control</text>
-        <text x="482" y="237" fill="#6b4a12">6 boxes, floors 1–6</text>
+        <text x="482" y="129" font-size="10">one box per floor, ceiling void</text>
+        <text x="482" y="146" font-size="10">solenoid / EEV per port</text>
+        <text x="482" y="163" font-size="10">PT and TT on each line</text>
+        <text x="482" y="180" font-size="10">sets heating or cooling</text>
+        <text x="482" y="197" font-size="10">independent per indoor unit</text>
+        <text x="482" y="214" font-size="10">subcooling control</text>
+        <text x="482" y="237" font-size="10" fill="#6b4a12">6 boxes, floors 1–6</text>
 
         <path d="M638 120 H 724" stroke="#d62728" stroke-width="2.5" fill="none"/>
         <path d="M638 170 H 724" stroke="#ef8a1f" stroke-width="2.5" fill="none"/>
@@ -391,15 +396,16 @@ footer.site .fine{grid-column:1/-1;opacity:.72;font-size:12px;border-top:1px sol
 
         <rect x="24" y="320" width="932" height="216" rx="6" fill="#f5f7fa" stroke="#8a9bb2"/>
         <text x="36" y="342" font-weight="700" fill="#14325C">CONTROL, VENTILATION AND SAFETY</text>
-        <text x="36" y="362">Outdoor controller: compressor speed from suction / discharge pressure targets; variable refrigerant temperature resets Te / Tc with load; defrost only for zones in heating.</text>
-        <text x="36" y="380">Indoor controllers: room set-point, EEV superheat / subcool control; zone mode requests go to the branch boxes; central controller with BACnet / Modbus gateway, schedules and metering.</text>
-        <text x="36" y="398">Ventilation: separate rooftop unit, 5.04 m³/h per m², 70 % sensible heat recovery; its heating / cooling coil is not the VRF coil. Fresh air is delivered to the core and perimeter zones by its own ducts.</text>
-        <text x="36" y="416">Safety: refrigerant leak detection in occupied rooms, shut-off valves at branch boxes, high / low pressure switches, motor protection; EN 378 and IEC 60335-2-40 charge limits checked per room.</text>
-        <text x="36" y="434">Piping: 3-pipe riser in the core shaft, about 20 m high; branch boxes in ceiling voids; no joints in occupied rooms; oil return traps and double risers per maker.</text>
-        <text x="36" y="452">Metering: electricity per outdoor module and heat delivered per indoor unit; the model applies 3 % piping / oil-return penalty and 1.5 % indoor-fan power per kW delivered.</text>
-        <text x="36" y="478" fill="#5a6577">2-pipe variant: no branch boxes and no LP gas line; the whole system runs in one mode, so minority zones are unserved.</text>
-        <text x="36" y="496" fill="#5a6577">Heat recovery is a model prediction: no open heat-recovery COP data were found, so the 3-pipe numbers are not validated.</text>
-        <text x="36" y="514" fill="#5a6577">R410A (GWP 2088) is the modelled fluid; R32 (675) and R454B (466) are the F-gas 2029 options, with R290 chillers + fan-coils to be assessed for 2033.</text>
+        <text x="36" y="361" font-size="11.5">Outdoor controller: compressor speed from suction / discharge pressure targets; refrigerant temperature resets Te / Tc with load.</text>
+        <text x="36" y="378" font-size="11.5">Indoor controllers: room set-point and EEV superheat control; zone mode requests go to the branch boxes.</text>
+        <text x="36" y="395" font-size="11.5">Central controller: BACnet / Modbus gateway, schedules and metering per indoor unit; leak detection with shut-off valves.</text>
+        <text x="36" y="412" font-size="11.5">Ventilation: separate rooftop unit, 5.04 m³/h per m², 70 % sensible heat recovery; its coil is not the VRF coil.</text>
+        <text x="36" y="429" font-size="11.5">Safety: EN 378 and IEC 60335-2-40 charge limits checked per room; HP / LP switches, motor protection, no joints in rooms.</text>
+        <text x="36" y="446" font-size="11.5">Piping: 3-pipe riser in the core shaft, about 20 m high; branch boxes in ceiling voids; oil return traps per maker.</text>
+        <text x="36" y="463" font-size="11.5">Losses: 3 % piping / oil-return penalty, 1.5 % indoor-fan power per kW delivered; electricity metered per outdoor module.</text>
+        <text x="36" y="480" font-size="11.5" fill="#5a6577">2-pipe variant: no branch boxes and no LP gas line; one mode for the whole building, so minority zones are unserved.</text>
+        <text x="36" y="497" font-size="11.5" fill="#5a6577">Heat recovery is a model prediction: no open heat-recovery COP data were found, so the 3-pipe result is not validated.</text>
+        <text x="36" y="514" font-size="11.5" fill="#5a6577">R410A (GWP 2088) is the modelled fluid; R32 (675) and R454B (466) are the F-gas 2029 options; assess R290 for 2033.</text>
       </svg>
       <figcaption>Redrawn for this page from the study's P&amp;ID. The branch-selector box is what makes simultaneous heating and cooling possible; the 2-pipe system omits it.</figcaption>
     </figure>
@@ -493,7 +499,7 @@ if(typeof THREE==='undefined'){
 }
 
 /* ------------------------------------------------------------------ state */
-var S={system:'HR',season:'winter',opacity:18,shell:true,pipes:true,units:true,vent:true,labels:true,top:6,solo:false};
+var S={system:'HR',season:'winter',opacity:18,building:'O3000',shell:true,pipes:true,units:true,vent:true,labels:true,top:6,solo:false};
 
 /* ------------------------------------------------------------------ scene */
 var stage=document.getElementById('stage');
@@ -519,14 +525,16 @@ var fill=new THREE.DirectionalLight(0xdfe9ff,0.45); fill.position.set(-34,18,-28
 
 /* ------------------------------------------------------------------ building constants */
 var NX=25, NZ=20, FLOORS=6, FH=3.3, SLAB=0.26;
+var B={O3000:{NX:25,NZ:20,FLOORS:6,FH:3.3,SLAB:0.26},O500:{NX:10,NZ:8,FLOORS:6,FH:3.3,SLAB:0.26}};
+var curB=B.O3000;
 var ZONES=[
-  {k:'S',x0:-12.5,x1:12.5,z0:5,z1:10,kw:10,label:'South perimeter'},
-  {k:'N',x0:-12.5,x1:12.5,z0:-10,z1:-5,kw:10,label:'North perimeter'},
-  {k:'E',x0:7.5,x1:12.5,z0:-5,z1:5,kw:4,label:'East perimeter'},
-  {k:'W',x0:-12.5,x1:-7.5,z0:-5,z1:5,kw:4,label:'West perimeter'},
-  {k:'C',x0:-7.5,x1:7.5,z0:-5,z1:5,kw:12,label:'Core'}
+  {k:'S',x0:-curB.NX/2,x1:curB.NX/2,z0:curB.NZ/4,z1:curB.NZ/2,kw:10,label:'South perimeter'},
+  {k:'N',x0:-curB.NX/2,x1:curB.NX/2,z0:-curB.NZ/4,z1:-curB.NZ/2,kw:10,label:'North perimeter'},
+  {k:'E',x0:curB.NX/4,x1:curB.NX/2,z0:-curB.NZ/4,z1:curB.NZ/4,kw:4,label:'East perimeter'},
+  {k:'W',x0:-curB.NX/2,z0:-curB.NZ/4,x1:-curB.NX/4,z1:curB.NZ/4,kw:4,label:'West perimeter'},
+  {k:'C',x0:-curB.NX/4,x1:curB.NX/4,z0:-curB.NZ/4,z1:curB.NZ/4,kw:12,label:'Core'}
 ];
-var SHAFT={x:2.2,z:-3.8};
+var SHAFT={x:curB.NX/5,z:-curB.NZ/4};
 
 /* ------------------------------------------------------------------ materials */
 function std(color,opts){
@@ -562,9 +570,9 @@ var M={
 var world=new THREE.Group(); scene.add(world);
 
 /* ground */
-var ground=new THREE.Mesh(new THREE.PlaneGeometry(190,190),M.ground);
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(curB.NX*4+50,curB.NZ*4+50),M.ground);
 ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; world.add(ground);
-var grid=new THREE.GridHelper(120,48,0xb9c7d6,0xcfdae6);
+var grid=new THREE.GridHelper(curB.NX*4+20,curB.NZ*4+20,0xb9c7d6,0xcfdae6);
 grid.position.y=0.005;
 if(grid.material){ grid.material.transparent=true; grid.material.opacity=0.5; }
 world.add(grid);
@@ -654,16 +662,16 @@ for(var f=0; f<FLOORS; f++){
   g.add(sh); g.add(pp); g.add(un);
 
   /* slab */
-  var slabMk=mkBox(NX+0.5,SLAB,NZ+0.5,0,base,0,M.slab,sh,{t:'Floor slab, level '+(f+1),d:'0.26 m concrete slab on the 5 m grid; the ceiling void above it carries the refrigerant branches and condensate.'});
+  var slabMk=mkBox(curB.NX+0.5,SLAB,curB.NZ+0.5,0,base,0,M.slab,sh,{t:'Floor slab, level '+(f+1),d:'0.26 m concrete slab on the 5 m grid; the ceiling void above it carries the refrigerant branches and condensate.'});
   addEdges(slabMk,0x5f748c,0.55);
   /* columns on a 5 m grid */
-  [-12.5,-7.5,-2.5,2.5,7.5,12.5].forEach(function(x){
-    [-10,-5,0,5,10].forEach(function(z){
+  [-curB.NX/2,-curB.NX/4,0,curB.NX/4,curB.NX/2].forEach(function(x){
+    [-curB.NZ/2,-curB.NZ/4,0,curB.NZ/4,curB.NZ/2].forEach(function(z){
       mkBox(0.32,FH,0.32,x,base+FH/2,z,M.col,sh);
     });
   });
   /* facade: spandrel + glass band + upper band */
-  [[0,10,NX,0],[0,-10,NX,0],[12.5,0,NZ,1],[-12.5,0,NZ,1]].forEach(function(side){
+  [[0,10,curB.NX,0],[0,-10,curB.NX,0],[curB.NX/4,0,curB.NZ,1],[-curB.NX/4,0,curB.NZ,1]].forEach(function(side){
     var horizontal=side[3]===0;
     var w=horizontal?side[2]:0.08, d=horizontal?0.08:side[2];
     mkBox(w,0.9,d,side[0],base+0.45,side[1],M.shell,sh);
@@ -671,10 +679,10 @@ for(var f=0; f<FLOORS; f++){
     mkBox(w,0.55,d,side[0],base+3.0,side[1],M.shell,sh);
   });
   /* zone partitions */
-  mkBox(NX,2.9,0.12,0,base+1.45,5,M.part,sh);
-  mkBox(NX,2.9,0.12,0,base+1.45,-5,M.part,sh);
-  mkBox(0.12,2.9,NZ-10,7.5,base+1.45,0,M.part,sh);
-  mkBox(0.12,2.9,NZ-10,-7.5,base+1.45,0,M.part,sh);
+  mkBox(curB.NX,2.9,0.12,0,base+1.45,curB.NZ/2,M.part,sh);
+  mkBox(curB.NX,2.9,0.12,0,base+1.45,-curB.NZ/2,M.part,sh);
+  mkBox(0.12,2.9,curB.NZ-10,curB.NX/4,base+1.45,0,M.part,sh);
+  mkBox(0.12,2.9,curB.NZ-10,-curB.NX/4,base+1.45,0,M.part,sh);
   /* shaft enclosure hint */
   mkBox(1.6,FH,1.5,SHAFT.x,base+FH/2,SHAFT.z,M.part,sh);
 
@@ -753,7 +761,7 @@ for(var f=0; f<FLOORS; f++){
   var info=i===0?{t:'HP gas riser',d:'High-pressure gas from the outdoor modules down the core shaft; feeds the branch-selector boxes. About 20 m of vertical run.'}
     :(i===1?{t:'Liquid riser',d:'Liquid line from the outdoor subcooler to every branch-selector box; the EEVs at the indoor units meter the flow.'}
             :{t:'LP gas riser',d:'Low-pressure gas (suction) back to the outdoor compressor. Present in the 3-pipe heat-recovery system only.'});
-  var m=mkCyl(i===0?0.085:(i===1?0.07:0.09),i===0?0.085:(i===1?0.07:0.09),20.1,x,10.25,SHAFT.z,mat,riserGroup,info);
+  var m=mkCyl(i===0?0.085:(i===1?0.07:0.09),i===0?0.085:(i===1?0.07:0.09),curB.FH*curB.FLOORS,x,10.25,SHAFT.z,mat,riserGroup,info);
   pipesByKind[i===0?'hp':(i===1?'liq':'lp')].push(m);
   if(i===2) lpAll.push(m);
 
@@ -770,7 +778,7 @@ addLabel('RISER',new THREE.Vector3(SHAFT.x,6.4,SHAFT.z),'roof',-1,false,'pipe');
 
 /* ------------------------------------------------------------------ roof shell */
 var roofY=FLOORS*FH;
-var roofSlab=mkBox(NX+0.7,0.3,NZ+0.7,0,roofY+0.15,0,M.roof,roofShell,{t:'Roof slab',d:'Roof at 19.8 m. The two outdoor modules and the ventilation unit sit on a steel frame above it.'});
+var roofSlab=mkBox(curB.NX+0.7,0.3,curB.NZ+0.7,0,roofY+0.15,0,M.roof,roofShell,{t:'Roof slab',d:'Roof at 19.8 m. The two outdoor modules and the ventilation unit sit on a steel frame above it.'});
 addEdges(roofSlab,0x5f748c,0.55);
 [[0,10,NX,0],[0,-10,NX,0],[12.5,0,NZ,1],[-12.5,0,NZ,1]].forEach(function(side){
   var horizontal=side[3]===0;
