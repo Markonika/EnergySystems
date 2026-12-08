@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Greek Geothermal Power and Heat Explorer</title>
+  <meta name="description" content="Greek geothermal power and heat: a benchmark economics and jobs model">
+  <meta name="author" content="Markos Nikas">
+  <style>
+    :root{--navy:#14325C;--navy2:#1f4677;--accent:#E0712C;--pale:#EEF3F9;--ink:#1e2430;--line:#d9e1ec;--muted:#5a6577}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:var(--navy)}
+    header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:32px 20px 28px;text-align:center}
+    header .wrap{max-width:900px;margin:0 auto}
+    header .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#cfe0f5;margin:0 0 8px}
+    h1{margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.2}
+    header p.lede{margin:0 auto;max-width:660px;font-size:15px;color:#dce9f8}
+    main{max-width:960px;margin:0 auto;padding:26px 20px 50px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}
+    .card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,50,92,.16)}
+    .card img{display:block;width:100%;height:96px;aspect-ratio:auto;object-fit:contain;background:var(--pale);border-bottom:1px solid var(--line)}
+    .card .body{padding:12px 16px 14px}
+    .card .flag{font-size:20px;line-height:1}
+    .card .name{font-size:18px;font-weight:750;margin:6px 0 0}
+    .card .sub{font-size:13px;color:#5a6577;margin:0 0 6px}
+    .card .go{color:var(--accent);font-weight:700;font-size:13px}
+    .plants{margin-top:22px}
+    .plants h2{font-size:clamp(22px,3.5vw,28px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+    .plant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    .plant{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff;transition:transform .15s,box-shadow .15s,border-color .15s}
+    .plant:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,50,92,.12);border-color:var(--accent)}
+    .plant .code{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+    .plant p{margin:0;font-size:14px;color:#3c4656}
+    .plant .go{display:block;margin-top:9px;color:var(--accent);font-weight:700;font-size:13px}
+    .contact{margin-top:42px;padding:18px 20px;background:var(--pale);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+    .contact div{font-size:14px;line-height:1.55}
+    .contact strong{display:block;color:var(--navy);font-size:16px;margin-bottom:2px}
+    .contact span{display:block;color:#5a6577;margin-bottom:6px}
+    .contact a{display:block;color:var(--navy);text-decoration:none}
+    .contact a:hover{text-decoration:underline}
+    .intro{display:block}
+    .certs{position:absolute;top:8px;left:8px;width:clamp(160px,22vw,260px);display:grid;gap:6px;z-index:5}
+    .certs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+    .certs img{display:block;width:100%;height:auto;background:#fff}
+    .certs .cert-pdf{display:block;margin-top:2cm;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .12s ease,border-color .12s ease}
+    .certs .cert-pdf:hover{transform:translateY(-2px);border-color:#c8bda9}
+    .certs .cert-pdf img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#dce8ee;border-bottom:1px solid var(--line)}
+    .certs .cert-pdf .body{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+    .certs .cert-pdf .code{font:700 .76rem/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+    .certs .cert-pdf .name{font:600 16px/1.2 var(--serif);color:var(--ink);margin-top:2px}
+    .certs .cert-pdf .sub{font-size:.82rem;color:var(--muted);line-height:1.45;margin:2px 0 0}
+    .certs .cert-pdf .go{font-size:.78rem;font-weight:700;color:var(--rust);margin-top:4px}
+    footer{text-align:center;padding:26px 20px 40px;color:#6b7280;font-size:14px;border-top:1px solid var(--line)}
+    footer a{color:var(--navy)}
+    @media(max-width:1460px){.cards{margin-left:calc(clamp(160px,22vw,260px) + 16px)}}
+    @media(max-width:1200px){header .wrap{padding-left:calc(clamp(160px,22vw,260px) + 16px)}}
+    @media(max-width:900px){.certs{position:static;width:100%;max-width:520px;margin:0 auto 16px}#plants-title{padding-left:0}.cards{margin-left:0}header .wrap{padding-left:0}}
+    @media(max-width:640px){.certs{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">THERMAL ENERGY SYSTEMS</p>
+    <h1>Greek Geothermal Power and Heat</h1>
+    <p class="lede">A benchmark economics and jobs model for geothermal energy systems in Greece, evaluating various configurations and locations.</p>
+  </div>
+</header>
+
+<main>
+  <div class="cards">
+    <a class="card" href="https://markonika.github.io/EnergySystems/plant1_3d.html" title="P1 Geothermal">
+      <img src="card-geothermal.jpg" alt="Geothermal power study">
+      <div class="body"><div class="flag">🇬🇷</div><div class="name">Geothermal</div><p class="sub">Geothermal power systems</p><span class="go">Explore the study →</span></div>
+    </a>
+    <a class="card" href="https://markonika.github.io/EnergySystems/vrf_office_3d.html" title="VRF Heat Pumps">
+      <svg class="thumb" viewBox="0 0 220 96" role="img" aria-label="Six-storey office with rooftop VRF modules">
+        <rect width="220" height="96" fill="#EEF3F9"/>
+        <ellipse cx="108" cy="83" rx="58" ry="6" fill="#14325C" opacity=".07"/>
+      </svg>
+      <div class="body"><div class="flag">❄️</div><div class="name">VRF</div><p class="sub">3D office view</p><span class="go">3D view →</span></div>
+    </a>
+  </div>
+
+  <section class="plants" aria-labelledby="plants-title">
+    <h2 id="plants-title">Συστήματα Θέρμανσης</h2>
+    <div class="plant-grid">
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant1_3d.html">
+        <span class="code">P1</span>
+        <p>Αντλίες θερμότητας αέρα-νερού R290</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+      <a class="plant" href="https://markonika.github.io/EnergySystems/plant7_3d.html">
+        <span class="code">P7</span>
+        <p>Νέος λέβητας αερίου συμπύκνωσης</p>
+        <span class="go">Άνοιγμα του 3D μοντέλου →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="contact" aria-label="Contact">
+    <div lang="el">
+      <strong>Μάρκος Νίκας</strong>
+      <span>MSc Thermal Power and Fluid Engineering</span>
+      <a href="mailto:markos.nikas@outlook.com">markos.nikas@outlook.com</a>
+      <a href="tel:+306999627463">+30 6999 627 463</a>
+    </div>
+    <div lang="en">
+      <strong>Nika Marko</strong>
+      <span>MSc Thermal Power and Fluid Engineering</span>
+      <a href="mailto:markos.nikas@outlook.com">markos.nikas@outlook.com</a>
+      <a href="tel:+306999627463">+30 6999 627 463</a>
+    </div>
+  </section>
+</main>
+
+<footer>By Nika Marko · <a href="https://github.com/Markonika/EnergySystems">Source on GitHub</a></footer>
+
+</body>
+</html>
