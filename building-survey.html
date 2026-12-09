@@ -234,7 +234,7 @@ hotel:[
   ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["rooms","number","Rooms","Δωμάτια"]]],
   ["@grid2",[["floor_area","number","Approximate floor area (m²)","Περίπου εμβαδόν (m²)"],["renovation_year","number","Last major renovation (year)","Τελευταία μεγάλη ανακαίνιση (έτος)"]]],
   ["renovation","text","What was renovated?","Τι ανακαινίστηκε;"],
-  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και δώμα;","insul"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και στέγη ή ταράτσα;","insul"],
   ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"],
   ["shading","check","Shading","Σκίαση","shading"]]},
  {h:["Energy use","Κατανάλωση ενέργειας"],intro:["Copy the figures from your electricity bills for the most recent full year.","Αντιγράψτε τα στοιχεία από τους λογαριασμούς ρεύματος του πιο πρόσφατου πλήρους έτους."],q:[
@@ -282,7 +282,7 @@ building:[
   ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
   ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["flats","number","Number of flats","Αριθμός διαμερισμάτων"]]],
   ["renovation","text","Renovations (year and what was done)","Ανακαινίσεις (έτος και τι έγινε)"],
-  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και δώμα;","insul"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και ταράτσα;","insul"],
   ["glazing","radio","Window glazing (most flats)","Υαλοπίνακες (στα περισσότερα διαμερίσματα)","glazing"],
   ["shading","check","Shading","Σκίαση","shading"]]},
  {h:["Heating","Θέρμανση"],q:[
@@ -295,9 +295,9 @@ building:[
   ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
   ["common_elec","months","Common electricity per month","Κοινόχρηστο ρεύμα ανά μήνα",["kWh","€"]],
   ["common_systems","check","Common systems","Κοινόχρηστα συστήματα",[["lift","Lift","Ανελκυστήρας"],["pumps","Water pumps","Αντλίες νερού"],["lighting","Stair lighting","Φωτισμός κλιμακοστασίου"],["entry","Entry phone or door","Θυροτηλέφωνο ή πόρτα"]]]]},
- {h:["Roof and solar","Δώμα και φωτοβολταϊκά"],q:[
-  ["roof_area","number","Free roof area (m²), approximately","Ελεύθερη επιφάνεια δώματος (m²), περίπου"],
-  ["solar_water","radio","Solar water heaters on the roof","Ηλιακοί θερμοσίφωνες στο δώμα",[["all","All flats","Όλα τα διαμερίσματα"],["some","Some flats","Ορισμένα"],["none","None","Κανένας"]]],
+ {h:["Roof and solar","Ταράτσα και φωτοβολταϊκά"],q:[
+  ["roof_area","number","Free roof area (m²), approximately","Ελεύθερη επιφάνεια ταράτσας (m²), περίπου"],
+  ["solar_water","radio","Solar water heaters on the roof","Ηλιακοί θερμοσίφωνες στην ταράτσα",[["all","All flats","Όλα τα διαμερίσματα"],["some","Some flats","Ορισμένα"],["none","None","Κανένας"]]],
   ["pv_interest","radio","Interest in a shared photovoltaic system for the building?","Ενδιαφέρον για κοινό φωτοβολταϊκό σύστημα στην πολυκατοικία;","ymn"],
   ["majority_feasible","radio","Would a 51% majority of co-owners approve it?","Θα το ενέκρινε πλειοψηφία 51% των συνιδιοκτητών;","ymn"]]},
  {h:["Power cuts","Διακοπές ρεύματος"],q:[
