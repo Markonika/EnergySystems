@@ -80,6 +80,15 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .certs{position:absolute;top:8px;left:8px;width:clamp(160px,22vw,260px);display:grid;gap:6px;z-index:5}
 .certs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
 .certs img{display:block;width:100%;height:auto;background:#fff}
+.certs-right{position:absolute;top:8px;right:8px;width:clamp(160px,22vw,260px);z-index:5}
+.certs-right a.paper{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 4px 14px rgba(20,50,92,.08);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.certs-right a.paper:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 26px rgba(20,50,92,.16)}
+.certs-right a.paper img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line)}
+.certs-right .body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:3px}
+.certs-right .code{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.certs-right .name{font-size:15px;font-weight:750;line-height:1.25;color:var(--navy)}
+.certs-right .sub{font-size:12px;line-height:1.4;color:#5a6577;margin:0}
+.certs-right .go{font-size:12px;font-weight:700;color:var(--accent);margin-top:4px}
     .certs .cert-pdf{display:block;margin-top:2cm;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .12s ease,border-color .12s ease}
     .certs .cert-pdf:hover{transform:translateY(-2px);border-color:#c8bda9}
     .certs .cert-pdf img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#dce8ee;border-bottom:1px solid var(--line)}
@@ -88,9 +97,11 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
     .certs .cert-pdf .name{font:600 16px/1.2 var(--serif);color:var(--ink);margin-top:2px}
     .certs .cert-pdf .sub{font-size:.82rem;color:var(--muted);line-height:1.45;margin:2px 0 0}
     .certs .cert-pdf .go{font-size:.78rem;font-weight:700;color:var(--rust);margin-top:4px}
-@media(max-width:1460px){.cards{margin-left:calc(clamp(160px,22vw,260px) + 16px)}}
-@media(max-width:1200px){header .wrap{padding-left:calc(clamp(160px,22vw,260px) + 16px)}}
-@media(max-width:900px){.certs{position:static;width:100%;max-width:520px;margin:0 auto 16px}#plants-title{padding-left:0}.cards{margin-left:0}header .wrap{padding-left:0}}
+@media(max-width:1460px){.cards{margin-left:calc(clamp(160px,22vw,260px) + 16px);margin-right:max(0px,calc(clamp(160px,22vw,260px) + 484px - 50vw))}}
+@media(max-width:1460px){.topic-cards .body{padding:11px 12px 13px}.topic-cards .name{font-size:15px}}
+@media(max-width:1200px){header .wrap{padding-left:calc(clamp(160px,22vw,260px) + 16px);padding-right:calc(clamp(160px,22vw,260px) + 16px)}}
+@media(min-width:1201px) and (max-width:1260px){header .wrap{padding-right:calc(clamp(160px,22vw,260px) + 16px)}}
+@media(max-width:900px){.certs{position:static;width:100%;max-width:520px;margin:0 auto 16px}.certs-right{position:static;width:100%;max-width:520px;margin:0 auto 16px}#plants-title{padding-left:0}.cards{margin-left:0;margin-right:0}header .wrap{padding-left:0;padding-right:0}}
 @media(max-width:640px){.certs{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 footer{text-align:center;padding:26px 20px 40px;color:#6b7280;font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--navy)}
@@ -114,6 +125,17 @@ footer a{color:var(--navy)}
           <span class="code">Corfu</span>
           <span class="name">Tiny House</span>
           <p class="sub">Μικρή κατοικία στην Κέρκυρα: σχεδιασμός, ενέργεια και βιώσιμη διαβίωση.</p>
+          <span class="go">Άνοιγμα του PDF →</span>
+        </div>
+      </a>
+    </div>
+    <div class="certs-right">
+      <a class="paper" href="https://markonika.github.io/EnergySystems/energy-autonomy-wellbeing-greece.pdf" target="_blank" rel="noopener">
+        <img src="paper-energy-autonomy-thumb.jpg" alt="Title page of the paper Energy Autonomy and Human Well-Being in Greek Buildings by Marko Nika">
+        <div class="body">
+          <span class="code">Paper · 2026</span>
+          <span class="name">Energy autonomy &amp; well-being</span>
+          <p class="sub">69 Greek locations: hourly self-sufficiency, comfort and a surrogate model.</p>
           <span class="go">Άνοιγμα του PDF →</span>
         </div>
       </a>
