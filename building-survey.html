@@ -831,7 +831,7 @@ function estimate(a){ a=a||{}; const E=lang==='el'?1:0, loc=lang==='el'?'el-GR':
   const summer=kwh[7]&&kwh[8]?(kwh[7]+kwh[8])/2:0, winter=kwh[1]&&kwh[2]?(kwh[1]+kwh[2])/2:0, ratio=summer&&winter?summer/winter:0;
   const hasPV=num('pv_kwp')>0; let kwp=0;
   if(annual&&!hasPV){let share=DAY_SHARE[type]||.45; if(type==='industry'&&a.shifts==='one')share=.65;
-    kwp=annual*share/PV_YIELD; const roof=num('roof_area')||num('roof_free'); if(roof)kwp=Math.min(kwp,roof/6.5);
+    kwp=annual*share/PV_YIELD; const rr=a.roof_area!==undefined&&a.roof_area!==''?a.roof_area:a.roof_free, roof=parseFloat(rr); if(isFinite(roof))kwp=Math.min(kwp,Math.max(0,roof)/6.5);
     kwp=kwp<10?Math.round(kwp*10)/10:Math.round(kwp); if(kwp<1)kwp=0;}
   let out=0,save=0,pay=null;
   if(kwp){out=kwp*PV_YIELD; save=out*(0.8*priceUse+0.2*0.06);
@@ -844,6 +844,8 @@ function estimate(a){ a=a||{}; const E=lang==='el'?1:0, loc=lang==='el'?'el-GR':
   add(any('insulation',['no','partly']),"Insulating the walls and roof","Θερμομόνωση τοίχων και στέγης ή ταράτσας");
   add(has('fuels','oil')||has('heating','oil')||has('heating_type','central_oil'),"Replacing oil heating with heat pumps","Αντικατάσταση της θέρμανσης πετρελαίου με αντλίες θερμότητας");
   add(any('outage_freq',['3-5','6+']),"Battery backup for essential loads during power cuts","Εφεδρεία με μπαταρία για τα απαραίτητα φορτία στις διακοπές ρεύματος");
+  const noRoof=annual&&!hasPV&&!kwp&&(()=>{const r=parseFloat(a.roof_area!==undefined&&a.roof_area!==''?a.roof_area:a.roof_free);return isFinite(r)&&r<7;})();
+  add(noRoof,"Solar without a roof of your own: joining an energy community or virtual net metering","Ηλιακή ενέργεια χωρίς δική σας στέγη: συμμετοχή σε ενεργειακή κοινότητα ή εικονικό ενεργειακό συμψηφισμό");
   add(kwp>0,"Photovoltaics sized to your daytime use","Φωτοβολταϊκά στο μέγεθος της ημερήσιας κατανάλωσής σας");
   add(has('glazing','single'),"Replacing single-glazed windows","Αντικατάσταση μονών υαλοπινάκων");
   add(has('complaints','air')||has('issues','air')||has('windows_winter','often'),"Fresh air with heat recovery or CO₂-controlled ventilation","Φρέσκος αέρας με ανάκτηση θερμότητας ή αερισμός ελεγχόμενος από CO₂");
