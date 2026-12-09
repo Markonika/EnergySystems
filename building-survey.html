@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Building Energy & Comfort Questionnaire — Greece</title>
-<meta name="description" content="Questionnaire for hotels, apartment buildings and households in Greece: energy use, comfort, power cuts and shared decisions. Part of the Energy Autonomy and Human Well-Being research by Marko Nika.">
+<meta name="description" content="Questionnaire for homes, hotels, schools, healthcare, offices, public buildings, shops and industry in Greece: energy use, indoor environment, power cuts and decisions. Part of the Energy Autonomy and Human Well-Being research by Marko Nika.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
@@ -37,6 +37,7 @@ header p{margin:8px 0 0;color:var(--muted);max-width:60ch}
 .types button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:16px;text-align:left;cursor:pointer}
 .types button b{display:block;font-family:var(--display);font-weight:400;font-size:22px}
 .types button span{font-size:13.5px;color:var(--muted)}
+.grp{font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 0}
 .types button[aria-pressed="true"]{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea) inset}
 fieldset{border:0;margin:0;padding:0}
 .sec{margin-top:20px}
@@ -98,10 +99,20 @@ footer a{color:var(--sea)}
 
 <section class="card" id="chooser">
   <h2 data-t="choose"></h2>
+  <h3 class="grp" data-t="g_homes"></h3>
   <div class="types" role="group">
     <button data-type="hotel"><b data-t="t_hotel"></b><span data-t="t_hotel_d"></span></button>
     <button data-type="building"><b data-t="t_building"></b><span data-t="t_building_d"></span></button>
     <button data-type="household"><b data-t="t_household"></b><span data-t="t_household_d"></span></button>
+  </div>
+  <h3 class="grp" data-t="g_work"></h3>
+  <div class="types" role="group">
+    <button data-type="school"><b data-t="t_school"></b><span data-t="t_school_d"></span></button>
+    <button data-type="health"><b data-t="t_health"></b><span data-t="t_health_d"></span></button>
+    <button data-type="office"><b data-t="t_office"></b><span data-t="t_office_d"></span></button>
+    <button data-type="public"><b data-t="t_public"></b><span data-t="t_public_d"></span></button>
+    <button data-type="commerce"><b data-t="t_commerce"></b><span data-t="t_commerce_d"></span></button>
+    <button data-type="industry"><b data-t="t_industry"></b><span data-t="t_industry_d"></span></button>
   </div>
 </section>
 
@@ -154,8 +165,14 @@ const CONFIG = {
 
 const T = {
  en:{title:"Building Energy & Comfort Questionnaire",byline:"Energy Autonomy and Human Well-Being in Greek Buildings · Marko Nika",
-  lead:"Help us understand how Greek hotels, apartment buildings and homes use energy, how comfortable they are, and how decisions about heating, cooling and solar power are made. It takes about 15 minutes. Your answers are anonymous and saved separately for each building.",
-  choose:"Who is answering?",t_hotel:"Hotel",t_hotel_d:"Owner, manager or technical staff of a hotel or tourist accommodation",
+  lead:"Help us understand how buildings in Greece use energy, how comfortable and healthy they are inside, how they cope with heatwaves and power cuts, and how decisions about heating, cooling and solar power are made. It takes about 15 minutes. Your answers are anonymous and saved separately for each type of building.",
+  choose:"Who is answering?",g_homes:"Homes and accommodation",g_work:"Education, health, work and public buildings",
+  t_school:"School",t_school_d:"Kindergartens, schools and universities: head teachers, teachers, school committees",
+  t_health:"Healthcare",t_health_d:"Hospitals, health centres, clinics and care homes",
+  t_office:"Office",t_office_d:"Public or private office buildings",
+  t_public:"Public & community",t_public_d:"Town halls, KEP, libraries, cultural centres, sports halls, pools, courts",
+  t_commerce:"Shop or restaurant",t_commerce_d:"Shops, supermarkets, shopping centres, restaurants and cafés",
+  t_industry:"Industry",t_industry_d:"Factories, workshops, olive mills, warehouses and cold stores",t_hotel:"Hotel",t_hotel_d:"Owner, manager or technical staff of a hotel or tourist accommodation",
   t_building:"Apartment building",t_building_d:"Administrator of a polykatoikia, for the building and its common systems",
   t_household:"Household",t_household_d:"A flat or a house: your own home, comfort and bills",
   consent_h:"Consent and privacy",consent_ok:"I agree that my answers are stored and used for this research, as described above. *",
@@ -174,13 +191,19 @@ const T = {
   months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
   consent_text:(c,y)=>`<p><b>Who:</b> Marko Nika, researcher, is responsible for this data${c?` (contact: <a href="mailto:${c}">${c}</a>)`:''}.</p>
    <p><b>Why:</b> to study energy use, comfort, resilience during power cuts and shared decision-making in Greek buildings. Results are published only as anonymous, aggregated statistics.</p>
-   <p><b>What:</b> only building-level and household-level information. Please do not enter names of guests, residents or any other person.</p>
+   <p><b>What:</b> only information about the building, the organisation or the household. Please do not enter names of guests, residents, pupils, patients, employees or any other person, and no health information about anyone.</p>
    <p><b>Where:</b> answers are stored in a private spreadsheet accessible only to the researcher, not on this public website.</p>
    <p><b>How long:</b> until the end of the project, and at the latest until 31 December ${y}.</p>
    <p><b>Your rights:</b> taking part is voluntary. Using your reference code, you can ask to see, correct or delete your answers at any time.</p>`},
  el:{title:"Ερωτηματολόγιο Ενέργειας & Ποιότητας Εσωτερικού Περιβάλλοντος Κτιρίων",byline:"Ενεργειακή Αυτονομία και Ανθρώπινη Ευημερία στα Ελληνικά Κτίρια · Marko Nika",
-  lead:"Βοηθήστε μας να κατανοήσουμε πώς τα ξενοδοχεία, οι πολυκατοικίες και οι κατοικίες στην Ελλάδα χρησιμοποιούν ενέργεια, πόσο άνετα είναι και πώς λαμβάνονται οι αποφάσεις για θέρμανση, ψύξη και φωτοβολταϊκά. Διαρκεί περίπου 15 λεπτά. Οι απαντήσεις είναι ανώνυμες και αποθηκεύονται χωριστά για κάθε κτίριο.",
-  choose:"Ποιος απαντά;",t_hotel:"Ξενοδοχείο",t_hotel_d:"Ιδιοκτήτης, διευθυντής ή τεχνικό προσωπικό ξενοδοχείου ή τουριστικού καταλύματος",
+  lead:"Βοηθήστε μας να κατανοήσουμε πώς τα κτίρια στην Ελλάδα χρησιμοποιούν ενέργεια, πόσο άνετο και υγιές είναι το εσωτερικό τους περιβάλλον, πώς αντέχουν τους καύσωνες και τις διακοπές ρεύματος και πώς λαμβάνονται οι αποφάσεις για θέρμανση, ψύξη και φωτοβολταϊκά. Διαρκεί περίπου 15 λεπτά. Οι απαντήσεις είναι ανώνυμες και αποθηκεύονται χωριστά για κάθε είδος κτιρίου.",
+  choose:"Ποιος απαντά;",g_homes:"Κατοικίες και καταλύματα",g_work:"Εκπαίδευση, υγεία, εργασία και δημόσια κτίρια",
+  t_school:"Σχολείο",t_school_d:"Νηπιαγωγεία, σχολεία και πανεπιστήμια: διευθυντές, εκπαιδευτικοί, σχολικές επιτροπές",
+  t_health:"Υγεία",t_health_d:"Νοσοκομεία, κέντρα υγείας, κλινικές και μονάδες φροντίδας",
+  t_office:"Γραφεία",t_office_d:"Δημόσια ή ιδιωτικά κτίρια γραφείων",
+  t_public:"Δημόσια & κοινοτικά",t_public_d:"Δημαρχεία, ΚΕΠ, βιβλιοθήκες, πολιτιστικά κέντρα, γυμναστήρια, κολυμβητήρια, δικαστήρια",
+  t_commerce:"Κατάστημα ή εστίαση",t_commerce_d:"Καταστήματα, σούπερ μάρκετ, εμπορικά κέντρα, εστιατόρια και καφετέριες",
+  t_industry:"Βιομηχανία",t_industry_d:"Εργοστάσια, βιοτεχνίες, ελαιοτριβεία, αποθήκες και ψυγεία",t_hotel:"Ξενοδοχείο",t_hotel_d:"Ιδιοκτήτης, διευθυντής ή τεχνικό προσωπικό ξενοδοχείου ή τουριστικού καταλύματος",
   t_building:"Πολυκατοικία",t_building_d:"Διαχειριστής πολυκατοικίας, για το κτίριο και τα κοινόχρηστα συστήματα",
   t_household:"Νοικοκυριό",t_household_d:"Διαμέρισμα ή μονοκατοικία: το σπίτι σας, η άνεση και οι λογαριασμοί σας",
   consent_h:"Συναίνεση και προστασία δεδομένων",consent_ok:"Συμφωνώ να αποθηκευτούν και να χρησιμοποιηθούν οι απαντήσεις μου για αυτή την έρευνα, όπως περιγράφεται παραπάνω. *",
@@ -199,7 +222,7 @@ const T = {
   months:["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιούν","Ιούλ","Αύγ","Σεπ","Οκτ","Νοέ","Δεκ"],
   consent_text:(c,y)=>`<p><b>Ποιος:</b> Υπεύθυνος για τα δεδομένα είναι ο ερευνητής Marko Nika${c?` (επικοινωνία: <a href="mailto:${c}">${c}</a>)`:''}.</p>
    <p><b>Γιατί:</b> για τη μελέτη της κατανάλωσης ενέργειας, της ποιότητας του εσωτερικού περιβάλλοντος, της ανθεκτικότητας σε διακοπές ρεύματος και της συλλογικής λήψης αποφάσεων στα ελληνικά κτίρια. Τα αποτελέσματα δημοσιεύονται μόνο ως ανώνυμα, συγκεντρωτικά στατιστικά.</p>
-   <p><b>Τι:</b> μόνο στοιχεία για το κτίριο και το νοικοκυριό. Μην αναγράφετε ονόματα επισκεπτών, ενοίκων ή άλλων προσώπων.</p>
+   <p><b>Τι:</b> μόνο στοιχεία για το κτίριο, τον φορέα ή το νοικοκυριό. Μην αναγράφετε ονόματα επισκεπτών, ενοίκων, μαθητών, ασθενών, εργαζομένων ή άλλων προσώπων, ούτε πληροφορίες υγείας για οποιονδήποτε.</p>
    <p><b>Πού:</b> οι απαντήσεις αποθηκεύονται σε ιδιωτικό υπολογιστικό φύλλο, προσβάσιμο μόνο στον ερευνητή, και όχι σε αυτή τη δημόσια ιστοσελίδα.</p>
    <p><b>Για πόσο:</b> έως το τέλος του έργου και το αργότερο έως τις 31 Δεκεμβρίου ${y}.</p>
    <p><b>Τα δικαιώματά σας:</b> η συμμετοχή είναι εθελοντική. Με τον κωδικό αναφοράς σας μπορείτε οποτεδήποτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των απαντήσεών σας.</p>`}
@@ -223,7 +246,21 @@ const O={
  orient:[["N","North","Βορράς"],["E","East","Ανατολή"],["S","South","Νότος"],["W","West","Δύση"]],
  rate5:[["1","1 – very dissatisfied","1 – πολύ δυσαρεστημένος"],["2","2","2"],["3","3","3"],["4","4","4"],["5","5 – very satisfied","5 – πολύ ικανοποιημένος"]],
  fair:[["yes","Fair","Δίκαιος"],["partly","Partly fair","Εν μέρει δίκαιος"],["no","Unfair","Άδικος"],["na","Not applicable","Δεν ισχύει"]],
- consult:[["meeting","General assembly meeting","Γενική συνέλευση"],["app","App or online vote","Εφαρμογή ή ηλεκτρονική ψηφοφορία"],["delegate","Through the administrator","Μέσω του διαχειριστή"],["email","Email or messages","Email ή μηνύματα"]]
+ consult:[["meeting","General assembly meeting","Γενική συνέλευση"],["app","App or online vote","Εφαρμογή ή ηλεκτρονική ψηφοφορία"],["delegate","Through the administrator","Μέσω του διαχειριστή"],["email","Email or messages","Email ή μηνύματα"]],
+ pubpriv:[["public","Public","Δημόσιο"],["private","Private","Ιδιωτικό"]],
+ tenure:[["own","Owned by the user","Ιδιόκτητο"],["rent","Rented","Μισθωμένο"],["mixed","Partly rented","Εν μέρει μισθωμένο"]],
+ ypn:[["yes","Yes","Ναι"],["partly","Partly","Εν μέρει"],["no","No","Όχι"],["dk","Don't know","Δεν γνωρίζω"]],
+ rule2719:[["yes","Yes","Ναι"],["partly","Partly","Εν μέρει"],["no","No","Όχι"],["na","Not a public building","Δεν είναι δημόσιο κτίριο"]],
+ platform:[["yes","Yes","Ναι"],["no","No","Όχι"],["na","Not applicable","Δεν ισχύει"],["dk","Don't know","Δεν γνωρίζω"]],
+ cover:[["all","All","Όλες"],["some","Some","Ορισμένες"],["none","None","Καμία"]],
+ vent:[["windows","Windows only","Μόνο παράθυρα"],["mech","Mechanical ventilation","Μηχανικός αερισμός"],["mvhr","Mechanical with heat recovery","Μηχανικός με ανάκτηση θερμότητας"],["dk","Don't know","Δεν γνωρίζω"]],
+ lighting:[["led","LED lamps","Λαμπτήρες LED"],["presence","Presence sensors","Αισθητήρες παρουσίας"],["daylight","Daylight dimming","Ρύθμιση με βάση το φυσικό φως"],["none","None of these","Τίποτα από αυτά"]],
+ plans2:[["pv","Photovoltaics","Φωτοβολταϊκά"],["battery","Battery","Μπαταρία"],["heatpump","Heat pumps","Αντλίες θερμότητας"],["renovation","Insulation or new windows","Θερμομόνωση ή νέα κουφώματα"],["bms","Building management system","Σύστημα διαχείρισης κτιρίου"],["led","LED lighting","Φωτισμός LED"],["none","None","Κανένα"]],
+ funding:[["espa","NSRF (ΕΣΠΑ)","ΕΣΠΑ"],["rrf","Recovery Fund (Greece 2.0)","Ταμείο Ανάκαμψης (Ελλάδα 2.0)"],["modfund","Modernisation Fund","Ταμείο Εκσυγχρονισμού"],["own","Own funds","Ίδιοι πόροι"],["none","None","Κανένα"],["dk","Don't know","Δεν γνωρίζω"]],
+ repair:[["day","Within a day","Μέσα σε μία ημέρα"],["week","Within a week","Μέσα σε μία εβδομάδα"],["weeks","Several weeks","Αρκετές εβδομάδες"],["months","Months","Μήνες"],["dk","Don't know","Δεν γνωρίζω"]],
+ hall:[["lt28","Below 28 °C","Κάτω από 28 °C"],["28-32","28–32 °C","28–32 °C"],["32-35","32–35 °C","32–35 °C"],["gt35","Above 35 °C","Πάνω από 35 °C"],["dk","Don't know","Δεν γνωρίζω"]],
+ weekdays:[["5","Monday to Friday","Δευτέρα έως Παρασκευή"],["6","Six days","Έξι ημέρες"],["7","Seven days","Επτά ημέρες"],["247","Around the clock","Όλο το εικοσιτετράωρο"]],
+ approve:[["local","Board, council or management of the building","Διοίκηση, συμβούλιο ή διεύθυνση του κτιρίου"],["regional","Region or health region","Περιφέρεια ή Υγειονομική Περιφέρεια"],["ministry","Ministry","Υπουργείο"],["owner","Owner or head office","Ιδιοκτήτης ή κεντρική διοίκηση"],["dk","Don't know","Δεν γνωρίζω"]]
 };
 // question schema: [id, type, EN label, EL label, options|extra, required, ENhint, ELhint]
 const S={
@@ -340,6 +377,293 @@ household:[
  {h:["Taking part further","Περαιτέρω συμμετοχή"],q:[
   ["logger","radio","Could we place a small temperature logger in your home for one summer?","Θα μπορούσαμε να τοποθετήσουμε ένα μικρό καταγραφικό θερμοκρασίας στο σπίτι σας για ένα καλοκαίρι;","ymn"],
   ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+school:[
+ {h:["The school","Το σχολείο"],q:[
+  ["name","text","School name or internal reference (optional)","Όνομα σχολείου ή εσωτερικός κωδικός (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["level","check","Level","Βαθμίδα",[["kinder","Kindergarten","Νηπιαγωγείο"],["primary","Primary school","Δημοτικό"],["gymnasio","Lower secondary (Gymnasio)","Γυμνάσιο"],["lykeio","Upper secondary (Lykeio)","Λύκειο"],["vocational","Vocational (EPAL)","ΕΠΑΛ"],["special","Special-needs school","Ειδικό σχολείο"],["higher","University or college","Πανεπιστήμιο ή ανώτατη σχολή"]],1],
+  ["ownership","radio","Public or private?","Δημόσιο ή ιδιωτικό;","pubpriv"],
+  ["role","radio","Your role","Η ιδιότητά σας",[["head","Head teacher","Διευθυντής/Διευθύντρια"],["teacher","Teacher","Εκπαιδευτικός"],["committee","School committee or municipality","Σχολική επιτροπή ή δήμος"],["parents","Parents' association","Σύλλογος γονέων"],["other","Other","Άλλο"]]],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["classrooms","number","Classrooms","Αίθουσες διδασκαλίας"]]],
+  ["@grid3",[["pupils","number","Pupils","Μαθητές"],["staff","number","Staff","Προσωπικό"],["floor_area","number","Floor area (m²), approximately","Εμβαδόν (m²), περίπου"]]],
+  ["prefab","radio","Are any lessons held in prefabricated (portable) classrooms?","Γίνονται μαθήματα σε λυόμενες (προκατασκευασμένες) αίθουσες;","ynd"],
+  ["renovation","text","Renovations (year and what was done)","Ανακαινίσεις (έτος και τι έγινε)"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και στέγη ή ταράτσα;","insul"],
+  ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"],
+  ["shading","check","Shading","Σκίαση","shading"]]},
+ {h:["Timetable and use","Ωράριο και χρήση"],q:[
+  ["schedule","radio","School day","Ωράριο λειτουργίας",[["morning","Morning only","Μόνο πρωινό"],["allday","Morning and all-day programme","Πρωινό και ολοήμερο"],["shifts","Morning and afternoon shifts","Πρωινή και απογευματινή βάρδια"],["evening","Evening school","Εσπερινό"]]],
+  ["@grid2",[["day_start","text","Lessons start (e.g. 08:10)","Έναρξη μαθημάτων (π.χ. 08:10)"],["day_end","text","Building closes (e.g. 16:15)","Κλείσιμο κτιρίου (π.χ. 16:15)"]]],
+  ["hot_months","check","Months with pupils in the building during hot weather","Μήνες με μαθητές στο κτίριο σε ζεστό καιρό",[["5","May","Μάιος"],["6","June","Ιούνιος"],["9","September","Σεπτέμβριος"]]],
+  ["other_use","check","Other uses of the building","Άλλες χρήσεις του κτιρίου",[["afternoon","Afternoon activities","Απογευματινές δραστηριότητες"],["community","Community or sports use","Χρήση από την κοινότητα ή αθλητικούς συλλόγους"],["summer","Summer camps or courses","Καλοκαιρινά προγράμματα"],["shelter","Emergency shelter","Χώρος καταφυγής σε έκτακτη ανάγκη"],["none","None","Καμία"]]]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],q:[
+  ["payer","radio","Who pays the energy bills?","Ποιος πληρώνει τους λογαριασμούς ενέργειας;",[["committee","School committee","Σχολική επιτροπή"],["municipality","Municipality directly","Ο δήμος απευθείας"],["school","The school or owner","Το σχολείο ή ο ιδιοκτήτης"],["dk","Don't know","Δεν γνωρίζω"]]],
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["fuels","check","Fuels for heating","Καύσιμα θέρμανσης","fuels"],
+  ["fuel_amount","text","Fuel per school year (e.g. 12,000 litres of heating oil)","Καύσιμο ανά σχολικό έτος (π.χ. 12.000 λίτρα πετρελαίου)"],
+  ["fuel_runs_out","radio","Does the heating fuel run out before the winter ends?","Τελειώνει το καύσιμο θέρμανσης πριν τελειώσει ο χειμώνας;","often"],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]]]},
+ {h:["Systems and control","Συστήματα και έλεγχος"],q:[
+  ["heating","check","Heating system","Σύστημα θέρμανσης","heating"],
+  ["heating_hours","text","Usual heating hours","Συνήθεις ώρες θέρμανσης"],
+  ["heating_control","radio","Who turns the heating on and off?","Ποιος ανάβει και σβήνει τη θέρμανση;",[["staff","Head teacher or staff","Διευθυντής ή προσωπικό"],["janitor","Caretaker","Επιστάτης"],["timer","Timer or thermostat","Χρονοδιακόπτης ή θερμοστάτης"],["municipality","Municipality, remotely","Ο δήμος, εξ αποστάσεως"],["other","Other","Άλλο"]]],
+  ["ac_classrooms","radio","Classrooms with air-conditioning","Αίθουσες με κλιματισμό","cover"],
+  ["fans","radio","Ceiling or wall fans in classrooms?","Ανεμιστήρες οροφής ή τοίχου στις αίθουσες;","ynd"],
+  ["ventilation","radio","How are classrooms ventilated?","Πώς αερίζονται οι αίθουσες;","vent"],
+  ["co2_monitors","radio","CO₂ or air-quality monitors in classrooms?","Μετρητές CO₂ ή ποιότητας αέρα στις αίθουσες;","ynd"]]},
+ {h:["Indoor environment in classrooms","Ποιότητα εσωτερικού περιβάλλοντος στις αίθουσες"],q:[
+  ["summer_hot","radio","In May, June and September, classrooms are too hot","Τον Μάιο, τον Ιούνιο και τον Σεπτέμβριο, οι αίθουσες είναι πολύ ζεστές","often"],
+  ["winter_cold","radio","In winter, classrooms are too cold","Τον χειμώνα, οι αίθουσες είναι πολύ κρύες","often"],
+  ["windows_winter","radio","In winter, are windows opened during lessons for fresh air?","Τον χειμώνα, ανοίγουν τα παράθυρα κατά τη διάρκεια του μαθήματος για φρέσκο αέρα;","often"],
+  ["complaints","check","Common complaints from pupils and teachers","Συχνά παράπονα μαθητών και εκπαιδευτικών","complaints"],
+  ["effects","check","Effects you have noticed","Επιπτώσεις που έχετε παρατηρήσει",[["focus","Poor concentration","Μειωμένη συγκέντρωση"],["tired","Tiredness","Κούραση"],["headache","Headaches","Πονοκέφαλοι"],["absence","Absences","Απουσίες"],["none","None","Καμία"]]],
+  ["worst_rooms","textarea","Which classrooms are worst (floor, side of the building), and when?","Ποιες αίθουσες είναι χειρότερες (όροφος, πλευρά του κτιρίου) και πότε;"]]},
+ {h:["Heat, breakdowns and power cuts","Ζέστη, βλάβες και διακοπές ρεύματος"],q:[
+  ["@grid2",[["heat_days","number","School days lost or shortened because of heat, last two school years","Σχολικές ημέρες που χάθηκαν ή μειώθηκαν λόγω ζέστης, τα δύο τελευταία σχολικά έτη"],["cold_days","number","School days lost because the heating failed or ran out of fuel, same period","Σχολικές ημέρες που χάθηκαν λόγω βλάβης ή έλλειψης καυσίμου θέρμανσης, ίδια περίοδος"]]],
+  ["repair_time","radio","When the heating breaks down, how long does repair usually take?","Όταν χαλάει η θέρμανση, πόσο χρόνο παίρνει συνήθως η επισκευή;","repair"],
+  ["outage_freq","radio","How often do you have power cuts during school hours?","Πόσο συχνά έχετε διακοπές ρεύματος σε ώρες λειτουργίας;","outfreq"]]},
+ {h:["Decisions and plans","Αποφάσεις και σχέδια"],q:[
+  ["who_decides","radio","Who decides classroom temperatures and heating hours?","Ποιος αποφασίζει τις θερμοκρασίες και τις ώρες θέρμανσης;",[["head","Head teacher","Διευθυντής/Διευθύντρια"],["teachers","Each teacher in their classroom","Κάθε εκπαιδευτικός στην αίθουσά του"],["municipality","Municipality or school committee","Δήμος ή σχολική επιτροπή"],["unclear","Nobody clearly","Κανείς με σαφήνεια"]]],
+  ["budget","radio","Is the budget for energy and maintenance enough?","Επαρκεί ο προϋπολογισμός για ενέργεια και συντήρηση;","ypn"],
+  ["display","radio","Would you use a classroom display of temperature and CO₂ with pupils, for example in environmental education?","Θα χρησιμοποιούσατε μια οθόνη θερμοκρασίας και CO₂ στην αίθουσα με τους μαθητές, π.χ. στην περιβαλλοντική εκπαίδευση;","ymn"],
+  ["plans","check","Planned or hoped-for improvements","Προγραμματισμένες ή επιθυμητές βελτιώσεις",[["pv","Photovoltaics","Φωτοβολταϊκά"],["heatpump","Heat pumps instead of oil","Αντλίες θερμότητας αντί για πετρέλαιο"],["renovation","Insulation or new windows","Θερμομόνωση ή νέα κουφώματα"],["ac","Air-conditioning","Κλιματισμός"],["shading","External shading or trees","Εξωτερική σκίαση ή δέντρα"],["ventilation","Mechanical ventilation","Μηχανικός αερισμός"],["none","None","Καμία"]]],
+  ["loggers","radio","Could we place small temperature and CO₂ loggers in two or three classrooms for one school year?","Θα μπορούσαμε να τοποθετήσουμε μικρά καταγραφικά θερμοκρασίας και CO₂ σε δύο ή τρεις αίθουσες για ένα σχολικό έτος;","ymn"],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+health:[
+ {h:["The facility","Η μονάδα"],intro:["Please do not enter any information about patients.","Παρακαλούμε μην αναγράφετε καμία πληροφορία για ασθενείς."],q:[
+  ["name","text","Facility name or internal reference (optional)","Όνομα μονάδας ή εσωτερικός κωδικός (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["facility","radio","Type of facility","Είδος μονάδας",[["general","General hospital","Γενικό νοσοκομείο"],["university","University hospital","Πανεπιστημιακό νοσοκομείο"],["centre","Health centre","Κέντρο Υγείας"],["clinic","Private clinic","Ιδιωτική κλινική"],["care","Rehabilitation or care home","Μονάδα αποκατάστασης ή φροντίδας ηλικιωμένων"],["other","Other","Άλλο"]],1],
+  ["ownership","radio","Public or private?","Δημόσιο ή ιδιωτικό;","pubpriv"],
+  ["role","radio","Your role","Η ιδιότητά σας",[["technical","Technical service","Τεχνική υπηρεσία"],["energy","Energy manager","Ενεργειακός υπεύθυνος"],["admin","Administration","Διοίκηση"],["clinical","Medical or nursing staff","Ιατρικό ή νοσηλευτικό προσωπικό"],["other","Other","Άλλο"]]],
+  ["@grid3",[["year_built","number","Year built (main building)","Έτος κατασκευής (κύριο κτίριο)"],["buildings","number","Number of buildings","Αριθμός κτιρίων"],["beds","number","Beds","Κλίνες"]]],
+  ["@grid3",[["staff","number","Staff","Προσωπικό"],["floor_area","number","Floor area (m²), approximately","Εμβαδόν (m²), περίπου"],["theatres","number","Operating theatres","Χειρουργικές αίθουσες"]]],
+  ["renovation","text","Renovations (year and what was done)","Ανακαινίσεις (έτος και τι έγινε)"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και στέγη ή ταράτσα;","insul"],
+  ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["peak_kw","number","Peak demand shown on the bill (kW), if any","Μέγιστη ζήτηση στον λογαριασμό (kW), αν αναγράφεται"],
+  ["interval_data","radio","Can you export 15-minute or hourly meter data?","Μπορείτε να εξαγάγετε δεδομένα μετρητή 15λέπτου ή ωριαία;","ynd"],
+  ["fuels","check","Fuels for heating, hot water or steam","Καύσιμα για θέρμανση, ζεστό νερό ή ατμό","fuels"],
+  ["fuel_amount","text","Annual fuel quantity and cost, if known","Ετήσια ποσότητα και κόστος καυσίμου, αν είναι γνωστά"],
+  ["energy_share","number","Energy as a share of operating costs (%), if known","Ενέργεια ως ποσοστό του λειτουργικού κόστους (%), αν είναι γνωστό"],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]]]},
+ {h:["Systems","Συστήματα"],q:[
+  ["heating","check","Heating system","Σύστημα θέρμανσης","heating"],
+  ["cooling","check","Cooling system","Σύστημα ψύξης","cooling"],
+  ["steam","radio","Steam for sterilisation, laundry or kitchen?","Ατμός για αποστείρωση, πλυντήρια ή μαγειρεία;","ynd"],
+  ["ahu","radio","Central air-handling units supplying fresh air?","Κεντρικές κλιματιστικές μονάδες με νωπό αέρα;","ynd"],
+  ["special_air","check","Spaces with special air requirements","Χώροι με ειδικές απαιτήσεις αέρα",[["theatres","Operating theatres","Χειρουργεία"],["icu","Intensive care","ΜΕΘ"],["isolation","Isolation rooms","Θάλαμοι απομόνωσης"],["labs","Laboratories or pharmacy","Εργαστήρια ή φαρμακείο"],["none","None","Κανένας"]]],
+  ["cold_chain","radio","Medical refrigeration or cold storage (vaccines, blood, medicines)?","Ιατρική ψύξη ή ψυκτικοί θάλαμοι (εμβόλια, αίμα, φάρμακα);","ynd"],
+  ["bms","radio","Building management system (BMS)?","Σύστημα διαχείρισης κτιρίου (BMS);","ynd"],
+  ["maintenance","radio","Who maintains the systems?","Ποιος συντηρεί τα συστήματα;",[["inhouse","Own technical staff","Δικό μας τεχνικό προσωπικό"],["contractor","Contractor","Εξωτερικός ανάδοχος"],["mixed","Both","Και τα δύο"]]]]},
+ {h:["Indoor environment","Ποιότητα εσωτερικού περιβάλλοντος"],q:[
+  ["wards_hot","radio","In summer, patient rooms or wards are too hot","Το καλοκαίρι, οι θάλαμοι ασθενών είναι πολύ ζεστοί","often"],
+  ["wards_cold","radio","In winter, patient rooms or wards are too cold","Τον χειμώνα, οι θάλαμοι ασθενών είναι πολύ κρύοι","often"],
+  ["complaints","check","Common complaints from patients and staff","Συχνά παράπονα ασθενών και προσωπικού","complaints"],
+  ["worst_areas","textarea","Which wards or areas are worst, and when?","Ποιοι θάλαμοι ή χώροι είναι χειρότεροι και πότε;"],
+  ["heat_patients","radio","During heatwaves, do you see more patients with heat-related illness?","Στους καύσωνες, βλέπετε περισσότερους ασθενείς με προβλήματα από τη ζέστη;","often"]]},
+ {h:["Power cuts and resilience","Διακοπές ρεύματος και ανθεκτικότητα"],q:[
+  ["outage_freq","radio","How often do you have power cuts?","Πόσο συχνά έχετε διακοπές ρεύματος;","outfreq"],
+  ["outage_dur","radio","How long do they usually last?","Πόσο διαρκούν συνήθως;","outdur"],
+  ["generator","radio","Backup generators?","Εφεδρικές γεννήτριες;","ynd"],
+  ["gen_hours","number","How many hours can the generators run on the fuel stored on site?","Πόσες ώρες μπορούν να λειτουργήσουν οι γεννήτριες με το αποθηκευμένο καύσιμο;"],
+  ["backup_covers","check","What runs on backup power?","Τι λειτουργεί με εφεδρική ισχύ;",[["critical","Theatres and intensive care","Χειρουργεία και ΜΕΘ"],["lighting","Lighting","Φωτισμός"],["lifts","Lifts","Ανελκυστήρες"],["cooling","Cooling and ventilation","Ψύξη και αερισμός"],["it","IT and patient records","Πληροφορική και φάκελοι ασθενών"],["fridges","Medical refrigeration","Ιατρική ψύξη"],["all","The whole facility","Όλη η μονάδα"]]],
+  ["gen_test","radio","How often are the generators tested under load?","Πόσο συχνά δοκιμάζονται οι γεννήτριες υπό φορτίο;",[["monthly","Monthly","Μηνιαία"],["quarterly","Every three months","Ανά τρίμηνο"],["yearly","Yearly","Ετησίως"],["rarely","Rarely","Σπάνια"],["dk","Don't know","Δεν γνωρίζω"]]],
+  ["worst_event","textarea","What was the most serious problem during a past power cut or heatwave?","Ποιο ήταν το σοβαρότερο πρόβλημα σε παλαιότερη διακοπή ρεύματος ή καύσωνα;"]]},
+ {h:["Decisions and plans","Αποφάσεις και σχέδια"],q:[
+  ["energy_manager","radio","Has an energy manager been appointed?","Έχει οριστεί ενεργειακός υπεύθυνος;","ynd"],
+  ["who_approves","radio","Who approves energy investments?","Ποιος εγκρίνει τις ενεργειακές επενδύσεις;","approve"],
+  ["funding","check","Funding applied for or received","Χρηματοδότηση που ζητήθηκε ή εγκρίθηκε","funding"],
+  ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία","plans2"],
+  ["priorities","check","What matters most? (up to two)","Τι έχει τη μεγαλύτερη σημασία; (έως δύο)",[["cost","Lower cost","Χαμηλότερο κόστος"],["patients","Patient comfort","Άνεση ασθενών"],["air","Air quality and infection control","Ποιότητα αέρα και έλεγχος λοιμώξεων"],["resilience","Resilience to power cuts","Ανθεκτικότητα σε διακοπές"],["emissions","Lower emissions","Λιγότερες εκπομπές"]]],
+  ["loggers","radio","Could we place small temperature loggers in a few wards for one summer?","Θα μπορούσαμε να τοποθετήσουμε μικρά καταγραφικά θερμοκρασίας σε λίγους θαλάμους για ένα καλοκαίρι;","ymn"],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+office:[
+ {h:["The building","Το κτίριο"],q:[
+  ["name","text","Building or organisation reference (optional)","Κωδικός κτιρίου ή φορέα (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["sector","radio","Public or private?","Δημόσιο ή ιδιωτικό;","pubpriv",1],
+  ["role","radio","Your role","Η ιδιότητά σας",[["facility","Facility or technical manager","Υπεύθυνος εγκαταστάσεων ή τεχνικός"],["energy","Energy manager","Ενεργειακός υπεύθυνος"],["owner","Owner or director","Ιδιοκτήτης ή διευθυντής"],["employee","Employee","Εργαζόμενος"],["other","Other","Άλλο"]]],
+  ["tenure","radio","Is the building owned or rented?","Το κτίριο είναι ιδιόκτητο ή μισθωμένο;","tenure"],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["employees","number","People working here","Εργαζόμενοι στο κτίριο"]]],
+  ["@grid2",[["floor_area","number","Floor area (m²), approximately","Εμβαδόν (m²), περίπου"],["renovation_year","number","Last major renovation (year)","Τελευταία μεγάλη ανακαίνιση (έτος)"]]],
+  ["layout","radio","Office layout","Διάταξη γραφείων",[["open","Open-plan","Ανοιχτός χώρος"],["cellular","Individual offices","Ατομικά γραφεία"],["mixed","Mixed","Μικτή"]]],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και ταράτσα;","insul"],
+  ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"],
+  ["shading","check","Shading","Σκίαση","shading"]]},
+ {h:["Use","Χρήση"],q:[
+  ["hours","text","Usual working hours (e.g. 07:30–15:30)","Συνήθεις ώρες εργασίας (π.χ. 07:30–15:30)"],
+  ["days","radio","Days of operation","Ημέρες λειτουργίας","weekdays"],
+  ["remote","radio","On a typical day, how many staff work remotely?","Σε μια συνηθισμένη ημέρα, πόσοι εργάζονται εξ αποστάσεως;",[["0","Nobody","Κανείς"],["lt25","Fewer than a quarter","Λιγότεροι από το ένα τέταρτο"],["25-50","A quarter to a half","Από ένα τέταρτο έως τους μισούς"],["gt50","More than half","Περισσότεροι από τους μισούς"]]],
+  ["public_visits","radio","Is the building open to visitors or the public?","Είναι το κτίριο ανοιχτό σε επισκέπτες ή στο κοινό;","ynd"]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["peak_kw","number","Peak demand shown on the bill (kW), if any","Μέγιστη ζήτηση στον λογαριασμό (kW), αν αναγράφεται"],
+  ["interval_data","radio","Can you export 15-minute or hourly meter data?","Μπορείτε να εξαγάγετε δεδομένα μετρητή 15λέπτου ή ωριαία;","ynd"],
+  ["fuels","check","Other fuels for heating","Άλλα καύσιμα θέρμανσης","fuels"],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]]]},
+ {h:["Systems and control","Συστήματα και έλεγχος"],q:[
+  ["cooling","check","Cooling system","Σύστημα ψύξης","cooling"],
+  ["heating","check","Heating system","Σύστημα θέρμανσης","heating"],
+  ["bms","radio","Building management system (BMS)?","Σύστημα διαχείρισης κτιρίου (BMS);","ynd"],
+  ["local_control","radio","Can employees adjust the temperature in their own space?","Μπορούν οι εργαζόμενοι να ρυθμίσουν τη θερμοκρασία στον χώρο τους;",[["free","Yes, freely","Ναι, ελεύθερα"],["limits","Within limits","Εντός ορίων"],["central","No, it is set centrally","Όχι, ρυθμίζεται κεντρικά"],["dk","Don't know","Δεν γνωρίζω"]]],
+  ["windows_open","radio","Can the windows be opened?","Ανοίγουν τα παράθυρα;","cover"],
+  ["lighting","check","Lighting","Φωτισμός","lighting"],
+  ["@grid2",[["sp_summer","number","Usual cooling setting in summer (°C)","Συνήθης ρύθμιση ψύξης το καλοκαίρι (°C)"],["sp_winter","number","Usual heating setting in winter (°C)","Συνήθης ρύθμιση θέρμανσης τον χειμώνα (°C)"]]],
+  ["rule_27_19","radio","Is the 27 °C summer and 19 °C winter limit for public buildings applied?","Εφαρμόζεται το όριο 27 °C το καλοκαίρι και 19 °C τον χειμώνα για τα δημόσια κτίρια;","rule2719"]]},
+ {h:["Indoor environment","Ποιότητα εσωτερικού περιβάλλοντος"],q:[
+  ["satisfaction","radio","Overall, how satisfied are staff with the indoor environment?","Συνολικά, πόσο ικανοποιημένοι είναι οι εργαζόμενοι με το εσωτερικό περιβάλλον;","rate5"],
+  ["complaints","check","Common complaints","Συχνά παράπονα","complaints"],
+  ["affects_work","radio","Do staff say the indoor environment affects their work?","Αναφέρουν οι εργαζόμενοι ότι το εσωτερικό περιβάλλον επηρεάζει την εργασία τους;","often"],
+  ["worst_rooms","textarea","Which areas are worst, and when?","Ποιοι χώροι είναι χειρότεροι και πότε;"]]},
+ {h:["Decisions, people and automation","Αποφάσεις, άνθρωποι και αυτοματισμοί"],q:[
+  ["who_decides","radio","Who decides temperatures and operating hours?","Ποιος αποφασίζει τις θερμοκρασίες και τις ώρες λειτουργίας;",[["facility","Facility manager","Υπεύθυνος εγκαταστάσεων"],["staff","Each employee","Κάθε εργαζόμενος"],["auto","Building automation","Αυτοματισμοί του κτιρίου"],["owner","Owner or landlord","Ιδιοκτήτης ή εκμισθωτής"],["mixed","It depends","Εξαρτάται"]]],
+  ["conflicts","radio","Disagreements between colleagues about temperature, windows or blinds?","Διαφωνίες μεταξύ συναδέλφων για θερμοκρασία, παράθυρα ή περσίδες;","often"],
+  ["automation","radio","Would staff accept automatic control of blinds, lighting and temperature if they could override it?","Θα δέχονταν οι εργαζόμενοι αυτόματο έλεγχο περσίδων, φωτισμού και θερμοκρασίας, αν μπορούσαν να τον παρακάμψουν;","ymn"],
+  ["energy_manager","radio","Has an energy manager been appointed?","Έχει οριστεί ενεργειακός υπεύθυνος;","ynd"],
+  ["platform","radio","Do you report consumption on the public-sector energy savings platform (publicenergysavings.gov.gr)?","Καταχωρίζετε την κατανάλωση στην πλατφόρμα εξοικονόμησης ενέργειας του Δημοσίου (publicenergysavings.gov.gr);","platform"],
+  ["outage_freq","radio","How often do you have power cuts?","Πόσο συχνά έχετε διακοπές ρεύματος;","outfreq"],
+  ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία","plans2"],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+public:[
+ {h:["The building","Το κτίριο"],intro:["Town halls, citizen service centres, libraries, cultural centres, sports halls, pools, courts and other public or community buildings. Public offices can also use the Office form.","Δημαρχεία, ΚΕΠ, βιβλιοθήκες, πολιτιστικά κέντρα, κλειστά γυμναστήρια, κολυμβητήρια, δικαστήρια και άλλα δημόσια ή κοινοτικά κτίρια. Τα δημόσια γραφεία μπορούν να χρησιμοποιήσουν και τη φόρμα Γραφεία."],q:[
+  ["name","text","Building reference (optional)","Κωδικός ή ονομασία κτιρίου (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["use","radio","Main use","Κύρια χρήση",[["townhall","Town hall or public services","Δημαρχείο ή δημόσιες υπηρεσίες"],["kep","Citizen service centre (KEP)","ΚΕΠ"],["library","Library or cultural centre","Βιβλιοθήκη ή πολιτιστικό κέντρο"],["sports","Sports hall","Κλειστό γυμναστήριο"],["pool","Swimming pool","Κολυμβητήριο"],["museum","Museum or theatre","Μουσείο ή θέατρο"],["court","Court","Δικαστήριο"],["other","Other","Άλλο"]],1],
+  ["owner","radio","Owned by","Ιδιοκτησία",[["municipality","Municipality","Δήμος"],["region","Region","Περιφέρεια"],["state","State","Κράτος"],["church","Church or foundation","Εκκλησία ή ίδρυμα"],["private","Private","Ιδιώτης"]]],
+  ["role","radio","Your role","Η ιδιότητά σας",[["technical","Technical service","Τεχνική υπηρεσία"],["energy","Energy manager","Ενεργειακός υπεύθυνος"],["manager","Building manager","Υπεύθυνος κτιρίου"],["staff","Staff","Προσωπικό"],["other","Other","Άλλο"]]],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["floor_area","number","Floor area (m²), approximately","Εμβαδόν (m²), περίπου"]]],
+  ["listed","radio","Is it a listed (protected) building?","Είναι διατηρητέο κτίριο;","ynd"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και στέγη ή ταράτσα;","insul"],
+  ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"]]},
+ {h:["Use","Χρήση"],q:[
+  ["hours","text","Opening hours","Ώρες λειτουργίας"],
+  ["days","radio","Days of operation","Ημέρες λειτουργίας","weekdays"],
+  ["visitors","radio","Visitors on a typical day","Επισκέπτες σε μια συνηθισμένη ημέρα",[["lt50","Fewer than 50","Λιγότεροι από 50"],["50-200","50–200","50–200"],["200-1000","200–1,000","200–1.000"],["gt1000","More than 1,000","Περισσότεροι από 1.000"]]],
+  ["events","radio","Events with large crowds","Εκδηλώσεις με πολύ κόσμο","often"]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["fuels","check","Fuels for heating or hot water","Καύσιμα για θέρμανση ή ζεστό νερό","fuels"],
+  ["fuel_amount","text","Annual fuel quantity and cost, if known","Ετήσια ποσότητα και κόστος καυσίμου, αν είναι γνωστά"],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]],
+  ["energy_manager","radio","Has an energy manager been appointed?","Έχει οριστεί ενεργειακός υπεύθυνος;","ynd"],
+  ["platform","radio","Do you report consumption on the public-sector energy savings platform (publicenergysavings.gov.gr)?","Καταχωρίζετε την κατανάλωση στην πλατφόρμα εξοικονόμησης ενέργειας του Δημοσίου (publicenergysavings.gov.gr);","platform"]]},
+ {h:["Systems and indoor environment","Συστήματα και εσωτερικό περιβάλλον"],q:[
+  ["heating","check","Heating system","Σύστημα θέρμανσης","heating"],
+  ["cooling","check","Cooling system","Σύστημα ψύξης","cooling"],
+  ["ventilation","radio","Ventilation","Αερισμός","vent"],
+  ["bms","radio","Building management system (BMS)?","Σύστημα διαχείρισης κτιρίου (BMS);","ynd"],
+  ["rule_27_19","radio","Is the 27 °C summer and 19 °C winter limit for public buildings applied?","Εφαρμόζεται το όριο 27 °C το καλοκαίρι και 19 °C τον χειμώνα για τα δημόσια κτίρια;","rule2719"],
+  ["satisfaction","radio","How satisfied are staff and visitors with the indoor environment?","Πόσο ικανοποιημένοι είναι προσωπικό και επισκέπτες με το εσωτερικό περιβάλλον;","rate5"],
+  ["complaints","check","Common complaints","Συχνά παράπονα","complaints"],
+  ["worst_rooms","textarea","Which areas are worst, and when?","Ποιοι χώροι είναι χειρότεροι και πότε;"]]},
+ {h:["Heatwaves and power cuts","Καύσωνες και διακοπές ρεύματος"],q:[
+  ["shelter","radio","Is the building opened as a cooled or heated shelter during heatwaves or cold spells?","Ανοίγει το κτίριο ως κλιματιζόμενος ή θερμαινόμενος χώρος καταφυγής σε καύσωνες ή ψύχος;",[["yes","Yes","Ναι"],["could","It could be","Θα μπορούσε"],["no","No","Όχι"]]],
+  ["shelter_people","number","If yes, how many people can it host?","Αν ναι, πόσα άτομα μπορεί να φιλοξενήσει;"],
+  ["outage_freq","radio","How often do you have power cuts?","Πόσο συχνά έχετε διακοπές ρεύματος;","outfreq"],
+  ["generator","radio","Backup generator?","Εφεδρική γεννήτρια;","ynd"],
+  ["outage_effects","textarea","What stops working or closes during a power cut?","Τι σταματά να λειτουργεί ή κλείνει σε διακοπή ρεύματος;"]]},
+ {h:["Decisions and plans","Αποφάσεις και σχέδια"],q:[
+  ["who_approves","radio","Who approves energy investments?","Ποιος εγκρίνει τις ενεργειακές επενδύσεις;","approve"],
+  ["funding","check","Funding applied for or received","Χρηματοδότηση που ζητήθηκε ή εγκρίθηκε","funding"],
+  ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία","plans2"],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+commerce:[
+ {h:["The business","Η επιχείρηση"],q:[
+  ["name","text","Business reference (optional)","Κωδικός ή ονομασία επιχείρησης (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["business","radio","Type of business","Είδος επιχείρησης",[["shop","Shop","Κατάστημα"],["supermarket","Supermarket","Σούπερ μάρκετ"],["mall","Shopping centre","Εμπορικό κέντρο"],["food","Restaurant or café","Εστιατόριο ή καφετέρια"],["bakery","Bakery or food shop","Αρτοποιείο ή κατάστημα τροφίμων"],["other","Other","Άλλο"]],1],
+  ["role","radio","Your role","Η ιδιότητά σας",[["owner","Owner","Ιδιοκτήτης"],["manager","Manager","Διευθυντής ή υπεύθυνος"],["technical","Technical staff","Τεχνικό προσωπικό"],["other","Other","Άλλο"]]],
+  ["tenure","radio","Are the premises owned or rented?","Ο χώρος είναι ιδιόκτητος ή μισθωμένος;","tenure"],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floor_area","number","Floor area (m²), approximately","Εμβαδόν (m²), περίπου"],["employees","number","Employees","Εργαζόμενοι"]]],
+  ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"],
+  ["shading","check","Shading","Σκίαση","shading"]]},
+ {h:["Use","Χρήση"],q:[
+  ["hours","text","Opening hours","Ώρες λειτουργίας"],
+  ["days","radio","Days open","Ημέρες λειτουργίας","weekdays"],
+  ["season","radio","Operation","Λειτουργία",[["year","Year-round","Όλο τον χρόνο"],["seasonal","Seasonal","Εποχική"]]],
+  ["door_open","radio","Is the entrance door kept open while cooling or heating is on?","Μένει ανοιχτή η είσοδος όταν λειτουργεί ψύξη ή θέρμανση;","often"]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["peak_kw","number","Peak demand shown on the bill (kW), if any","Μέγιστη ζήτηση στον λογαριασμό (kW), αν αναγράφεται"],
+  ["fuels","check","Other fuels","Άλλα καύσιμα","fuels"],
+  ["refrigeration","check","Refrigeration","Ψύξη προϊόντων",[["open","Open display fridges","Ανοιχτά ψυγεία βιτρίνας"],["closed","Display fridges with doors","Ψυγεία βιτρίνας με πόρτες"],["coldroom","Cold rooms or freezers","Ψυκτικοί θάλαμοι ή καταψύκτες"],["none","None","Καμία"]]],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]]]},
+ {h:["Systems and indoor environment","Συστήματα και εσωτερικό περιβάλλον"],q:[
+  ["cooling","check","Cooling system","Σύστημα ψύξης","cooling"],
+  ["heating","check","Heating system","Σύστημα θέρμανσης","heating"],
+  ["lighting","check","Lighting","Φωτισμός","lighting"],
+  ["complaints","check","Common complaints from customers or staff","Συχνά παράπονα πελατών ή προσωπικού","complaints"],
+  ["worst_rooms","text","Which areas are worst, and when?","Ποιοι χώροι είναι χειρότεροι και πότε;"]]},
+ {h:["Power cuts and decisions","Διακοπές ρεύματος και αποφάσεις"],q:[
+  ["outage_freq","radio","How often do you have power cuts?","Πόσο συχνά έχετε διακοπές ρεύματος;","outfreq"],
+  ["outage_dur","radio","How long do they usually last?","Πόσο διαρκούν συνήθως;","outdur"],
+  ["stock_loss","radio","Have you lost refrigerated stock in a power cut?","Έχετε χάσει προϊόντα ψυγείου σε διακοπή ρεύματος;","ynd"],
+  ["generator","radio","Backup generator?","Εφεδρική γεννήτρια;","ynd"],
+  ["who_decides","radio","Who decides on energy investments?","Ποιος αποφασίζει για ενεργειακές επενδύσεις;",[["owner","Owner","Ιδιοκτήτης"],["manager","Manager","Διευθυντής"],["hq","Head office","Κεντρική διοίκηση"],["landlord","Landlord","Εκμισθωτής"]]],
+  ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία","plans2"],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+industry:[
+ {h:["The plant","Η μονάδα"],intro:["Factories, workshops, food processing, olive mills, warehouses and logistics.","Εργοστάσια, βιοτεχνίες, μεταποίηση τροφίμων, ελαιοτριβεία, αποθήκες και εφοδιαστική."],q:[
+  ["name","text","Company or plant reference (optional)","Κωδικός εταιρείας ή μονάδας (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["sector","radio","Sector","Κλάδος",[["food","Food and drink","Τρόφιμα και ποτά"],["agri","Olive mill or agricultural packing","Ελαιοτριβείο ή συσκευαστήριο αγροτικών προϊόντων"],["metal","Metals or machinery","Μέταλλα ή μηχανήματα"],["chem","Chemicals, pharmaceuticals or plastics","Χημικά, φάρμακα ή πλαστικά"],["materials","Building materials","Δομικά υλικά"],["textile","Textiles or paper","Κλωστοϋφαντουργία ή χαρτί"],["logistics","Warehouse, cold store or logistics","Αποθήκη, ψυγείο ή εφοδιαστική"],["other","Other","Άλλο"]],1],
+  ["size","radio","Employees","Εργαζόμενοι",[["micro","Fewer than 10","Λιγότεροι από 10"],["small","10–49","10–49"],["medium","50–249","50–249"],["large","250 or more","250 ή περισσότεροι"]]],
+  ["role","radio","Your role","Η ιδιότητά σας",[["owner","Owner or director","Ιδιοκτήτης ή διευθυντής"],["plant","Plant or production manager","Διευθυντής εργοστασίου ή παραγωγής"],["energy","Energy manager","Ενεργειακός υπεύθυνος"],["technical","Technical staff","Τεχνικό προσωπικό"],["other","Other","Άλλο"]]],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floor_area","number","Floor area (m²)","Εμβαδόν (m²)"],["roof_area","number","Free roof area (m²)","Ελεύθερη επιφάνεια στέγης (m²)"]]],
+  ["roof_type","radio","Roof type","Είδος στέγης",[["sheet","Metal sheet","Μεταλλικό φύλλο (λαμαρίνα)"],["panel","Insulated sandwich panel","Θερμομονωτικό πάνελ"],["concrete","Concrete","Σκυρόδεμα"],["other","Other","Άλλο"]]],
+  ["insulation","radio","Is the production hall insulated?","Είναι θερμομονωμένος ο χώρος παραγωγής;","insul"]]},
+ {h:["Operation","Λειτουργία"],q:[
+  ["shifts","radio","Shifts","Βάρδιες",[["one","One day shift","Μία πρωινή βάρδια"],["two","Two shifts","Δύο βάρδιες"],["three","Three shifts or continuous","Τρεις βάρδιες ή συνεχής λειτουργία"]]],
+  ["season","radio","Production","Παραγωγή",[["year","Even through the year","Σταθερή όλο τον χρόνο"],["seasonal","Seasonal peak","Εποχική αιχμή"]]],
+  ["@grid2",[["peak_from","select","Peak season starts","Η αιχμή αρχίζει τον","months12"],["peak_to","select","Peak season ends","Η αιχμή τελειώνει τον","months12"]]]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["peak_kw","number","Peak demand (kW)","Μέγιστη ζήτηση (kW)"],
+  ["voltage","radio","Grid connection","Σύνδεση στο δίκτυο",[["lv","Low voltage","Χαμηλή τάση"],["mv","Medium voltage","Μέση τάση"],["hv","High voltage","Υψηλή τάση"],["dk","Don't know","Δεν γνωρίζω"]]],
+  ["interval_data","radio","Can you export 15-minute or hourly meter data?","Μπορείτε να εξαγάγετε δεδομένα μετρητή 15λέπτου ή ωριαία;","ynd",0,"This is the most valuable information for the research.","Αυτή είναι η πιο πολύτιμη πληροφορία για την έρευνα."],
+  ["fuels","check","Fuels","Καύσιμα","fuels"],
+  ["fuel_amount","text","Annual fuel quantity and cost, if known","Ετήσια ποσότητα και κόστος καυσίμου, αν είναι γνωστά"],
+  ["energy_share","number","Energy as a share of production costs (%), if known","Ενέργεια ως ποσοστό του κόστους παραγωγής (%), αν είναι γνωστό"]]},
+ {h:["Processes","Διεργασίες"],q:[
+  ["process_heat","radio","Highest process temperature","Υψηλότερη θερμοκρασία διεργασίας",[["none","No process heat","Χωρίς θερμότητα διεργασιών"],["lt100","Below 100 °C","Κάτω από 100 °C"],["100-400","100–400 °C","100–400 °C"],["gt400","Above 400 °C","Πάνω από 400 °C"]]],
+  ["heat_medium","check","How is process heat supplied?","Πώς παρέχεται η θερμότητα διεργασιών;",[["steam","Steam","Ατμός"],["hotwater","Hot water","Ζεστό νερό"],["air","Hot air or ovens","Θερμός αέρας ή φούρνοι"],["direct","Direct-fired furnaces","Κλίβανοι άμεσης καύσης"],["electric","Electric heating","Ηλεκτρική θέρμανση"]]],
+  ["compressed_air","radio","Compressed air?","Πεπιεσμένος αέρας;","ynd"],
+  ["refrigeration","radio","Process cooling or cold storage?","Ψύξη διεργασιών ή ψυκτικοί θάλαμοι;","ynd"],
+  ["waste_heat","radio","Is there waste heat that could be reused?","Υπάρχει απορριπτόμενη θερμότητα που θα μπορούσε να αξιοποιηθεί;",[["recovered","Yes, already recovered","Ναι, ήδη ανακτάται"],["unused","Yes, not used","Ναι, δεν αξιοποιείται"],["no","No","Όχι"],["dk","Don't know","Δεν γνωρίζω"]]]]},
+ {h:["Working conditions","Συνθήκες εργασίας"],q:[
+  ["hall_cooling","check","How is the production hall cooled?","Πώς δροσίζεται ο χώρος παραγωγής;",[["none","Not cooled","Δεν δροσίζεται"],["fans","Fans","Ανεμιστήρες"],["evap","Evaporative coolers","Εξατμιστικοί ψύκτες"],["ac","Air-conditioning","Κλιματισμός"],["spot","Spot cooling at workstations","Τοπική ψύξη σε θέσεις εργασίας"]]],
+  ["hall_temp","radio","On hot summer afternoons, the production hall reaches…","Τα ζεστά καλοκαιρινά απογεύματα, ο χώρος παραγωγής φτάνει…","hall"],
+  ["heat_measures","check","What do you do during heatwaves?","Τι κάνετε στους καύσωνες;",[["hours","Change working hours","Αλλαγή ωραρίου"],["stop","Stop work at midday","Διακοπή εργασιών το μεσημέρι"],["breaks","Extra breaks","Επιπλέον διαλείμματα"],["rest","Water and cool rest areas","Νερό και δροσεροί χώροι ανάπαυσης"],["none","Nothing special","Τίποτα ιδιαίτερο"]]],
+  ["wbgt","radio","Do you measure heat stress (e.g. WBGT)?","Μετράτε τη θερμική καταπόνηση (π.χ. δείκτη WBGT);","ynd"],
+  ["complaints","check","Common complaints from workers","Συχνά παράπονα εργαζομένων","complaints"]]},
+ {h:["Audits, solar and power cuts","Ενεργειακοί έλεγχοι, φωτοβολταϊκά και διακοπές"],q:[
+  ["audit","radio","Energy audit or energy management","Ενεργειακός έλεγχος ή σύστημα ενεργειακής διαχείρισης",[["audit","Energy audit (Law 4342/2015)","Ενεργειακός έλεγχος (ν. 4342/2015)"],["iso","ISO 50001 certified","Πιστοποίηση ISO 50001"],["both","Both","Και τα δύο"],["no","Neither","Κανένα"],["dk","Don't know","Δεν γνωρίζω"]]],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]],
+  ["pv_scheme","radio","Photovoltaic arrangement","Καθεστώς φωτοβολταϊκών",[["self","Self-consumption","Αυτοκατανάλωση"],["netbilling","Net billing","Ενεργειακός συμψηφισμός (net billing)"],["virtual","Virtual net metering","Εικονικός ενεργειακός συμψηφισμός"],["community","Energy community","Ενεργειακή κοινότητα"],["none","None","Κανένα"]]],
+  ["outage_freq","radio","How often do you have power cuts or voltage dips?","Πόσο συχνά έχετε διακοπές ρεύματος ή βυθίσεις τάσης;","outfreq"],
+  ["outage_cost","number","Estimated cost of a one-hour power cut (€)","Εκτιμώμενο κόστος μιας ωριαίας διακοπής ρεύματος (€)"],
+  ["generator","radio","Backup generator or UPS for production?","Εφεδρική γεννήτρια ή UPS για την παραγωγή;","ynd"]]},
+ {h:["Decisions and plans","Αποφάσεις και σχέδια"],q:[
+  ["who_decides","radio","Who decides on energy investments?","Ποιος αποφασίζει για ενεργειακές επενδύσεις;",[["owner","Owner","Ιδιοκτήτης"],["board","Board","Διοικητικό συμβούλιο"],["plant","Plant manager","Διευθυντής εργοστασίου"],["group","Group head office","Κεντρική διοίκηση ομίλου"]]],
+  ["payback","radio","Longest payback you would accept for an energy investment","Μέγιστη αποδεκτή περίοδος αποπληρωμής για ενεργειακή επένδυση",[["lt2","Under 2 years","Κάτω από 2 χρόνια"],["2-4","2–4 years","2–4 χρόνια"],["4-7","4–7 years","4–7 χρόνια"],["gt7","More than 7 years","Πάνω από 7 χρόνια"]]],
+  ["barriers","check","Main barriers","Κύρια εμπόδια",[["cost","Upfront cost","Αρχικό κόστος"],["grid","Grid connection limits","Περιορισμοί σύνδεσης στο δίκτυο"],["permits","Permits","Αδειοδότηση"],["info","Lack of information","Έλλειψη πληροφόρησης"],["space","Roof or space","Στέγη ή διαθέσιμος χώρος"],["none","None","Κανένα"]]],
+  ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία",[["pv","Photovoltaics","Φωτοβολταϊκά"],["battery","Battery","Μπαταρία"],["heatpump","Industrial heat pumps","Βιομηχανικές αντλίες θερμότητας"],["recovery","Waste-heat recovery","Ανάκτηση απορριπτόμενης θερμότητας"],["solarheat","Solar heat for processes","Ηλιακή θερμότητα διεργασιών"],["efficiency","More efficient motors, compressors or lighting","Αποδοτικότεροι κινητήρες, αεροσυμπιεστές ή φωτισμός"],["none","None","Κανένα"]]],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
 ]};
 
 let lang='en', type=null;
@@ -387,7 +711,7 @@ function progress(){ const qs=$$('#sections .q'); let a=0;
   $('#progress i').style.width=(qs.length?100*a/qs.length:0)+'%'; $('#progress span').textContent=`${a} / ${qs.length} ${T[lang].answered}`;}
 let saveT=null;
 function saveDraft(){clearTimeout(saveT); saveT=setTimeout(()=>{store.set('bsq-draft-'+type,collect()); $('#status').textContent=T[lang].saved;},400); progress();}
-function refCode(){const pre={hotel:'H',building:'B',household:'R'}[type]; const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s='';
+function refCode(){const pre={hotel:'H',building:'B',household:'R',school:'S',health:'M',office:'O',public:'P',commerce:'C',industry:'I'}[type]||'X'; const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s='';
   const r=new Uint32Array(6); (window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*4e9)}).getRandomValues(r); r.forEach(v=>s+=a[v%a.length]); return `${pre}-${s.slice(0,3)}-${s.slice(3)}`;}
 function validate(){ let ok=true; $$('#sections .q[data-req]').forEach(q=>{const f=[...q.querySelectorAll('input,select,textarea')];
   const has=f.some(e=>(e.type==='checkbox'||e.type==='radio')?e.checked:e.value.trim()!==''); q.style.outline=has?'':'2px solid var(--warn)'; q.style.outlineOffset='4px'; if(!has)ok=false;}); return ok;}
