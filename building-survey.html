@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Building Energy & Comfort Questionnaire — Greece</title>
+<meta name="description" content="Questionnaire for hotels, apartment buildings and households in Greece: energy use, comfort, power cuts and shared decisions. Part of the Energy Autonomy and Human Well-Being research by Marko Nika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1EF; --panel:#F8FAF9; --ink:#1B2A33; --muted:#5B6B72; --line:#CBD4D2;
+  --sea:#1F5E7A; --sun:#D9961A; --olive:#62763A; --warn:#A5432A;
+  --display:"GFS Didot","Didot","Bodoni 72",Georgia,serif;
+  --ui:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12191D; --panel:#18232A; --ink:#E4ECEA; --muted:#93A4A9; --line:#2C3B42;
+  --sea:#5DA3C2; --sun:#E8AB35; --olive:#9BB167; --warn:#E07A5F; color-scheme:dark;}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--ui)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:16px}
+header h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08}
+header p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.byline{font-size:13px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;padding:7px 12px;cursor:pointer;font-size:14px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.types button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:16px;text-align:left;cursor:pointer}
+.types button b{display:block;font-family:var(--display);font-weight:400;font-size:22px}
+.types button span{font-size:13.5px;color:var(--muted)}
+.types button[aria-pressed="true"]{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea) inset}
+fieldset{border:0;margin:0;padding:0}
+.sec{margin-top:20px}
+.sec h2{font-size:24px;display:flex;gap:10px;align-items:baseline}
+.sec h2 .n{font-family:var(--ui);font-size:13px;color:var(--muted)}
+.sec .intro{color:var(--muted);font-size:14px;margin:4px 0 0}
+.q{margin:16px 0 0}
+.q>label,.q>.lab{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.q .hint{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.req{color:var(--warn)}
+input[type=text],input[type=number],input[type=email],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:76px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px;background:var(--bg)}
+.opts input{accent-color:var(--sea);margin:0}
+.opts label:has(input:checked){border-color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,var(--bg))}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.months{overflow-x:auto}
+.months table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+.months th,.months td{border-bottom:1px solid var(--line);padding:4px}
+.months th{color:var(--muted);font-weight:500;text-align:left}
+.months input{padding:6px;font-size:13.5px}
+.consent{border-left:3px solid var(--sea);padding-left:14px;font-size:14px;color:var(--muted)}
+.consent b{color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14.5px}
+.check input{margin-top:4px;accent-color:var(--sea);width:17px;height:17px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:9px;padding:11px 18px;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:progress}
+.status{font-size:14px;color:var(--muted)}
+.err{color:var(--warn);font-size:13.5px;margin-top:6px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-top:16px;display:none}
+.progress .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--sea);width:0;transition:width .3s}
+.progress span{font-size:13px;color:var(--muted)}
+.done{text-align:center;padding:36px 22px}
+.done h2{font-size:32px}
+.code{display:inline-block;font:600 22px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--bg);border:1px dashed var(--sea);border-radius:10px;padding:12px 18px;margin:14px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--sea)}
+@media (max-width:700px){.types,.grid2,.grid3{grid-template-columns:1fr}header{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 data-t="title"></h1>
+    <p class="byline" data-t="byline"></p>
+    <p data-t="lead"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en">English</button><button data-lang="el">Ελληνικά</button>
+  </div>
+</header>
+
+<section class="card" id="chooser">
+  <h2 data-t="choose"></h2>
+  <div class="types" role="group">
+    <button data-type="hotel"><b data-t="t_hotel"></b><span data-t="t_hotel_d"></span></button>
+    <button data-type="building"><b data-t="t_building"></b><span data-t="t_building_d"></span></button>
+    <button data-type="household"><b data-t="t_household"></b><span data-t="t_household_d"></span></button>
+  </div>
+</section>
+
+<div class="progress" id="progress"><div class="bar"><i></i></div><span></span></div>
+
+<form id="form" novalidate hidden>
+  <div id="sections"></div>
+  <section class="card">
+    <h2 data-t="consent_h"></h2>
+    <div class="consent" id="consentText"></div>
+    <label class="check"><input type="checkbox" id="consent" required><span data-t="consent_ok"></span></label>
+    <div class="q"><label for="email"><span data-t="email_l"></span><span class="hint" data-t="email_h"></span></label><input type="email" id="email" autocomplete="email"></div>
+    <label class="check"><input type="checkbox" id="consentContact"><span data-t="consent_contact"></span></label>
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="actions">
+      <button class="btn" type="submit" id="submit" data-t="submit"></button>
+      <button class="btn ghost" type="button" id="download" data-t="download"></button>
+      <button class="btn ghost" type="button" id="resetBtn" data-t="reset"></button>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="err" id="formErr"></div>
+  </section>
+</form>
+
+<section class="card done" id="done" hidden>
+  <h2 data-t="thanks"></h2>
+  <p data-t="ref_is"></p>
+  <div class="code" id="refCode"></div>
+  <p id="doneNote"></p>
+  <div class="actions" style="justify-content:center">
+    <button class="btn ghost" type="button" id="again" data-t="again"></button>
+    <a class="btn ghost" href="./" data-t="back"></a>
+  </div>
+</section>
+
+<footer>
+  <span data-t="foot"></span> · <a href="greece-autonomy-wellbeing-studio.html" data-t="studio"></a> · <a href="./" data-t="home"></a>
+</footer>
+</div>
+
+<script>
+/* ===================== CONFIGURATION ===================== */
+const CONFIG = {
+  // Paste the Web App URL from Google Apps Script here (see SETUP.md). Leave empty to run in offline mode.
+  ENDPOINT: "",
+  CONTACT_EMAIL: "",          // your contact address shown in the consent text
+  RETENTION_YEAR: 2030        // answers are deleted at the latest by 31 December of this year
+};
+/* ========================================================= */
+
+const T = {
+ en:{title:"Building Energy & Comfort Questionnaire",byline:"Energy Autonomy and Human Well-Being in Greek Buildings · Marko Nika",
+  lead:"Help us understand how Greek hotels, apartment buildings and homes use energy, how comfortable they are, and how decisions about heating, cooling and solar power are made. It takes about 15 minutes. Your answers are anonymous and saved separately for each building.",
+  choose:"Who is answering?",t_hotel:"Hotel",t_hotel_d:"Owner, manager or technical staff of a hotel or tourist accommodation",
+  t_building:"Apartment building",t_building_d:"Administrator of a polykatoikia, for the building and its common systems",
+  t_household:"Household",t_household_d:"A flat or a house: your own home, comfort and bills",
+  consent_h:"Consent and privacy",consent_ok:"I agree that my answers are stored and used for this research, as described above. *",
+  email_l:"Email (optional)",email_h:"Only if you agree to be contacted about sharing meter data or placing a temperature logger.",
+  consent_contact:"I agree to be contacted at this email about this research.",
+  submit:"Submit answers",download:"Download my answers",reset:"Start over",
+  saved:"Draft saved on this device",sending:"Sending…",
+  thanks:"Thank you!",ref_is:"Your reference code:",again:"Fill in another questionnaire",back:"Back to the main page",
+  note_building:"Share this building code with the residents, so their household answers can be linked to your building.",
+  note_default:"Keep this code. You can use it to ask for your answers to be corrected or deleted.",
+  offline:"The online form is not connected yet. Your answers were downloaded as a file; please email it to the researcher.",
+  fail:"Your answers could not be sent. They are still saved on this device; please try again, or download them and email the file.",
+  required:"Please answer the required questions marked with *.",need_consent:"Please give your consent to submit.",
+  foot:"Research by Marko Nika, December 2026",studio:"Autonomy & Well-Being Studio",home:"Energy Systems home",
+  section:"Section",of:"of",answered:"answered",
+  months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  consent_text:(c,y)=>`<p><b>Who:</b> Marko Nika, researcher, is responsible for this data${c?` (contact: <a href="mailto:${c}">${c}</a>)`:''}.</p>
+   <p><b>Why:</b> to study energy use, comfort, resilience during power cuts and shared decision-making in Greek buildings. Results are published only as anonymous, aggregated statistics.</p>
+   <p><b>What:</b> only building-level and household-level information. Please do not enter names of guests, residents or any other person.</p>
+   <p><b>Where:</b> answers are stored in a private spreadsheet accessible only to the researcher, not on this public website.</p>
+   <p><b>How long:</b> until the end of the project, and at the latest until 31 December ${y}.</p>
+   <p><b>Your rights:</b> taking part is voluntary. Using your reference code, you can ask to see, correct or delete your answers at any time.</p>`},
+ el:{title:"Ερωτηματολόγιο Ενέργειας & Άνεσης Κτιρίων",byline:"Ενεργειακή Αυτονομία και Ανθρώπινη Ευημερία στα Ελληνικά Κτίρια · Marko Nika",
+  lead:"Βοηθήστε μας να κατανοήσουμε πώς τα ξενοδοχεία, οι πολυκατοικίες και οι κατοικίες στην Ελλάδα χρησιμοποιούν ενέργεια, πόσο άνετα είναι και πώς λαμβάνονται οι αποφάσεις για θέρμανση, ψύξη και φωτοβολταϊκά. Διαρκεί περίπου 15 λεπτά. Οι απαντήσεις είναι ανώνυμες και αποθηκεύονται χωριστά για κάθε κτίριο.",
+  choose:"Ποιος απαντά;",t_hotel:"Ξενοδοχείο",t_hotel_d:"Ιδιοκτήτης, διευθυντής ή τεχνικό προσωπικό ξενοδοχείου ή τουριστικού καταλύματος",
+  t_building:"Πολυκατοικία",t_building_d:"Διαχειριστής πολυκατοικίας, για το κτίριο και τα κοινόχρηστα συστήματα",
+  t_household:"Νοικοκυριό",t_household_d:"Διαμέρισμα ή μονοκατοικία: το σπίτι σας, η άνεση και οι λογαριασμοί σας",
+  consent_h:"Συναίνεση και προστασία δεδομένων",consent_ok:"Συμφωνώ να αποθηκευτούν και να χρησιμοποιηθούν οι απαντήσεις μου για αυτή την έρευνα, όπως περιγράφεται παραπάνω. *",
+  email_l:"Email (προαιρετικό)",email_h:"Μόνο αν δέχεστε να επικοινωνήσουμε μαζί σας για δεδομένα μετρητή ή για τοποθέτηση καταγραφικού θερμοκρασίας.",
+  consent_contact:"Δέχομαι να επικοινωνήσετε μαζί μου σε αυτό το email για την έρευνα.",
+  submit:"Υποβολή απαντήσεων",download:"Λήψη των απαντήσεών μου",reset:"Από την αρχή",
+  saved:"Το πρόχειρο αποθηκεύτηκε σε αυτή τη συσκευή",sending:"Αποστολή…",
+  thanks:"Σας ευχαριστούμε!",ref_is:"Ο κωδικός αναφοράς σας:",again:"Συμπληρώστε άλλο ερωτηματολόγιο",back:"Επιστροφή στην κεντρική σελίδα",
+  note_building:"Δώστε αυτόν τον κωδικό πολυκατοικίας στους ενοίκους, ώστε οι απαντήσεις των νοικοκυριών να συνδεθούν με το κτίριό σας.",
+  note_default:"Κρατήστε αυτόν τον κωδικό. Με αυτόν μπορείτε να ζητήσετε διόρθωση ή διαγραφή των απαντήσεών σας.",
+  offline:"Η ηλεκτρονική φόρμα δεν έχει συνδεθεί ακόμη. Οι απαντήσεις σας κατέβηκαν ως αρχείο· παρακαλούμε στείλτε το με email στον ερευνητή.",
+  fail:"Οι απαντήσεις σας δεν στάλθηκαν. Παραμένουν αποθηκευμένες σε αυτή τη συσκευή· δοκιμάστε ξανά ή κατεβάστε τις και στείλτε το αρχείο με email.",
+  required:"Παρακαλούμε απαντήστε στις υποχρεωτικές ερωτήσεις με *.",need_consent:"Για την υποβολή απαιτείται η συναίνεσή σας.",
+  foot:"Έρευνα: Marko Nika, Δεκέμβριος 2026",studio:"Εργαλείο Αυτονομίας & Ευημερίας",home:"Αρχική Energy Systems",
+  section:"Ενότητα",of:"από",answered:"απαντήθηκαν",
+  months:["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιούν","Ιούλ","Αύγ","Σεπ","Οκτ","Νοέ","Δεκ"],
+  consent_text:(c,y)=>`<p><b>Ποιος:</b> Υπεύθυνος για τα δεδομένα είναι ο ερευνητής Marko Nika${c?` (επικοινωνία: <a href="mailto:${c}">${c}</a>)`:''}.</p>
+   <p><b>Γιατί:</b> για τη μελέτη της κατανάλωσης ενέργειας, της άνεσης, της ανθεκτικότητας σε διακοπές ρεύματος και της συλλογικής λήψης αποφάσεων στα ελληνικά κτίρια. Τα αποτελέσματα δημοσιεύονται μόνο ως ανώνυμα, συγκεντρωτικά στατιστικά.</p>
+   <p><b>Τι:</b> μόνο στοιχεία για το κτίριο και το νοικοκυριό. Μην αναγράφετε ονόματα επισκεπτών, ενοίκων ή άλλων προσώπων.</p>
+   <p><b>Πού:</b> οι απαντήσεις αποθηκεύονται σε ιδιωτικό υπολογιστικό φύλλο, προσβάσιμο μόνο στον ερευνητή, και όχι σε αυτή τη δημόσια ιστοσελίδα.</p>
+   <p><b>Για πόσο:</b> έως το τέλος του έργου και το αργότερο έως τις 31 Δεκεμβρίου ${y}.</p>
+   <p><b>Τα δικαιώματά σας:</b> η συμμετοχή είναι εθελοντική. Με τον κωδικό αναφοράς σας μπορείτε οποτεδήποτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των απαντήσεών σας.</p>`}
+};
+// option sets  [value, EN, EL]
+const O={
+ ynd:[["yes","Yes","Ναι"],["no","No","Όχι"],["dk","Don't know","Δεν γνωρίζω"]],
+ ymn:[["yes","Yes","Ναι"],["maybe","Maybe","Ίσως"],["no","No","Όχι"]],
+ insul:[["yes","Yes","Ναι"],["partly","Partly","Εν μέρει"],["no","No","Όχι"],["dk","Don't know","Δεν γνωρίζω"]],
+ glazing:[["single","Single","Μονά"],["double","Double","Διπλά"],["triple","Triple","Τριπλά"],["mixed","Mixed","Μικτά"],["dk","Don't know","Δεν γνωρίζω"]],
+ shading:[["shutters","External shutters","Εξωτερικά ρολά/παντζούρια"],["awnings","Awnings","Τέντες"],["balconies","Balconies or overhangs","Μπαλκόνια ή προεξοχές"],["blinds","Internal blinds","Εσωτερικές περσίδες"],["none","None","Καμία"]],
+ cooling:[["split","Split air-conditioners","Κλιματιστικά split"],["vrf","VRF/VRV system","Σύστημα VRF/VRV"],["chiller","Central chiller","Κεντρικός ψύκτης"],["fans","Ceiling or other fans","Ανεμιστήρες"],["none","None","Κανένα"]],
+ heating:[["split","Air-conditioners (heat pump)","Κλιματιστικά (αντλία θερμότητας)"],["hp_water","Heat pump with radiators/floor","Αντλία θερμότητας με καλοριφέρ/ενδοδαπέδια"],["oil","Oil boiler","Λέβητας πετρελαίου"],["gas","Gas boiler","Λέβητας φυσικού αερίου"],["lpg","LPG","Υγραέριο"],["wood","Wood or pellet stove/fireplace","Σόμπα ή τζάκι (ξύλα/πέλλετ)"],["electric","Electric heaters","Ηλεκτρικές θερμάστρες"],["none","None","Καμία"]],
+ fuels:[["oil","Heating oil","Πετρέλαιο θέρμανσης"],["lpg","LPG","Υγραέριο"],["gas","Natural gas","Φυσικό αέριο"],["biomass","Wood or pellets","Ξύλα ή πέλλετ"],["none","None","Κανένα"]],
+ outfreq:[["0","None","Καμία"],["1-2","1–2 per year","1–2 τον χρόνο"],["3-5","3–5 per year","3–5 τον χρόνο"],["6+","More than 5 per year","Περισσότερες από 5 τον χρόνο"]],
+ outdur:[["lt1","Under 1 hour","Κάτω από 1 ώρα"],["1-4","1–4 hours","1–4 ώρες"],["4-12","4–12 hours","4–12 ώρες"],["gt12","Over 12 hours","Πάνω από 12 ώρες"]],
+ often:[["never","Never","Ποτέ"],["sometimes","Sometimes","Μερικές φορές"],["often","Often","Συχνά"]],
+ complaints:[["hot","Too hot","Πολύ ζέστη"],["cold","Too cold","Πολύ κρύο"],["noise","Noise","Θόρυβος"],["light","Poor light or glare","Κακός φωτισμός ή θάμβωση"],["air","Stale air","Μη φρέσκος αέρας"],["damp","Humidity or mould","Υγρασία ή μούχλα"]],
+ months12:[["1","January","Ιανουάριος"],["2","February","Φεβρουάριος"],["3","March","Μάρτιος"],["4","April","Απρίλιος"],["5","May","Μάιος"],["6","June","Ιούνιος"],["7","July","Ιούλιος"],["8","August","Αύγουστος"],["9","September","Σεπτέμβριος"],["10","October","Οκτώβριος"],["11","November","Νοέμβριος"],["12","December","Δεκέμβριος"]],
+ years:[["2026","2026","2026"],["2025","2025","2025"],["2024","2024","2024"]],
+ orient:[["N","North","Βορράς"],["E","East","Ανατολή"],["S","South","Νότος"],["W","West","Δύση"]],
+ rate5:[["1","1 – very dissatisfied","1 – πολύ δυσαρεστημένος"],["2","2","2"],["3","3","3"],["4","4","4"],["5","5 – very satisfied","5 – πολύ ικανοποιημένος"]],
+ fair:[["yes","Fair","Δίκαιος"],["partly","Partly fair","Εν μέρει δίκαιος"],["no","Unfair","Άδικος"],["na","Not applicable","Δεν ισχύει"]],
+ consult:[["meeting","General assembly meeting","Γενική συνέλευση"],["app","App or online vote","Εφαρμογή ή ηλεκτρονική ψηφοφορία"],["delegate","Through the administrator","Μέσω του διαχειριστή"],["email","Email or messages","Email ή μηνύματα"]]
+};
+// question schema: [id, type, EN label, EL label, options|extra, required, ENhint, ELhint]
+const S={
+hotel:[
+ {h:["The building","Το κτίριο"],q:[
+  ["name","text","Hotel name or internal reference (optional)","Όνομα ξενοδοχείου ή εσωτερικός κωδικός (προαιρετικό)",null,0,"Used only to keep your answers separate; never published.","Χρησιμοποιείται μόνο για τον διαχωρισμό των απαντήσεων· δεν δημοσιεύεται."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1,"For example: Corfu town, Kassiopi.","Για παράδειγμα: Κέρκυρα πόλη, Κασσιόπη."],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["rooms","number","Rooms","Δωμάτια"]]],
+  ["@grid2",[["floor_area","number","Approximate floor area (m²)","Περίπου εμβαδόν (m²)"],["renovation_year","number","Last major renovation (year)","Τελευταία μεγάλη ανακαίνιση (έτος)"]]],
+  ["renovation","text","What was renovated?","Τι ανακαινίστηκε;"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και δώμα;","insul"],
+  ["glazing","radio","Window glazing","Υαλοπίνακες","glazing"],
+  ["shading","check","Shading","Σκίαση","shading"]]},
+ {h:["Energy use","Κατανάλωση ενέργειας"],intro:["Copy the figures from your electricity bills for the most recent full year.","Αντιγράψτε τα στοιχεία από τους λογαριασμούς ρεύματος του πιο πρόσφατου πλήρους έτους."],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month","Ηλεκτρική ενέργεια ανά μήνα",["kWh","€"]],
+  ["peak_kw","number","Peak demand shown on the bill (kW), if any","Μέγιστη ζήτηση στον λογαριασμό (kW), αν αναγράφεται"],
+  ["interval_data","radio","Can you export 15-minute or hourly data from your smart meter or supplier account?","Μπορείτε να εξαγάγετε δεδομένα 15λέπτου ή ωριαία από τον έξυπνο μετρητή ή τον λογαριασμό του παρόχου;","ynd",0,"This is the most valuable information for the research.","Αυτή είναι η πιο πολύτιμη πληροφορία για την έρευνα."],
+  ["fuels","check","Other fuels for heating or hot water","Άλλα καύσιμα για θέρμανση ή ζεστό νερό","fuels"],
+  ["fuel_amount","text","Annual fuel quantity and cost, if known","Ετήσια ποσότητα και κόστος καυσίμου, αν είναι γνωστά"],
+  ["solar_thermal","radio","Solar water heaters?","Ηλιακοί θερμοσίφωνες;","ynd"],
+  ["@grid2",[["pv_kwp","number","Photovoltaics installed (kWp), if any","Εγκατεστημένα φωτοβολταϊκά (kWp), αν υπάρχουν"],["battery_kwh","number","Battery storage (kWh), if any","Μπαταρία αποθήκευσης (kWh), αν υπάρχει"]]]]},
+ {h:["Systems and control","Συστήματα και έλεγχος"],q:[
+  ["cooling","check","Cooling system","Σύστημα ψύξης","cooling"],
+  ["heating","check","Heating system","Σύστημα θέρμανσης","heating"],
+  ["keycard","radio","Key-card switches in rooms?","Διακόπτες με κάρτα στα δωμάτια;","ynd"],
+  ["bms","radio","Building management system (BMS)?","Σύστημα διαχείρισης κτιρίου (BMS);","ynd"],
+  ["temp_limits","radio","Does management limit the temperatures guests can set?","Περιορίζει η διεύθυνση τις θερμοκρασίες που μπορούν να ρυθμίσουν οι επισκέπτες;","ynd"],
+  ["temp_limit_values","text","If yes, which limits? (e.g. cooling not below 22 °C)","Αν ναι, ποια όρια; (π.χ. ψύξη όχι κάτω από 22 °C)"]]},
+ {h:["Occupancy","Πληρότητα"],q:[
+  ["season","radio","Operation","Λειτουργία",[["year","Year-round","Όλο τον χρόνο"],["seasonal","Seasonal","Εποχική"]]],
+  ["@grid2",[["open_from","select","Opens in","Ανοίγει τον","months12"],["open_to","select","Closes in","Κλείνει τον","months12"]]],
+  ["occupancy","months","Average occupancy per month (%)","Μέση πληρότητα ανά μήνα (%)",["%"]]]},
+ {h:["Comfort","Άνεση"],q:[
+  ["complaints","check","Common guest complaints","Συχνά παράπονα επισκεπτών","complaints"],
+  ["worst_rooms","textarea","Which rooms or floors are the least comfortable, and when?","Ποια δωμάτια ή όροφοι είναι λιγότερο άνετα και πότε;"],
+  ["loggers","radio","Could we place two or three small temperature loggers in rooms for one summer?","Θα μπορούσαμε να τοποθετήσουμε δύο ή τρία μικρά καταγραφικά θερμοκρασίας σε δωμάτια για ένα καλοκαίρι;","ymn"]]},
+ {h:["Power cuts","Διακοπές ρεύματος"],q:[
+  ["outage_freq","radio","How often do you have power cuts?","Πόσο συχνά έχετε διακοπές ρεύματος;","outfreq"],
+  ["outage_dur","radio","How long do they usually last?","Πόσο διαρκούν συνήθως;","outdur"],
+  ["generator","radio","Backup generator?","Εφεδρική γεννήτρια;","ynd"],
+  ["outage_failed","check","What stops working during a power cut?","Τι σταματά να λειτουργεί σε διακοπή ρεύματος;",[["lifts","Lifts","Ανελκυστήρες"],["pumps","Water pumps","Αντλίες νερού"],["cooling","Cooling","Ψύξη"],["kitchen","Kitchen","Κουζίνα"],["lighting","Lighting","Φωτισμός"],["it","Reception and IT","Υποδοχή και πληροφορική"]]]]},
+ {h:["Decision-making","Λήψη αποφάσεων"],q:[
+  ["who_decides","radio","Who decides room temperatures?","Ποιος αποφασίζει τις θερμοκρασίες των δωματίων;",[["guests","Guests, freely","Οι επισκέπτες, ελεύθερα"],["limits","Guests, within limits","Οι επισκέπτες, εντός ορίων"],["management","Management","Η διεύθυνση"],["mixed","It depends","Εξαρτάται"]]],
+  ["conflicts","textarea","How do staff handle conflicts, for example a guest who wants 18 °C in August?","Πώς χειρίζεται το προσωπικό τις διαφωνίες, π.χ. επισκέπτη που θέλει 18 °C τον Αύγουστο;"],
+  ["eco_reward","radio","Would you let guests choose eco-options for a small reward, as with towel reuse?","Θα δίνατε στους επισκέπτες επιλογές εξοικονόμησης με μια μικρή ανταμοιβή, όπως με την επαναχρησιμοποίηση πετσετών;","ymn"],
+  ["show_info","radio","Would you show guests real-time energy or comfort information?","Θα δείχνατε στους επισκέπτες πληροφορίες ενέργειας ή άνεσης σε πραγματικό χρόνο;","ymn"]]},
+ {h:["Plans and priorities","Σχέδια και προτεραιότητες"],q:[
+  ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία",[["pv","Photovoltaics","Φωτοβολταϊκά"],["battery","Battery","Μπαταρία"],["heatpump","Heat pumps","Αντλίες θερμότητας"],["renovation","Energy renovation","Ενεργειακή αναβάθμιση"],["none","None","Κανένα"]]],
+  ["priorities","check","What matters most? (up to two)","Τι έχει τη μεγαλύτερη σημασία; (έως δύο)",[["cost","Lower cost","Χαμηλότερο κόστος"],["comfort","Guest comfort","Άνεση επισκεπτών"],["label","Sustainability labels","Πιστοποιήσεις βιωσιμότητας"],["resilience","Resilience to power cuts","Ανθεκτικότητα σε διακοπές"]]],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+building:[
+ {h:["The building","Το κτίριο"],q:[
+  ["name","text","Building reference (optional)","Κωδικός ή ονομασία κτιρίου (προαιρετικό)",null,0,"Please do not enter the street address.","Παρακαλούμε μην αναγράφετε τη διεύθυνση."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["@grid3",[["year_built","number","Year built","Έτος κατασκευής"],["floors","number","Floors","Όροφοι"],["flats","number","Number of flats","Αριθμός διαμερισμάτων"]]],
+  ["renovation","text","Renovations (year and what was done)","Ανακαινίσεις (έτος και τι έγινε)"],
+  ["insulation","radio","Are the walls and roof insulated?","Υπάρχει θερμομόνωση σε τοίχους και δώμα;","insul"],
+  ["glazing","radio","Window glazing (most flats)","Υαλοπίνακες (στα περισσότερα διαμερίσματα)","glazing"],
+  ["shading","check","Shading","Σκίαση","shading"]]},
+ {h:["Heating","Θέρμανση"],q:[
+  ["heating_type","radio","Main heating system","Κύριο σύστημα θέρμανσης",[["central_oil","Central oil boiler","Κεντρικός λέβητας πετρελαίου"],["central_gas","Central gas boiler","Κεντρικός λέβητας φυσικού αερίου"],["individual","Individual systems in each flat","Αυτόνομα συστήματα ανά διαμέρισμα"],["other","Other","Άλλο"]]],
+  ["hours_decided","radio","Who decides the heating hours?","Ποιος αποφασίζει τις ώρες θέρμανσης;",[["assembly","General assembly","Γενική συνέλευση"],["admin","Administrator","Διαχειριστής"],["autonomous","Each flat (autonomous system)","Κάθε διαμέρισμα (αυτονομία)"],["other","Other","Άλλο"]]],
+  ["heating_hours","text","Typical heating hours (e.g. 06:00–09:00 and 17:00–23:00)","Συνήθεις ώρες θέρμανσης (π.χ. 06:00–09:00 και 17:00–23:00)"],
+  ["cost_split","radio","How is the heating bill split?","Πώς επιμερίζεται το κόστος θέρμανσης;",[["shares","By co-ownership shares (thousandths)","Με χιλιοστά"],["meters","By heat meters","Με θερμιδομετρητές/ωρομετρητές"],["mix","A mix of both","Συνδυασμός"],["other","Other","Άλλο"]]],
+  ["disputes","radio","Are there disagreements about heating or its cost?","Υπάρχουν διαφωνίες για τη θέρμανση ή το κόστος της;","often"]]},
+ {h:["Common electricity","Κοινόχρηστο ρεύμα"],intro:["Figures from the common-areas electricity bill (lift, stair lighting, pumps).","Στοιχεία από τον λογαριασμό ρεύματος των κοινόχρηστων (ανελκυστήρας, φωτισμός κλιμακοστασίου, αντλίες)."],q:[
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["common_elec","months","Common electricity per month","Κοινόχρηστο ρεύμα ανά μήνα",["kWh","€"]],
+  ["common_systems","check","Common systems","Κοινόχρηστα συστήματα",[["lift","Lift","Ανελκυστήρας"],["pumps","Water pumps","Αντλίες νερού"],["lighting","Stair lighting","Φωτισμός κλιμακοστασίου"],["entry","Entry phone or door","Θυροτηλέφωνο ή πόρτα"]]]]},
+ {h:["Roof and solar","Δώμα και φωτοβολταϊκά"],q:[
+  ["roof_area","number","Free roof area (m²), approximately","Ελεύθερη επιφάνεια δώματος (m²), περίπου"],
+  ["solar_water","radio","Solar water heaters on the roof","Ηλιακοί θερμοσίφωνες στο δώμα",[["all","All flats","Όλα τα διαμερίσματα"],["some","Some flats","Ορισμένα"],["none","None","Κανένας"]]],
+  ["pv_interest","radio","Interest in a shared photovoltaic system for the building?","Ενδιαφέρον για κοινό φωτοβολταϊκό σύστημα στην πολυκατοικία;","ymn"],
+  ["majority_feasible","radio","Would a 51% majority of co-owners approve it?","Θα το ενέκρινε πλειοψηφία 51% των συνιδιοκτητών;","ymn"]]},
+ {h:["Power cuts","Διακοπές ρεύματος"],q:[
+  ["outage_freq","radio","How often are there power cuts?","Πόσο συχνά υπάρχουν διακοπές ρεύματος;","outfreq"],
+  ["outage_failed","check","What stops working?","Τι σταματά να λειτουργεί;",[["lift","Lift","Ανελκυστήρας"],["pumps","Water pumps (no water upstairs)","Αντλίες (χωρίς νερό στους ορόφους)"],["entry","Entry phone or door","Θυροτηλέφωνο ή πόρτα"],["lighting","Stair lighting","Φωτισμός κλιμακοστασίου"]]],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+],
+household:[
+ {h:["Your home","Το σπίτι σας"],q:[
+  ["building_code","text","Building code (if your administrator gave you one)","Κωδικός πολυκατοικίας (αν σας τον έδωσε ο διαχειριστής)",null,0,"Links your answers to your building without revealing who you are.","Συνδέει τις απαντήσεις σας με το κτίριο χωρίς να αποκαλύπτει ποιος είστε."],
+  ["location","text","Area or municipality","Περιοχή ή δήμος",null,1],
+  ["home_type","radio","Type of home","Τύπος κατοικίας",[["flat","Flat in an apartment building","Διαμέρισμα σε πολυκατοικία"],["house","Detached or semi-detached house","Μονοκατοικία ή διπλοκατοικία"],["other","Other","Άλλο"]],1],
+  ["@grid3",[["floor","number","Floor (0 = ground)","Όροφος (0 = ισόγειο)"],["area","number","Area (m²)","Εμβαδόν (m²)"],["occupants","number","People living here","Άτομα που ζουν εδώ"]]],
+  ["orientation","check","Main windows face","Τα κύρια παράθυρα βλέπουν","orient"],
+  ["hours_home","radio","When is someone usually at home?","Πότε είναι συνήθως κάποιος στο σπίτι;",[["day","Most of the day","Το μεγαλύτερο μέρος της ημέρας"],["evening","Evenings and weekends","Βράδια και Σαββατοκύριακα"],["varies","It varies","Ποικίλλει"]]]]},
+ {h:["Energy","Ενέργεια"],q:[
+  ["cooling","check","Cooling","Ψύξη","cooling"],
+  ["heating","check","Heating","Θέρμανση","heating"],
+  ["@grid2",[["sp_summer","number","Usual cooling setting in summer (°C)","Συνήθης ρύθμιση ψύξης το καλοκαίρι (°C)"],["sp_winter","number","Usual heating setting in winter (°C)","Συνήθης ρύθμιση θέρμανσης τον χειμώνα (°C)"]]],
+  ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
+  ["elec","months","Electricity per month (from your bills, if available)","Ρεύμα ανά μήνα (από τους λογαριασμούς σας, αν υπάρχουν)",["kWh","€"]]]},
+ {h:["Comfort","Άνεση"],q:[
+  ["summer","radio","In summer, your home is…","Το καλοκαίρι, το σπίτι σας είναι…",[["ok","Comfortable","Άνετο"],["sometimes","Sometimes too hot","Μερικές φορές πολύ ζεστό"],["often","Often too hot","Συχνά πολύ ζεστό"]]],
+  ["winter","radio","In winter, your home is…","Τον χειμώνα, το σπίτι σας είναι…",[["ok","Comfortable","Άνετο"],["sometimes","Sometimes too cold","Μερικές φορές πολύ κρύο"],["often","Often too cold","Συχνά πολύ κρύο"]]],
+  ["issues","check","Other problems","Άλλα προβλήματα",[["air","Stale air","Μη φρέσκος αέρας"],["noise","Noise","Θόρυβος"],["damp","Humidity or mould","Υγρασία ή μούχλα"],["light","Poor daylight","Λίγο φυσικό φως"]]],
+  ["worst_rooms","text","Which rooms are worst, and when?","Ποια δωμάτια είναι χειρότερα και πότε;"]]},
+ {h:["Heatwaves and power cuts","Καύσωνες και διακοπές ρεύματος"],q:[
+  ["heatwave_temp","radio","During the last heatwave, how hot did it get indoors?","Στον τελευταίο καύσωνα, πόση ζέστη έκανε μέσα στο σπίτι;",[["lt28","Below 28 °C","Κάτω από 28 °C"],["28-32","28–32 °C","28–32 °C"],["gt32","Above 32 °C","Πάνω από 32 °C"],["dk","Don't know","Δεν γνωρίζω"]]],
+  ["outage_freq","radio","How often do you have power cuts?","Πόσο συχνά έχετε διακοπές ρεύματος;","outfreq"],
+  ["outage_actions","textarea","What did you do during the last power cut or heatwave?","Τι κάνατε στην τελευταία διακοπή ρεύματος ή καύσωνα;"]]},
+ {h:["Affordability","Οικονομική δυνατότητα"],q:[
+  ["bills_difficulty","radio","Do you have difficulty paying energy bills?","Δυσκολεύεστε να πληρώσετε τους λογαριασμούς ενέργειας;","often"],
+  ["keep_warm","radio","Can you keep your home warm enough in winter?","Μπορείτε να διατηρείτε το σπίτι αρκετά ζεστό τον χειμώνα;","ynd"],
+  ["keep_cool","radio","Can you keep your home cool enough in summer?","Μπορείτε να διατηρείτε το σπίτι αρκετά δροσερό το καλοκαίρι;","ynd"]]},
+ {h:["Shared decisions","Κοινές αποφάσεις"],intro:["For flats in apartment buildings. Skip if you live in a house.","Για διαμερίσματα σε πολυκατοικία. Παραλείψτε αν μένετε σε μονοκατοικία."],q:[
+  ["hours_satisfaction","radio","How satisfied are you with how heating hours are decided?","Πόσο ικανοποιημένοι είστε με τον τρόπο που αποφασίζονται οι ώρες θέρμανσης;","rate5"],
+  ["split_fair","radio","Is the way the heating cost is split…","Ο επιμερισμός του κόστους θέρμανσης είναι…","fair"],
+  ["pv_join","radio","Would you join a shared photovoltaic system for the building?","Θα συμμετείχατε σε κοινό φωτοβολταϊκό σύστημα της πολυκατοικίας;","ymn"],
+  ["consult","check","How would you like to vote or be consulted?","Πώς θα θέλατε να ψηφίζετε ή να σας ζητείται η γνώμη;","consult"]]},
+ {h:["Taking part further","Περαιτέρω συμμετοχή"],q:[
+  ["logger","radio","Could we place a small temperature logger in your home for one summer?","Θα μπορούσαμε να τοποθετήσουμε ένα μικρό καταγραφικό θερμοκρασίας στο σπίτι σας για ένα καλοκαίρι;","ymn"],
+  ["comments","textarea","Anything else you would like to tell us?","Κάτι άλλο που θα θέλατε να μας πείτε;"]]}
+]};
+
+let lang='en', type=null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+try{const l=localStorage.getItem('bsq-lang'); if(l)lang=l; else if((navigator.language||'').startsWith('el'))lang='el';}catch(e){}
+const L=i=>lang==='el'?2:1;
+function opts(o){return typeof o==='string'?O[o]:o;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function field(q){
+  if(q[0]==='@grid2'||q[0]==='@grid3'){return `<div class="${q[0].slice(1)}">${q[1].map(field).join('')}</div>`;}
+  const [id,t,en,el,o,req,hen,hel]=q; const lab=lang==='el'?el:en, hint=lang==='el'?hel:hen;
+  const star=req?' <span class="req">*</span>':''; const h=hint?`<span class="hint">${esc(hint)}</span>`:'';
+  const rq=req?' data-req="1"':'';
+  if(t==='text'||t==='number'){return `<div class="q"${rq}><label for="f_${id}">${esc(lab)}${star}${h}</label><input type="${t}" id="f_${id}" name="${id}"${t==='number'?' inputmode="decimal" min="0" step="any"':''}></div>`;}
+  if(t==='textarea'){return `<div class="q"${rq}><label for="f_${id}">${esc(lab)}${star}${h}</label><textarea id="f_${id}" name="${id}" maxlength="2000"></textarea></div>`;}
+  if(t==='select'){return `<div class="q"${rq}><label for="f_${id}">${esc(lab)}${star}${h}</label><select id="f_${id}" name="${id}"><option value=""></option>${opts(o).map(x=>`<option value="${x[0]}">${esc(x[L()])}</option>`).join('')}</select></div>`;}
+  if(t==='radio'||t==='check'){const it=t==='radio'?'radio':'checkbox';
+    return `<div class="q"${rq} role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}${star}${h}</span><div class="opts">${opts(o).map(x=>`<label><input type="${it}" name="${id}" value="${x[0]}">${esc(x[L()])}</label>`).join('')}</div></div>`;}
+  if(t==='months'){const M=T[lang].months, units=o;
+    return `<div class="q"><span class="lab">${esc(lab)}${h}</span><div class="months"><table><tr><th></th>${M.map(m=>`<th>${m}</th>`).join('')}</tr>${units.map(u=>`<tr><th>${u}</th>${M.map((m,i)=>`<td><input type="number" min="0" step="any" inputmode="decimal" name="${id}_${u==='€'?'eur':u==='%'?'pct':u.toLowerCase()}_${String(i+1).padStart(2,'0')}" aria-label="${esc(lab)} ${u} ${m}"></td>`).join('')}</tr>`).join('')}</table></div></div>`;}
+  return '';
+}
+function render(){
+  document.documentElement.lang=lang;
+  $$('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t]; if(typeof v==='string')e.textContent=v;});
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  $$('.types button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
+  $('#consentText').innerHTML=T[lang].consent_text(CONFIG.CONTACT_EMAIL,CONFIG.RETENTION_YEAR);
+  if(type){const data=$('#sections').children.length?collect():null; const secs=S[type];
+    $('#sections').innerHTML=secs.map((s,i)=>`<section class="card sec" data-sec="${i}"><h2><span class="n">${T[lang].section} ${i+1} ${T[lang].of} ${secs.length}</span>${esc(s.h[lang==='el'?1:0])}</h2>${s.intro?`<p class="intro">${esc(s.intro[lang==='el'?1:0])}</p>`:''}${s.q.map(field).join('')}</section>`).join('');
+    restore(data||store.get('bsq-draft-'+type)); $('#form').hidden=false; $('#progress').style.display='block'; progress();}
+}
+function collect(){ if(!type||$('#form').hidden&&!$('#sections').children.length)return null;
+  const d={}; $$('#sections input, #sections select, #sections textarea').forEach(e=>{
+    if(e.type==='checkbox'){if(e.checked)(d[e.name]=d[e.name]||[]).push(e.value);}
+    else if(e.type==='radio'){if(e.checked)d[e.name]=e.value;}
+    else if(e.value!=='')d[e.name]=e.value;});
+  return d;}
+function restore(d){ if(!d)return;
+  $$('#sections input, #sections select, #sections textarea').forEach(e=>{const v=d[e.name]; if(v==null)return;
+    if(e.type==='checkbox')e.checked=Array.isArray(v)&&v.includes(e.value); else if(e.type==='radio')e.checked=(v===e.value); else e.value=v;});}
+function progress(){ const qs=$$('#sections .q'); let a=0;
+  qs.forEach(q=>{const f=[...q.querySelectorAll('input,select,textarea')]; if(f.some(e=>(e.type==='checkbox'||e.type==='radio')?e.checked:e.value!==''))a++;});
+  $('#progress i').style.width=(qs.length?100*a/qs.length:0)+'%'; $('#progress span').textContent=`${a} / ${qs.length} ${T[lang].answered}`;}
+let saveT=null;
+function saveDraft(){clearTimeout(saveT); saveT=setTimeout(()=>{store.set('bsq-draft-'+type,collect()); $('#status').textContent=T[lang].saved;},400); progress();}
+function refCode(){const pre={hotel:'H',building:'B',household:'R'}[type]; const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s='';
+  const r=new Uint32Array(6); (window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*4e9)}).getRandomValues(r); r.forEach(v=>s+=a[v%a.length]); return `${pre}-${s.slice(0,3)}-${s.slice(3)}`;}
+function validate(){ let ok=true; $$('#sections .q[data-req]').forEach(q=>{const f=[...q.querySelectorAll('input,select,textarea')];
+  const has=f.some(e=>(e.type==='checkbox'||e.type==='radio')?e.checked:e.value.trim()!==''); q.style.outline=has?'':'2px solid var(--warn)'; q.style.outlineOffset='4px'; if(!has)ok=false;}); return ok;}
+function payload(){return {type,ref:refCode(),lang,submitted_at:new Date().toISOString(),answers:collect(),
+  consent:true,contact_consent:$('#consentContact').checked,email:$('#consentContact').checked?$('#email').value.trim():'',
+  hp:$('#website').value,page:location.href.split('#')[0]};}
+function download(p){const b=new Blob([JSON.stringify(p,null,2)],{type:'application/json'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download=`questionnaire-${p.type}-${p.ref}.json`; document.body.appendChild(a); a.click(); a.remove();}
+async function send(p){
+  const body=JSON.stringify(p);
+  try{const r=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow'});
+    const j=await r.json().catch(()=>null); if(j&&j.ok)return j; if(j&&j.error)throw new Error('server:'+j.error); return {ok:true};}
+  catch(e){ // fall back to an opaque request (the response cannot be read, but the row is stored)
+    if(String(e.message||'').startsWith('server:'))throw e;
+    await fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}); return {ok:true,opaque:true};}
+}
+function finish(p,offline){
+  store.del('bsq-draft-'+type); $('#submit').disabled=false; $('#status').textContent=''; $('#formErr').textContent=''; $('#form').hidden=true; $('#chooser').hidden=true; $('#progress').style.display='none';
+  $('#refCode').textContent=p.ref; $('#doneNote').textContent=offline?T[lang].offline:(type==='building'?T[lang].note_building:T[lang].note_default);
+  $('#done').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+}
+// events
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{const d=collect(); lang=b.dataset.lang; try{localStorage.setItem('bsq-lang',lang);}catch(e){} render(); if(d)restore(d); progress();}));
+$$('.types button').forEach(b=>b.addEventListener('click',()=>{ if(type&&type!==b.dataset.type)store.set('bsq-draft-'+type,collect()); type=b.dataset.type; $('#sections').innerHTML=''; render(); $('#sections').scrollIntoView({behavior:'smooth'});}));
+$('#form').addEventListener('input',saveDraft); $('#form').addEventListener('change',saveDraft);
+$("#resetBtn").addEventListener('click',()=>{store.del('bsq-draft-'+type); $('#form').reset(); $('#status').textContent=''; progress();});
+$('#download').addEventListener('click',()=>download(payload()));
+$('#again').addEventListener('click',()=>{type=null; $('#done').hidden=true; $('#chooser').hidden=false; $('#form').hidden=true; $('#sections').innerHTML=''; $('#form').reset(); render(); window.scrollTo({top:0});});
+$('#form').addEventListener('submit',async ev=>{ev.preventDefault(); $('#formErr').textContent='';
+  if(!validate()){$('#formErr').textContent=T[lang].required; $('.q[data-req][style*="warn"]')?.scrollIntoView({behavior:'smooth',block:'center'}); return;}
+  if(!$('#consent').checked){$('#formErr').textContent=T[lang].need_consent; return;}
+  const p=payload();
+  if(!CONFIG.ENDPOINT){download(p); finish(p,true); return;}
+  const btn=$('#submit'); btn.disabled=true; $('#status').textContent=T[lang].sending;
+  try{const r=await send(p); if(r&&r.ref)p.ref=r.ref; finish(p,false);}
+  catch(e){$('#formErr').textContent=T[lang].fail; btn.disabled=false; $('#status').textContent='';}
+});
+render();
+</script>
+</body>
+</html>
