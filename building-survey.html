@@ -178,7 +178,7 @@ const T = {
    <p><b>Where:</b> answers are stored in a private spreadsheet accessible only to the researcher, not on this public website.</p>
    <p><b>How long:</b> until the end of the project, and at the latest until 31 December ${y}.</p>
    <p><b>Your rights:</b> taking part is voluntary. Using your reference code, you can ask to see, correct or delete your answers at any time.</p>`},
- el:{title:"Ερωτηματολόγιο Ενέργειας & Άνεσης Κτιρίων",byline:"Ενεργειακή Αυτονομία και Ανθρώπινη Ευημερία στα Ελληνικά Κτίρια · Marko Nika",
+ el:{title:"Ερωτηματολόγιο Ενέργειας & Ποιότητας Εσωτερικού Περιβάλλοντος Κτιρίων",byline:"Ενεργειακή Αυτονομία και Ανθρώπινη Ευημερία στα Ελληνικά Κτίρια · Marko Nika",
   lead:"Βοηθήστε μας να κατανοήσουμε πώς τα ξενοδοχεία, οι πολυκατοικίες και οι κατοικίες στην Ελλάδα χρησιμοποιούν ενέργεια, πόσο άνετα είναι και πώς λαμβάνονται οι αποφάσεις για θέρμανση, ψύξη και φωτοβολταϊκά. Διαρκεί περίπου 15 λεπτά. Οι απαντήσεις είναι ανώνυμες και αποθηκεύονται χωριστά για κάθε κτίριο.",
   choose:"Ποιος απαντά;",t_hotel:"Ξενοδοχείο",t_hotel_d:"Ιδιοκτήτης, διευθυντής ή τεχνικό προσωπικό ξενοδοχείου ή τουριστικού καταλύματος",
   t_building:"Πολυκατοικία",t_building_d:"Διαχειριστής πολυκατοικίας, για το κτίριο και τα κοινόχρηστα συστήματα",
@@ -198,7 +198,7 @@ const T = {
   section:"Ενότητα",of:"από",answered:"απαντήθηκαν",
   months:["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιούν","Ιούλ","Αύγ","Σεπ","Οκτ","Νοέ","Δεκ"],
   consent_text:(c,y)=>`<p><b>Ποιος:</b> Υπεύθυνος για τα δεδομένα είναι ο ερευνητής Marko Nika${c?` (επικοινωνία: <a href="mailto:${c}">${c}</a>)`:''}.</p>
-   <p><b>Γιατί:</b> για τη μελέτη της κατανάλωσης ενέργειας, της άνεσης, της ανθεκτικότητας σε διακοπές ρεύματος και της συλλογικής λήψης αποφάσεων στα ελληνικά κτίρια. Τα αποτελέσματα δημοσιεύονται μόνο ως ανώνυμα, συγκεντρωτικά στατιστικά.</p>
+   <p><b>Γιατί:</b> για τη μελέτη της κατανάλωσης ενέργειας, της ποιότητας του εσωτερικού περιβάλλοντος, της ανθεκτικότητας σε διακοπές ρεύματος και της συλλογικής λήψης αποφάσεων στα ελληνικά κτίρια. Τα αποτελέσματα δημοσιεύονται μόνο ως ανώνυμα, συγκεντρωτικά στατιστικά.</p>
    <p><b>Τι:</b> μόνο στοιχεία για το κτίριο και το νοικοκυριό. Μην αναγράφετε ονόματα επισκεπτών, ενοίκων ή άλλων προσώπων.</p>
    <p><b>Πού:</b> οι απαντήσεις αποθηκεύονται σε ιδιωτικό υπολογιστικό φύλλο, προσβάσιμο μόνο στον ερευνητή, και όχι σε αυτή τη δημόσια ιστοσελίδα.</p>
    <p><b>Για πόσο:</b> έως το τέλος του έργου και το αργότερο έως τις 31 Δεκεμβρίου ${y}.</p>
@@ -257,7 +257,7 @@ hotel:[
   ["season","radio","Operation","Λειτουργία",[["year","Year-round","Όλο τον χρόνο"],["seasonal","Seasonal","Εποχική"]]],
   ["@grid2",[["open_from","select","Opens in","Ανοίγει τον","months12"],["open_to","select","Closes in","Κλείνει τον","months12"]]],
   ["occupancy","months","Average occupancy per month (%)","Μέση πληρότητα ανά μήνα (%)",["%"]]]},
- {h:["Comfort","Άνεση"],q:[
+ {h:["Comfort","Ποιότητα εσωτερικού περιβάλλοντος"],q:[
   ["complaints","check","Common guest complaints","Συχνά παράπονα επισκεπτών","complaints"],
   ["worst_rooms","textarea","Which rooms or floors are the least comfortable, and when?","Ποια δωμάτια ή όροφοι είναι λιγότερο άνετα και πότε;"],
   ["loggers","radio","Could we place two or three small temperature loggers in rooms for one summer?","Θα μπορούσαμε να τοποθετήσουμε δύο ή τρία μικρά καταγραφικά θερμοκρασίας σε δωμάτια για ένα καλοκαίρι;","ymn"]]},
@@ -270,7 +270,7 @@ hotel:[
   ["who_decides","radio","Who decides room temperatures?","Ποιος αποφασίζει τις θερμοκρασίες των δωματίων;",[["guests","Guests, freely","Οι επισκέπτες, ελεύθερα"],["limits","Guests, within limits","Οι επισκέπτες, εντός ορίων"],["management","Management","Η διεύθυνση"],["mixed","It depends","Εξαρτάται"]]],
   ["conflicts","textarea","How do staff handle conflicts, for example a guest who wants 18 °C in August?","Πώς χειρίζεται το προσωπικό τις διαφωνίες, π.χ. επισκέπτη που θέλει 18 °C τον Αύγουστο;"],
   ["eco_reward","radio","Would you let guests choose eco-options for a small reward, as with towel reuse?","Θα δίνατε στους επισκέπτες επιλογές εξοικονόμησης με μια μικρή ανταμοιβή, όπως με την επαναχρησιμοποίηση πετσετών;","ymn"],
-  ["show_info","radio","Would you show guests real-time energy or comfort information?","Θα δείχνατε στους επισκέπτες πληροφορίες ενέργειας ή άνεσης σε πραγματικό χρόνο;","ymn"]]},
+  ["show_info","radio","Would you show guests real-time energy or comfort information?","Θα δείχνατε στους επισκέπτες πληροφορίες ενέργειας ή εσωτερικού περιβάλλοντος σε πραγματικό χρόνο;","ymn"]]},
  {h:["Plans and priorities","Σχέδια και προτεραιότητες"],q:[
   ["plans","check","Plans for the next five years","Σχέδια για την επόμενη πενταετία",[["pv","Photovoltaics","Φωτοβολταϊκά"],["battery","Battery","Μπαταρία"],["heatpump","Heat pumps","Αντλίες θερμότητας"],["renovation","Energy renovation","Ενεργειακή αναβάθμιση"],["none","None","Κανένα"]]],
   ["priorities","check","What matters most? (up to two)","Τι έχει τη μεγαλύτερη σημασία; (έως δύο)",[["cost","Lower cost","Χαμηλότερο κόστος"],["comfort","Guest comfort","Άνεση επισκεπτών"],["label","Sustainability labels","Πιστοποιήσεις βιωσιμότητας"],["resilience","Resilience to power cuts","Ανθεκτικότητα σε διακοπές"]]],
@@ -319,7 +319,7 @@ household:[
   ["@grid2",[["sp_summer","number","Usual cooling setting in summer (°C)","Συνήθης ρύθμιση ψύξης το καλοκαίρι (°C)"],["sp_winter","number","Usual heating setting in winter (°C)","Συνήθης ρύθμιση θέρμανσης τον χειμώνα (°C)"]]],
   ["bill_year","select","Year of the figures","Έτος των στοιχείων","years"],
   ["elec","months","Electricity per month (from your bills, if available)","Ρεύμα ανά μήνα (από τους λογαριασμούς σας, αν υπάρχουν)",["kWh","€"]]]},
- {h:["Comfort","Άνεση"],q:[
+ {h:["Comfort","Ποιότητα εσωτερικού περιβάλλοντος"],q:[
   ["summer","radio","In summer, your home is…","Το καλοκαίρι, το σπίτι σας είναι…",[["ok","Comfortable","Άνετο"],["sometimes","Sometimes too hot","Μερικές φορές πολύ ζεστό"],["often","Often too hot","Συχνά πολύ ζεστό"]]],
   ["winter","radio","In winter, your home is…","Τον χειμώνα, το σπίτι σας είναι…",[["ok","Comfortable","Άνετο"],["sometimes","Sometimes too cold","Μερικές φορές πολύ κρύο"],["often","Often too cold","Συχνά πολύ κρύο"]]],
   ["issues","check","Other problems","Άλλα προβλήματα",[["air","Stale air","Μη φρέσκος αέρας"],["noise","Noise","Θόρυβος"],["damp","Humidity or mould","Υγρασία ή μούχλα"],["light","Poor daylight","Λίγο φυσικό φως"]]],
