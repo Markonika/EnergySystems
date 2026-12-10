@@ -91,6 +91,7 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .certs-right .go{font-size:12px;font-weight:700;color:var(--accent);margin-top:4px}
     .certs .cert-pdf{display:block;margin-top:2cm;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .12s ease,border-color .12s ease}
     .certs .cert-pdf:hover{transform:translateY(-2px);border-color:#c8bda9}
+    .certs .cert-pdf + .cert-pdf{margin-top:6px}
     .certs .cert-pdf img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#dce8ee;border-bottom:1px solid var(--line)}
     .certs .cert-pdf .body{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
     .certs .cert-pdf .code{font:700 .76rem/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
@@ -102,7 +103,7 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:1200px){header .wrap{padding-left:calc(clamp(160px,22vw,260px) + 16px);padding-right:calc(clamp(160px,22vw,260px) + 16px)}}
 @media(min-width:1201px) and (max-width:1260px){header .wrap{padding-right:calc(clamp(160px,22vw,260px) + 16px)}}
 @media(max-width:900px){.certs{position:static;width:100%;max-width:520px;margin:0 auto 16px}.certs-right{position:static;width:100%;max-width:520px;margin:0 auto 16px}#plants-title{padding-left:0}.cards{margin-left:0;margin-right:0}header .wrap{padding-left:0;padding-right:0}}
-@media(max-width:640px){.certs{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media(max-width:640px){.certs{grid-template-columns:repeat(2,1fr)}.certs .cert-pdf,.certs .cert-pdf + .cert-pdf{margin-top:0}.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 footer{text-align:center;padding:26px 20px 40px;color:#6b7280;font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--navy)}
 </style>
@@ -126,6 +127,15 @@ footer a{color:var(--navy)}
           <span class="name">Tiny House</span>
           <p class="sub">Μικρή κατοικία στην Κέρκυρα: σχεδιασμός, ενέργεια και βιώσιμη διαβίωση.</p>
           <span class="go">Άνοιγμα του PDF →</span>
+        </div>
+      </a>
+      <a class="cert-pdf" href="https://markonika.github.io/EnergySystems/VRF_office_explorer_offline_BB.html">
+        <img src="card-vrf-explorer.jpg" alt="VRF office model in 3D: 10-storey building with coloured zones, refrigerant risers and roof units">
+        <div class="body">
+          <span class="code">VRF</span>
+          <span class="name">VRF office explorer</span>
+          <p class="sub">Τρία ελληνικά γραφεία 500, 3.000 και 10.000 m²: VRF, heat recovery, αντλία νερού με fan-coils και λέβητας, σε 3D.</p>
+          <span class="go">Άνοιγμα του εργαλείου →</span>
         </div>
       </a>
     </div>
