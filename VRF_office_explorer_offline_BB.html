@@ -57,7 +57,7 @@ header.top p{margin:4px 0 0;color:var(--muted);max-width:70ch}
 .sheet .lead{color:var(--muted);margin:4px 0 12px;max-width:80ch}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px}
 @media (max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}}
-#view{position:relative;aspect-ratio:16/10;min-height:340px;background:linear-gradient(180deg,var(--soft),var(--panel));border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none;cursor:grab}
+#view{position:relative;aspect-ratio:4/3;min-height:340px;background:linear-gradient(180deg,var(--soft),var(--panel));border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none;cursor:grab}
 @media (max-width:700px){#view{min-height:0;aspect-ratio:1/1}.vleg{max-height:38%;font-size:11px}.vleg .note{display:none}}
 #view:active{cursor:grabbing}
 #view canvas{display:block;width:100%;height:100%}
@@ -4113,12 +4113,13 @@ function pulse(k){
 }
 function setView(v,instant){
   var F=T3.frame,d=T3.dim,H=F.H,c,op=null,top=null;
-  if(v==='hvac'){c={az:0.55,el:0.4,dist:d*1.75+26,tx:0,ty:H*0.42,tz:0};op=0.12;top=F.N}
+  if(v==='hvac'){c={az:0.55,el:0.4,dist:1.5*Math.hypot(F.L,F.W,F.H)+4,tx:0,ty:H*0.45,tz:0};op=0.12;top=F.N}
   else if(v==='roof'){c={az:0.7,el:0.62,dist:d*1.0+22,tx:0,ty:H+1,tz:0};op=0.25;top=F.N}
-  else if(v==='riser'){c={az:0.9,el:0.28,dist:Math.max(H*1.15,22),tx:F.rx,ty:H*0.5,tz:F.rz};op=0.1;top=F.N}
+  else if(v==='riser'){c={az:0.9,el:0.28,dist:Math.max(H*1.5,28),tx:F.rx,ty:H*0.5,tz:F.rz};op=0.1;top=F.N}
   else if(v==='plan'){c={az:0,el:1.38,dist:d*1.5+24,tx:0,ty:0.5,tz:0};op=0.25;top=1}
   else if(v==='south'){c={az:0.0,el:0.08,dist:d*2.1+26,tx:0,ty:H*0.5,tz:0};op=0.6;top=F.N}
-  else {c={az:0.55,el:0.38,dist:d*1.75+26,tx:0,ty:H*0.42,tz:0};op=1;top=F.N}
+  else {c={az:0.55,el:0.38,dist:1.5*Math.hypot(F.L,F.W,F.H)+4,tx:0,ty:H*0.45,tz:0};op=1;top=F.N}
+  if(window.innerWidth<=700)c.dist*=1.15;
   if(op!==null)OPK=op;if(top!==null){$('top').value=top}
   applyAll();
   if(instant){Object.assign(T3.cam,c);T3.goal=null}else T3.goal=c;
